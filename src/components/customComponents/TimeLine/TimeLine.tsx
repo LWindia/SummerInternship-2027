@@ -24,7 +24,7 @@ const TimelineHeader = () => (
     transition={{ duration: 0.6 }}
     className="text-center mb-12"
   >
-    <h1 className="text-3xl md:text-4xl text-[#ff0000] font-bold mb-2 ">Journey of a Summer Intern 2025</h1>
+    <h1 className="text-3xl md:text-4xl text-[#ff0000] font-bold mb-2 ">Journey of a Summer Intern 2026</h1>
     <p className={`text-gray-200 text-sm md:text-lg  ${poppins.className}`}>
       Learn Integrate Implement & Develop a Live Summer Project
        

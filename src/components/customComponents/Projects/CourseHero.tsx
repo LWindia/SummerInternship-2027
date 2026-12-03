@@ -119,7 +119,7 @@ export default function CourseHero({ page, visual }: { page: ProjectPage; visual
               {[
                 { icon: CalendarDays, text: page.duration },
                 { icon: Video, text: page.mode },
-                { icon: Layers, text: "Project Based" },
+                { icon: Layers, text: "No Pre-requisite" },
                 { icon: BadgeCheck, text: "Industry Recognised" },
               ].map(({ icon: Icon, text }) => (
                 <li
@@ -140,11 +140,11 @@ export default function CourseHero({ page, visual }: { page: ProjectPage; visual
               <span className="text-sm sm:text-base text-gray-400">+Taxes</span>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-500 fill-mode-both motion-reduce:animate-none">
+            <div className="mt-6 flex flex-row gap-2 sm:gap-3 animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-500 fill-mode-both motion-reduce:animate-none">
               <button
                 type="button"
                 onClick={enroll}
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#ff0000] px-7 py-3.5 text-base sm:text-lg font-bold text-white shadow-[0_8px_30px_-6px_rgba(255,0,0,0.7)] transition-all hover:shadow-[0_10px_40px_-4px_rgba(255,0,0,0.85)] hover:bg-[#ff0000]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                className="group inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-xl bg-[#ff0000] px-3 sm:px-7 py-3.5 text-sm sm:text-lg font-bold text-white shadow-[0_8px_30px_-6px_rgba(255,0,0,0.7)] transition-all hover:shadow-[0_10px_40px_-4px_rgba(255,0,0,0.85)] hover:bg-[#ff0000]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
               >
                 <Rocket className="h-5 w-5" />
                 Enroll Now
@@ -153,7 +153,7 @@ export default function CourseHero({ page, visual }: { page: ProjectPage; visual
               <button
                 type="button"
                 onClick={() => setBrochureOpen(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/70 bg-white/[0.03] px-7 py-3.5 text-base sm:text-lg font-semibold text-white backdrop-blur transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                className="inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-xl border border-white/70 bg-white/[0.03] px-3 sm:px-7 py-3.5 text-sm sm:text-lg font-semibold text-white backdrop-blur transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
               >
                 <Download className="h-5 w-5" />
                 Download Brochure

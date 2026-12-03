@@ -217,21 +217,21 @@ function ModuleCard({ m, n }: { m: Module; n: number }) {
           {pad(n)}
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#ff0000]">{m.week}</p>
-          <h3 className="text-base font-bold leading-snug text-white md:text-lg">{m.title}</h3>
+          <p className="text-xs font-bold uppercase tracking-widest text-[#ff0000]">{m.week}</p>
+          <h3 className="text-lg font-bold leading-snug text-white md:text-lg">{m.title}</h3>
         </div>
       </div>
 
-      <p className="mt-3 text-[10px] font-semibold uppercase tracking-widest text-gray-500">Course Topics</p>
+      <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-gray-500">Course Topics</p>
       <ul className="mt-1.5 flex-1 space-y-1.5">
         {m.topics.map((t) =>
           t.trim().endsWith(":") ? (
             // sub-heading inside a module, as printed in the brochure
-            <li key={t} className="pt-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
+            <li key={t} className="pt-1.5 text-xs font-bold uppercase tracking-wider text-white">
               {t}
             </li>
           ) : (
-            <li key={t} className="flex items-start gap-2 text-[13px] leading-snug text-gray-200 md:text-sm">
+            <li key={t} className="flex items-start gap-2 text-sm leading-snug text-gray-200 md:text-sm">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff0000]" />
               <span>{t}</span>
             </li>
@@ -241,10 +241,10 @@ function ModuleCard({ m, n }: { m: Module; n: number }) {
 
       {m.outcome && (
         <div className="mt-3 rounded-lg border-l-2 border-[#ff0000] bg-[#ff0000]/10 px-3 py-2">
-          <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-[#ff0000]">
+          <p className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-[#ff0000]">
             <Target className="h-3 w-3" /> Learning Outcome
           </p>
-          <p className="mt-0.5 text-xs leading-snug text-white md:text-[13px]">{m.outcome}</p>
+          <p className="mt-0.5 text-sm leading-snug text-white md:text-sm">{m.outcome}</p>
         </div>
       )}
     </article>
@@ -259,12 +259,12 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ff0000] transition-transform group-hover:scale-110">
           <Icon className="h-4 w-4 text-white" />
         </span>
-        <p className="text-[11px] font-bold uppercase tracking-widest text-[#ff0000]">{p.label ?? `Project ${pad(n)}`}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-[#ff0000]">{p.label ?? `Project ${pad(n)}`}</p>
       </div>
       <h4 className="mt-2.5 text-sm font-extrabold leading-snug text-white md:text-base">{p.title}</h4>
       <ul className="mt-2 space-y-1">
         {(p.points ?? [p.description]).map((pt) => (
-          <li key={pt} className="flex items-start gap-2 text-[13px] leading-snug text-gray-300">
+          <li key={pt} className="flex items-start gap-2 text-sm leading-snug text-gray-300">
             <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#ff0000]" />
             <span>{pt}</span>
           </li>

@@ -104,7 +104,7 @@ export default function HeroShowcase({ config }: { config: ShowcaseConfig }) {
       {/* LIVE badge */}
       <span className="absolute right-[6%] top-[3%] z-20 inline-flex items-center gap-1.5 rounded-full border border-[#ff0000]/60 bg-[#ff0000] px-3 py-1.5 text-[11px] font-bold text-white shadow-[0_0_25px_rgba(255,0,0,0.75)] sm:px-4 sm:text-sm">
         <Radio className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-        LIVE | Project Based
+        Placement Assistance
       </span>
 
       {/* floating tool cards */}

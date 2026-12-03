@@ -86,7 +86,9 @@ const faqs = (name: string) => [
 ];
 
 interface Spec {
-  dataIndex: number; // index in data.ts
+  dataIndex?: number; // index in data.ts (omit for courses not in data.ts, then set topics + pricing)
+  topics?: string[];
+  pricing?: { price: string; originalPrice: string; paymentLink: string };
   slug: string;
   shortTitle: string;
   seoTitle: string;
@@ -105,8 +107,11 @@ interface Spec {
 }
 
 const make = (s: Spec): ProjectPage => {
-  const source = NewData.projects[s.dataIndex];
-  const topics = topicsOf(s.dataIndex);
+  const source =
+    s.dataIndex !== undefined
+      ? NewData.projects[s.dataIndex]
+      : { price: s.pricing!.price, originalPrice: s.pricing!.originalPrice, registerLink: s.pricing!.paymentLink };
+  const topics = s.dataIndex !== undefined ? topicsOf(s.dataIndex) : s.topics ?? [];
   return {
     slug: s.slug,
     shortTitle: s.shortTitle,
@@ -118,7 +123,7 @@ const make = (s: Spec): ProjectPage => {
     headlineAccent: s.headlineAccent,
     subheadline: s.subheadline,
     image: { src: s.image, alt: `${s.shortTitle} summer internship 2027` },
-    duration: "4-6 Weeks",
+    duration: "45/60/90 Days",
     mode: "Live + Hands-on Labs",
     price: source.price.trim(),
     originalPrice: source.originalPrice.trim(),
@@ -126,14 +131,14 @@ const make = (s: Spec): ProjectPage => {
     brochurePdfUrl: s.brochure, // Dummy - replace with real brochure PDF
     stats: [
       { value: "100%", label: "Practical Learning" },
-      { value: "4-6", label: "Weeks Live Project" },
+      { value: "6/8", label: "Weeks Live Project" },
       { value: `${topics.length}+`, label: "Core Topics" },
       { value: "1", label: "Industry Certificate" },
     ],
     tech: topics.slice(0, 12),
     whatYouBuild: s.whatYouBuild,
     curriculum: phases(s.phaseTitles, topics),
-    outcomes: [...s.outcomes, "Earn an industry-recognised internship certificate"],
+    outcomes: [...s.outcomes, "Get Industry Recognised Training Certificate", "Get Internship (Project) Certificate"],
     faqs: faqs(s.shortTitle),
     videos: s.videos,
   };
@@ -144,19 +149,19 @@ const brochure = (name: string) => `https://example.com/brochures/${name}-brochu
 // ---- Shared LinuxWorld brochure content (identical in the GenAI and Cloud brochures) ----
 
 const LW_STATS = [
-  { value: "60/90 Days", label: "Duration" },
+  { value: "6/8 Weeks", label: "Duration" },
   { value: "Real - Live", label: "Projects" },
-  { value: "May | June", label: "Training Starts" },
+  { value: "May | June | July", label: "Training Starts" },
   { value: "NO", label: "Pre-requisite required" },
-  { value: "9.9/10", label: "Program Rating" },
+  { value: "Internship", label: "Certificate" },
 ];
 
 const LW_BENEFITS = [
   "No Prior Knowledge Required",
-  "Get Industry Recognized Certificate",
+  "Get Industry Recognised Training Certificate",
   "100% Placement Assistance",
-  "Duration : 60 | 90 Days",
-  "Modes: Online & Offline Available",
+  "Duration : 45/60/90 Days",
+  "Get Internship (Project) Certificate",
   "Live Q&A sessions",
   "Project driven approach",
   "Interview Preparation",
@@ -174,11 +179,11 @@ const LW_FAQS = [
   },
   {
     question: "What is the duration and when does the training start?",
-    answer: "60/90 Days Duration. May | June Training Starts.",
+    answer: "6/8 Weeks Duration. May | June | July Training Starts.",
   },
   {
     question: "Is the training online or offline?",
-    answer: "Modes: Online & Offline Available",
+    answer: "Get Internship (Project) Certificate",
   },
   {
     question: "Who conducts this training?",
@@ -203,16 +208,16 @@ const brochureModules = (rows: [string, string[], string][], projectsAfter: Reco
     projectsAfter: projectsAfter[i + 1],
   }));
 
-export const projectPages: ProjectPage[] = [
+const allPages: ProjectPage[] = [
   make({
     dataIndex: 0,
-    slug: "machine-learning-ai-summer-internship",
-    shortTitle: "Machine Learning & AI",
-    seoTitle: "Machine Learning & AI Summer Internship 2027 | Live AI Project & Certificate",
+    slug: "data-science-machine-learning-ai-summer-internship",
+    shortTitle: "Data Science with Machine Learning & AI",
+    seoTitle: "Data Science with Machine Learning & AI Summer Internship 2027 | Live AI Project & Certificate",
     seoDescription:
       "Learn Python, deep learning, NLP and computer vision by building a live AI project in a 4-6 week machine learning summer internship 2027. Industry mentors and certificate.",
     keywords: ["machine learning summer internship 2027", "AI internship for engineering students", "deep learning NLP computer vision training", "python machine learning course"],
-    badge: "Summer Internship 2027 · Machine Learning & AI",
+    badge: "100% Project based Summer Industrial Training 2027",
     headline: "Train Real Models on a",
     headlineAccent: "Live Machine Learning Project",
     subheadline:
@@ -240,10 +245,10 @@ export const projectPages: ProjectPage[] = [
   // Keep wording exactly as printed. Price and payment link are unchanged (data.ts index 1).
   {
     slug: "aws-cloud-computing-summer-internship",
-    shortTitle: "Cloud Computing",
+    shortTitle: "AWS Cloud Computing",
     seoTitle: "Cloud Computing Summer Industrial Training | AWS & Azure | LinuxWorld",
     seoDescription:
-      "Summer Industrial Training on Cloud Computing by LinuxWorld Informatics Pvt. Ltd. Master the Concepts of Cloud Computing with AWS and Microsoft Azure. 60/90 Days Duration, Real - Live Projects, NO Pre-requisite required.",
+      "Summer Industrial Training on Cloud Computing by LinuxWorld Informatics Pvt. Ltd. Master the Concepts of Cloud Computing with AWS and Microsoft Azure. 6/8 Weeks Duration, Real - Live Projects, NO Pre-requisite required.",
     keywords: [
       "Cloud Computing summer training",
       "Summer Industrial Training on Cloud Computing",
@@ -251,12 +256,12 @@ export const projectPages: ProjectPage[] = [
       "Microsoft Azure training",
       "LinuxWorld Informatics",
     ],
-    badge: "Summer Industrial Training · LinuxWorld Informatics Pvt. Ltd.",
+    badge: "100% Project based Summer Industrial Training 2027",
     headline: "Summer Industrial Training on",
     headlineAccent: "Cloud Computing",
     subheadline: "Master the Concepts of Cloud Computing",
     image: { src: "/assets/Projects/AWS.png", alt: "Summer Industrial Training on Cloud Computing" },
-    duration: "60/90 Days",
+    duration: "45/60/90 Days",
     mode: "Online & Offline Available",
     price: NewData.projects[1].price.trim(),
     originalPrice: NewData.projects[1].originalPrice.trim(),
@@ -335,7 +340,7 @@ export const projectPages: ProjectPage[] = [
     seoDescription:
       "Learn Python from scratch, from data structures and OOP to multi-threading and sockets, with a live project in a 4-6 week python summer internship 2027, with certificate.",
     keywords: ["python summer internship 2027", "python programming training for students", "python OOP multithreading course", "learn python with live project"],
-    badge: "Summer Internship 2027 · Python",
+    badge: "100% Project based Summer Industrial Training 2027",
     headline: "Master Python and Build a",
     headlineAccent: "Real-World Python Project",
     subheadline:
@@ -359,45 +364,14 @@ export const projectPages: ProjectPage[] = [
     brochure: brochure("python-programming"),
   }),
   make({
-    dataIndex: 3,
-    slug: "python-full-stack-web-development-summer-internship",
-    shortTitle: "Python Full Stack Web Development",
-    seoTitle: "Python Full Stack Web Development Summer Internship 2027 | Flask, React & MySQL",
-    seoDescription:
-      "Build a complete web app with Python, Flask, React, JavaScript and MySQL in a 4-6 week python full stack summer internship 2027. Live project and certificate.",
-    keywords: ["python full stack internship 2027", "flask react mysql course", "full stack web development summer training", "python web development for students"],
-    badge: "Summer Internship 2027 · Python Full Stack",
-    headline: "Build End-to-End Apps with",
-    headlineAccent: "Python Full Stack",
-    subheadline:
-      "Combine Flask, React, JavaScript and MySQL to design, build and ship a complete web application on a live project.",
-    image: "/assets/Projects/PythoFullStack.png",
-    phaseTitles: ["Web Fundamentals", "JavaScript & Frontend", "Backend with Python & Flask", "Database, Git & Capstone"],
-    whatYouBuild: [
-      { title: "Responsive Frontend", description: "HTML, JavaScript, Bootstrap and React interfaces." },
-      { title: "Flask REST APIs", description: "GET and POST endpoints tested with Postman." },
-      { title: "MySQL Backed Data Layer", description: "Persistent data with clean schema design." },
-      { title: "Deployed Capstone App", description: "A full stack product managed with Git and GitHub." },
-    ],
-    outcomes: [
-      "Build and connect frontend, backend and database",
-      "Create and test APIs with Flask and Postman",
-      "Collaborate using Git and GitHub",
-      "Present a full stack project to recruiters",
-    ],
-    // YouTube learner videos for this course, e.g. { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }
-    videos: [],
-    brochure: brochure("python-full-stack"),
-  }),
-  make({
     dataIndex: 4,
     slug: "mern-stack-web-development-summer-internship",
-    shortTitle: "MERN Stack Web Development",
-    seoTitle: "MERN Stack Web Development Summer Internship 2027 | Live Project & Certificate",
+    shortTitle: "MERN Full Stack Web Development",
+    seoTitle: "MERN Full Stack Web Development Summer Internship 2027 | Live Project & Certificate",
     seoDescription:
       "Build a production-grade full stack app with MongoDB, Express, React and Node.js in a 4-6 week MERN stack summer internship 2027. Live project and certificate.",
     keywords: ["MERN stack summer internship 2027", "full stack web development internship", "React Node.js summer training", "MongoDB Express React Node course"],
-    badge: "Summer Internship 2027 · MERN Stack",
+    badge: "100% Project based Summer Industrial Training 2027",
     headline: "Build & Ship a Real",
     headlineAccent: "MERN Stack Product",
     subheadline:
@@ -428,7 +402,7 @@ export const projectPages: ProjectPage[] = [
     shortTitle: "Mastering GenAI : Prompt Engineering to AI Agents",
     seoTitle: "Mastering GenAI : Prompt Engineering to AI Agents | Summer Industrial Training",
     seoDescription:
-      "Summer Industrial Training on Mastering GenAI : Prompt Engineering to AI Agents by LinuxWorld Informatics Pvt. Ltd. 60/90 Days Duration, Real - Live Projects, NO Pre-requisite required.",
+      "Summer Industrial Training on Mastering GenAI : Prompt Engineering to AI Agents by LinuxWorld Informatics Pvt. Ltd. 6/8 Weeks Duration, Real - Live Projects, NO Pre-requisite required.",
     keywords: [
       "Mastering GenAI",
       "Prompt Engineering to AI Agents",
@@ -436,7 +410,7 @@ export const projectPages: ProjectPage[] = [
       "Generative AI summer training",
       "LinuxWorld Informatics",
     ],
-    badge: "Summer Industrial Training · LinuxWorld Informatics Pvt. Ltd.",
+    badge: "100% Project based Summer Industrial Training 2027",
     headline: "Mastering GenAI :",
     headlineAccent: "Prompt Engineering to AI Agents",
     subheadline: "Master the Concepts of Generative AI",
@@ -444,7 +418,7 @@ export const projectPages: ProjectPage[] = [
       src: "/assets/Projects/GenAIML.png",
       alt: "Mastering GenAI : Prompt Engineering to AI Agents",
     },
-    duration: "60/90 Days",
+    duration: "45/60/90 Days",
     mode: "Online & Offline Available",
     price: NewData.projects[5].price.trim(),
     originalPrice: NewData.projects[5].originalPrice.trim(),
@@ -533,69 +507,116 @@ export const projectPages: ProjectPage[] = [
       // Uncomment once it is set to Public or Unlisted.
       // { youtubeUrl: "https://www.youtube.com/shorts/w00RMkRp1Oc", name: "Venaya Mulani", college: "LNMIIT" },
     ],  },
+  // ---- Courses without a brochure/data.ts entry yet. Starter content: replace with final brochure copy. ----
+  // TODO: set the real price and Razorpay payment link (these use the standard price and the application form).
   make({
-    dataIndex: 6,
-    slug: "full-stack-development-machine-learning-summer-internship",
-    shortTitle: "Full Stack + Machine Learning",
-    seoTitle: "Full Stack Web Development + Machine Learning Summer Internship 2027",
+    slug: "data-analytics-visualization-summer-internship",
+    shortTitle: "Data Analytics & Visualization",
+    seoTitle: "Data Analytics & Visualization Summer Internship 2027 | Live Project & Certificate",
     seoDescription:
-      "Combine web development and machine learning: build ML models and ship them in a Flask and React app in a 4-6 week full stack plus ML summer internship 2027, with certificate.",
-    keywords: ["full stack machine learning internship 2027", "flask react machine learning project", "deploy ML model web app", "full stack and data science training"],
-    badge: "Summer Internship 2027 · Full Stack + ML",
-    headline: "Ship Intelligent Web Apps with",
-    headlineAccent: "Full Stack + Machine Learning",
-    subheadline:
-      "Learn data science and web development together, then deploy a machine learning model inside a real full stack product.",
-    image: "/assets/Projects/FullStackML.png",
-    phaseTitles: ["Data Science with Python", "Machine Learning Models", "Frontend & Web Basics", "Backend, Database & Capstone"],
+      "Learn data analytics: analyze data, create insights and build dashboards with Excel, SQL, Python and Power BI in a 4-6 week summer internship 2027 with live projects and certificate.",
+    keywords: ["data analytics summer internship 2027", "data visualization training", "Power BI SQL Python course", "data analyst internship for students"],
+    badge: "100% Project based Summer Industrial Training 2027",
+    headline: "Turn Raw Data into Decisions with",
+    headlineAccent: "Data Analytics & Visualization",
+    subheadline: "Learn Data Analytics | Analyze data, create insights, and make data-driven decisions.",
+    image: "/assets/Projects/FullStackML.png", // TODO: replace with a Data Analytics image
+    topics: ["Excel for Analytics", "SQL & Databases", "Python for Data Analysis", "NumPy & Pandas", "Data Cleaning & Preparation", "Exploratory Data Analysis", "Statistics for Analytics", "Data Visualization with Matplotlib & Seaborn", "Power BI Dashboards", "Storytelling with Data", "Business Case Studies", "Capstone Analytics Project"],
+    pricing: { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" },
+    phaseTitles: ["Excel & SQL Foundations", "Python for Data Analysis", "Visualization & Dashboards", "Business Analytics & Capstone"],
     whatYouBuild: [
-      { title: "Predictive Models", description: "Regression, clustering and decision trees on real data." },
-      { title: "Recommendation System", description: "Personalised suggestions powered by ML." },
-      { title: "React + Flask Application", description: "A full stack app that serves your model." },
-      { title: "Capstone ML Product", description: "An end-to-end intelligent app backed by MySQL." },
+      { title: "Data Cleaning Pipelines", description: "Prepare messy real-world datasets for analysis." },
+      { title: "Exploratory Analysis Reports", description: "Find patterns and insights with statistics and charts." },
+      { title: "Interactive Dashboards", description: "Build business dashboards in Power BI." },
+      { title: "Capstone Analytics Project", description: "Answer a real business question end to end." },
     ],
     outcomes: [
-      "Train models and expose them through web APIs",
-      "Build full stack apps with Flask and React",
-      "Work across the data and web stack",
-      "Stand out with a combined AI + web project",
+      "Clean, analyze and visualize data with SQL, Python and Power BI",
+      "Turn data into insights for business decisions",
+      "Build a dashboard portfolio for interviews",
+      "Prepare for data analyst roles",
     ],
-    // YouTube learner videos for this course, e.g. { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }
     videos: [],
-    brochure: brochure("full-stack-ml"),
+    brochure: brochure("data-analytics"),
   }),
   make({
-    dataIndex: 7,
-    slug: "cloud-computing-full-stack-web-development-summer-internship",
-    shortTitle: "Cloud Computing + Full Stack",
-    seoTitle: "Cloud Computing + Full Stack Web Development Summer Internship 2027 | AWS, Flask & React",
+    slug: "linux-system-administration-summer-internship",
+    shortTitle: "LINUX System Administration",
+    seoTitle: "Linux System Administration Summer Internship 2027 | Hands-on Labs & Certificate",
     seoDescription:
-      "Build full stack apps with Flask, React and MySQL, then deploy and scale them on AWS in a 4-6 week cloud computing plus full stack summer internship 2027, with certificate.",
-    keywords: ["cloud full stack internship 2027", "AWS and web development training", "deploy flask react app on AWS", "cloud computing and full stack course"],
-    badge: "Summer Internship 2027 · Cloud + Full Stack",
-    headline: "Build It, Deploy It, Scale It with",
-    headlineAccent: "Cloud + Full Stack",
-    subheadline:
-      "Develop a complete web application and launch it on AWS with networking, serverless, monitoring and security best practices.",
-    image: "/assets/Projects/CloudFullStack.png",
-    phaseTitles: ["Web Development Foundations", "Backend, Database & Git", "AWS Storage & Networking", "Serverless, AI Services & Capstone"],
+      "Become a Linux expert: learn Linux administration, file management, permissions and real-time server handling with hands-on labs in a 4-6 week summer internship 2027.",
+    keywords: ["linux summer internship 2027", "linux system administration training", "linux server administration course", "RHCSA style training for students"],
+    badge: "100% Project based Summer Industrial Training 2027",
+    headline: "Run Real Servers with",
+    headlineAccent: "Linux System Administration",
+    subheadline: "Become a Linux Expert | Learn Linux Administration, file management, permissions & real-time server handling with hands-on labs.",
+    image: "/assets/TechStackLogo/linux7.png", // TODO: replace with a Linux image
+    topics: ["Linux Fundamentals & Installation", "Linux Commands & Shell", "File System & File Management", "Users, Groups & Permissions", "Package Management", "Process & Service Management", "Disk, Partitions & LVM", "Networking & SSH", "Shell Scripting", "Web, FTP & DNS Servers", "Firewall & SELinux Basics", "Job Scheduling & Logs"],
+    pricing: { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" },
+    phaseTitles: ["Linux Basics & Commands", "Users, Permissions & Storage", "Networking & Services", "Scripting, Security & Capstone"],
     whatYouBuild: [
-      { title: "Full Stack Web App", description: "React frontend with Flask and MySQL backend." },
-      { title: "AWS Infrastructure", description: "VPC, load balancer, storage and access management." },
-      { title: "Serverless & Monitoring", description: "API Gateway, CloudWatch and auto scaling." },
-      { title: "Cloud-Deployed Capstone", description: "A secure, scalable product live on AWS." },
+      { title: "Managed Linux Server", description: "Install, configure and secure a Linux server." },
+      { title: "User & Permission Setup", description: "Control access with users, groups and permissions." },
+      { title: "Automation Scripts", description: "Automate admin tasks with shell scripting." },
+      { title: "Capstone Server Project", description: "Host and manage web services on Linux." },
     ],
     outcomes: [
-      "Build and deploy applications end to end",
-      "Secure and scale workloads on AWS",
-      "Use AWS AI services in your apps",
-      "Present a cloud-hosted full stack project",
+      "Administer Linux servers with confidence",
+      "Manage users, files, storage and services",
+      "Automate routine tasks with shell scripts",
+      "Prepare for DevOps, cloud and sysadmin roles",
     ],
-    // YouTube learner videos for this course, e.g. { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }
     videos: [],
-    brochure: brochure("cloud-full-stack"),
+    brochure: brochure("linux-system-administration"),
+  }),
+  make({
+    slug: "ethical-hacking-cyber-security-summer-internship",
+    shortTitle: "Ethical Hacking / Cyber Security",
+    seoTitle: "Ethical Hacking & Cyber Security Summer Internship 2027 | Hands-on Labs & Certificate",
+    seoDescription:
+      "Become an ethical hacker: identify vulnerabilities, secure systems and protect networks with hands-on labs in a 4-6 week cyber security summer internship 2027.",
+    keywords: ["ethical hacking summer internship 2027", "cyber security training for students", "penetration testing course", "network security internship"],
+    badge: "100% Project based Summer Industrial Training 2027",
+    headline: "Find and Fix Vulnerabilities with",
+    headlineAccent: "Ethical Hacking / Cyber Security",
+    subheadline: "Become an Ethical Hacker | Learn to identify vulnerabilities, secure systems, and protect networks with hands-on labs.",
+    image: "/assets/Projects/CloudFullStack.png", // TODO: replace with a Cyber Security image
+    topics: ["Cyber Security Fundamentals", "Networking Essentials", "Linux for Security", "Footprinting & Reconnaissance", "Scanning & Enumeration", "Vulnerability Assessment", "System Hacking & Privilege Escalation", "Web Application Security (OWASP Top 10)", "Wireless & Network Attacks", "Malware & Social Engineering Basics", "Cryptography Basics", "Incident Response & Reporting"],
+    pricing: { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" },
+    phaseTitles: ["Security & Networking Foundations", "Recon, Scanning & Vulnerabilities", "Attacks & Web Security", "Defense, Reporting & Capstone"],
+    whatYouBuild: [
+      { title: "Security Lab Setup", description: "A safe, isolated environment for practising attacks." },
+      { title: "Vulnerability Assessment Report", description: "Scan systems and document findings." },
+      { title: "Web App Penetration Test", description: "Test an application against the OWASP Top 10." },
+      { title: "Capstone Security Project", description: "Find, exploit (in a lab) and fix real vulnerabilities." },
+    ],
+    outcomes: [
+      "Identify and assess vulnerabilities ethically",
+      "Secure systems and protect networks",
+      "Write professional security reports",
+      "Prepare for cyber security roles and certifications",
+    ],
+    videos: [],
+    brochure: brochure("ethical-hacking-cyber-security"),
   }),
 ];
 
+// Order shown in the navbar and used everywhere. These are the 8 courses offered.
+const COURSE_ORDER = [
+  "generative-ai-machine-learning-summer-internship",
+  "mern-stack-web-development-summer-internship",
+  "data-science-machine-learning-ai-summer-internship",
+  "data-analytics-visualization-summer-internship",
+  "linux-system-administration-summer-internship",
+  "python-programming-summer-internship",
+  "aws-cloud-computing-summer-internship",
+  "ethical-hacking-cyber-security-summer-internship",
+];
+
+export const projectPages: ProjectPage[] = COURSE_ORDER.map((slug) => {
+  const page = allPages.find((p) => p.slug === slug);
+  if (!page) throw new Error(`Missing course page for slug: ${slug}`);
+  return page;
+});
 export const getProjectPage = (slug: string) =>
   projectPages.find((p) => p.slug === slug);

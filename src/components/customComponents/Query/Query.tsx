@@ -183,8 +183,12 @@ export default function QueryForm() {
 
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-4">
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center p-4 gap-6">
       <Toaster position="top-center" reverseOrder={false} />
+      <div className="text-center">
+        <h2 className="text-3xl md:text-4xl font-bold text-[#ff0000]">Confused About the Right Internship?</h2>
+        <p className="text-white mt-2">Fill this form and our team member will personally guide you - no spam, only clarity.</p>
+      </div>
       
       <div className="w-full max-w-4xl bg-white rounded-xl shadow-2xl overflow-hidden">
         <div className="flex flex-col lg:flex-row">

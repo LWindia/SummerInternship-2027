@@ -20,7 +20,7 @@ const Map = () => {
   return (
     <section className=" max-w-6xl pt-8 mx-auto ">
       <div className="grid grid-cols-1 md:grid-cols-2 justify-center gap-0">
-<div className="bg-black h-full pb-0 lg:p-10 space-y-6">
+<div className="bg-black h-full pb-0 lg:py-10 lg:pl-0 lg:pr-4 space-y-6">
             {/* Decorative background elements */}
             <div className="absolute inset-0">
               <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_50%)]" />
@@ -34,7 +34,7 @@ const Map = () => {
       Engineering Students from across India participate
     </h1>
     <p className={`text-lg lg:text-2xl text-red-100 text-center md:text-left md:block ${poppins.className}`}>
-      The One & Only Integration Level Research Based Summer Internship Program
+      Gain Real-World Experience Through Industry-Oriented Summer Training 2027 Programs with Live Projects
     </p>
   </div>
 
@@ -44,11 +44,11 @@ const Map = () => {
   <div className="hidden md:block">
     <MapScroll />
   </div>
-  <div className="flex pt-4 hidden justify-center md:block">
+  <div className="hidden md:flex pt-4 justify-center">
     <a href="/application-form">
     <Button
                 size="lg"
-                className={`transform bg-[#ff0000] hover:bg-red-800 transition-all duration-300 hover:scale-105 px-8 py-3  shadow-lg hover:shadow-xl`}
+                className={`transform bg-[#ff0000] hover:bg-red-800 transition-all duration-300 hover:scale-105 px-10 py-3 rounded-md text-lg ${khandFont.className}`}
                
               >
                Apply Now
@@ -61,7 +61,7 @@ const Map = () => {
 </div>
 
 
-<div className="w-full h-full">
+<div className="w-full h-full flex flex-col justify-center">
   <img src="/assets/map/map.png" className="w-full h-[400px] lg:h-[550px]"/>
   <div className=" md:hidden md:mt-4 pt-4">
              <MapScroll/>

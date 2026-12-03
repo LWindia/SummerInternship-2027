@@ -1,26 +1,46 @@
 "use client";
 import React from 'react';
+import { Khand, Poppins } from 'next/font/google';
+
+const khandFont = Khand({
+  subsets: ['latin'],
+  weight: ['700'],
+});
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400'],
+});
+
+const boxes = [
+  {
+    title: "Summer Training & Internship Program 2027",
+    description:
+      "LinuxWorld Informatics Pvt. Ltd. provides Summer Training and Internship Programs 2027 for B.Tech, MCA, and BCA students looking for practical IT training and real project experience. Learn from Industry Expert Mentors with real-world IT experience.",
+  },
+  {
+    title: "Industry-Oriented Content",
+    description:
+      "We provide insights into the latest trends, tools, and innovations in the technology industry. Our content focuses on emerging technologies and real-world applications, helping learners stay aligned with current and future industry demands.",
+  },
+  {
+    title: "Industry Exposure",
+    description:
+      "We help students understand how the tech industry actually works. Through real-world exposure, interns learn about current technologies, industry trends, and the real challenges faced by technology companies, helping them feel more confident and career-ready.",
+  },
+];
 
 const MapScroll = () => {
-  // Dummy content boxes - static instead of scrolling
-  const dummyBoxes = [
-    { title: "Student Gallery 1", description: "Placeholder content" },
-    { title: "Student Gallery 2", description: "Placeholder content" },
-    { title: "Student Gallery 3", description: "Placeholder content" },
-  ];
-
   return (
     <div className="relative bg-black py-4">
-      <div className="flex flex-wrap gap-4 justify-center">
-        {dummyBoxes.map((box, index) => (
+      <div className="flex flex-wrap gap-3 justify-center">
+        {boxes.map((box) => (
           <div
-            key={index}
-            className="w-48 h-32 flex-shrink-0 border border-gray-600 rounded-lg shadow-md p-4 hover:scale-105 transition-transform duration-300 bg-gray-800"
+            key={box.title}
+            className="w-full sm:w-[calc(50%-0.5rem)] rounded-lg border border-gray-600/60 bg-[#1e2530] px-5 py-6 text-center"
           >
-            <div className="w-full h-full flex flex-col items-center justify-center text-center">
-              <h4 className="text-white text-sm font-semibold mb-2">{box.title}</h4>
-              <p className="text-gray-400 text-xs">{box.description}</p>
-            </div>
+            <h4 className={`text-white text-2xl leading-tight mb-3 ${khandFont.className}`}>{box.title}</h4>
+            <p className={`text-gray-300 text-[13px] leading-[1.6] ${poppins.className}`}>{box.description}</p>
           </div>
         ))}
       </div>

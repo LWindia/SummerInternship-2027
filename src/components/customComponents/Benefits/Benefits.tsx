@@ -59,7 +59,7 @@ const benefitsData = [
     subtitle: "",
     detail: "Develop Problem Solving Skills",
     description:
-      "The problem-based project work @ THE CREATOR 2025 gives you a unique opportunity to acquire new knowledge and technical competences in an independent manner. You get to apply theory to practice when you work to solve real-life problems, and you will be well prepared for your future career.",
+      "The problem-based project work @ THE CREATOR 2026 gives you a unique opportunity to acquire new knowledge and technical competences in an independent manner. You get to apply theory to practice when you work to solve real-life problems, and you will be well prepared for your future career.",
     bgImage:"/assets/benefits/learningapproach.png" // Add your image
   },
 ];
@@ -72,7 +72,7 @@ export default function Benefits() {
           {/* Header Section */}
           <div className="text-center mb-12">
             <h1 className="text-3xl md:text-4xl  text-[#ff0000] ">
-              Benefits of Summer Program 2025
+              Benefits of Summer Program 2026
             </h1>
             <h2 className={`text-lg md:text:3xl text-white ${poppins.className} mb-6`}>
               Learn with Engineering students from Across India

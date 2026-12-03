@@ -14,8 +14,7 @@ export default function SupportContact() {
         {/* Header Section */}
         <div className="space-y-2 mb-8">
           <h3 className={`text-[2.25rem] font-semibold leading-tight text-center md:text-left md:text-[2.25rem] sm:text-3xl ${khand.className}`}>
-            <span className="text-[#ff0000]">Summer</span>{' '}
-            <span className="text-[#ff0000]">Learner Support</span>
+            <span className="text-[#ff0000]">Summer Learner Support</span>
           </h3>
           <p className="text-lg md:text-[1.25rem] text-center md:text-left text-white font-normal">
             Talk to our experts. We&apos;re available 24/7.

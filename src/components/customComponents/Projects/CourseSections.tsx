@@ -71,7 +71,7 @@ export function CourseImageShowcase({ page }: { page: ProjectPage }) {
           </div>
         </div>
         <span className="absolute -top-4 right-2 inline-flex items-center gap-1.5 rounded-full border border-[#ff0000]/60 bg-[#ff0000] px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_25px_rgba(255,0,0,0.75)] sm:text-sm">
-          <Radio className="h-4 w-4" /> LIVE | Project Based
+          <Radio className="h-4 w-4" /> Placement Assistance
         </span>
         <span className="absolute -bottom-4 -left-2 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#000000]/85 px-4 py-2 shadow-xl backdrop-blur">
           <BadgeCheck className="h-5 w-5 text-[#ff0000]" />
@@ -213,7 +213,7 @@ export function FaqSection({ faqs }: { faqs: ProjectPage["faqs"] }) {
 /* ---------------- final CTA ---------------- */
 
 export function FinalCTA({ page }: { page: ProjectPage }) {
-  const starts = page.stats.find((s) => /start/i.test(s.label))?.value;
+  const starts = page.stats.find((s) => /start/i.test(s.label))?.value ?? "May | June | July";
   return (
     <section className="container mx-auto max-w-6xl px-4 pb-20">
       <div className="rounded-3xl bg-gradient-to-r from-[#7a0b0b] via-[#ff0000] to-[#7a0b0b] p-[2px] shadow-[0_0_60px_-10px_rgba(255,0,0,0.5)]">

@@ -199,7 +199,7 @@ const BentoGallery: React.FC = () => {
     <div className="w-full max-w-7xl mx-auto md:min-h-screen sm:min-h-full pb-20 md:pb-4 md:mb-10 bg-black">
       {/* Main Heading */}
       <div className="w-full text-center py-2">
-        <h1 className="text-3xl md:text-4xl font-bold text-[#ff0000]" id="Preivous"> Previous Summer 2024</h1>
+        <h1 className="text-3xl md:text-4xl font-bold text-[#ff0000]" id="Preivous"> Previous Summer 2025</h1>
         <p className={`text-white text-sm md:text-3xl ${poppins.className}`}>See How Engineering Students From Across Indias Are Learning Together</p>
       </div>
 
