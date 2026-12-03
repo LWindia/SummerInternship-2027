@@ -202,7 +202,17 @@ export function FaqSection({ faqs }: { faqs: ProjectPage["faqs"] }) {
             <AccordionTrigger className="text-left text-base text-white hover:no-underline md:text-lg">
               {f.question}
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-gray-300 md:text-base">{f.answer}</AccordionContent>
+            <AccordionContent className="text-sm text-gray-300 md:text-base">
+              {f.points ? (
+                <ul className="list-disc space-y-1.5 pl-5 marker:text-[#ff0000]">
+                  {f.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              ) : (
+                f.answer
+              )}
+            </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

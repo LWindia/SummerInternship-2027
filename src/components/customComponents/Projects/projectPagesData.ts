@@ -34,7 +34,7 @@ export interface ProjectPage {
   // "modules + projects in between" curriculum layout instead of the roadmap.
   curriculum: { week: string; title: string; topics: string[]; outcome?: string; projectsAfter?: number[] }[];
   outcomes: string[];
-  faqs: { question: string; answer: string }[];
+  faqs: { question: string; answer: string; points?: string[] }[];
   // Learner video testimonials for this course. Paste YouTube links here, e.g.
   // { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }.
   // Empty list = the section shows "coming soon" placeholders.
@@ -62,22 +62,56 @@ const phases = (titles: string[], topics: string[]) => {
     .filter((p) => p.topics.length > 0);
 };
 
-const faqs = (name: string) => [
+// FAQs shown on every course page. `points` renders the answer as bullets;
+// `answer` is the same text as plain string (used for SEO structured data).
+const COMMON_FAQS: { question: string; answer: string; points?: string[] }[] = [
   {
-    question: `Who can join the ${name} summer internship?`,
+    question: "Who can join this Summer Training?",
     answer:
-      "Engineering and computer-science students (B.Tech, BCA, MCA, M.Tech and similar) from any year. No prior experience is required, we start from the basics.",
+      "Any student pursuing a technical degree is eligible to join this summer training. Open for 1st, 2nd, 3rd, and Final Year students. Eligible Domains: B.Tech, BCA, MCA, B.Sc. IT, and B.E.",
+    points: [
+      "Any student pursuing a technical degree is eligible to join this summer training.",
+      "Open for 1st, 2nd, 3rd, and Final Year students.",
+      "Eligible Domains: B.Tech, BCA, MCA, B.Sc. IT, and B.E.",
+    ],
   },
   {
-    question: "Will I get an internship certificate?",
+    question: "Will I get a certificate to enhance my resume?",
     answer:
-      "Yes. After you complete the live project you receive an industry-recognised internship (project) certificate.",
+      "Earn Not One, But Two Certificates to Flaunt Your New Skills! Gain a competitive edge with two prestigious certifications that validate your skills, enhance your credibility, and sets you apart.",
+  },
+  {
+    question: "What is the duration and when does the training start?",
+    answer: "45/60/90 Days Duration. May/June/July Training Starts.",
   },
   {
     question: "Is the training online or offline?",
     answer:
-      "Sessions are live and instructor-led with hands-on labs. You also get recordings and project guidance from industry mentors.",
+      "Both Online and Offline modes are available. However, we would love to have you join us Offline for a more interactive and hands-on learning experience!",
   },
+  {
+    question: "Who conducts this training?",
+    answer:
+      "LinuxWorld Informatics Pvt. Ltd. is a leading IT training and consulting organization with 20+ years of experience in delivering industry-aligned technical training for engineering and computer science students.",
+  },
+  {
+    question: "Who will be your mentor?",
+    answer: "Learn directly from an Industry Expert with 6+ years of experience and get insights beyond just theory!",
+  },
+  {
+    question: "What if I don't know anything about this technology?",
+    answer:
+      "No worries! No prior knowledge is needed. We'll help you start from zero and build your skills step by step.",
+  },
+  {
+    question: "Will I get real-world project experience?",
+    answer:
+      "Absolutely! You'll work on industry-relevant projects that you can showcase in your resume and interviews.",
+  },
+];
+
+const faqs = (_name: string) => [
+  ...COMMON_FAQS,
   {
     question: "Do I get to showcase my project?",
     answer:
@@ -167,30 +201,7 @@ const LW_BENEFITS = [
   "Interview Preparation",
 ];
 
-const LW_FAQS = [
-  {
-    question: "Who can join this Summer Training?",
-    answer: "For 3rd year | final year students. Open for B.Tech | BCA | MCA | Bsc. IT | BE. NO Pre-requisite required.",
-  },
-  {
-    question: "Will I get a certificate to enhance my resume?",
-    answer:
-      "Earn Not One, But Two Certificates to Flaunt Your New Skills! Gain a competitive edge with two prestigious certifications that validate your skills, enhance your credibility, and sets you apart.",
-  },
-  {
-    question: "What is the duration and when does the training start?",
-    answer: "6/8 Weeks Duration. May | June | July Training Starts.",
-  },
-  {
-    question: "Is the training online or offline?",
-    answer: "Get Internship (Project) Certificate",
-  },
-  {
-    question: "Who conducts this training?",
-    answer:
-      "LinuxWorld Informatics Pvt. Ltd. is a leading IT training and consulting organization with 20+ years of experience in delivering industry-aligned technical training for engineering and computer science students.",
-  },
-];
+const LW_FAQS = COMMON_FAQS;
 
 // Turns [title, [point, point, point]] rows into project cards.
 const brochureProjects = (rows: [string, string[], string?][]) =>
