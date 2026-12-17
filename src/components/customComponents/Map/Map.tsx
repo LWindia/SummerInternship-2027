@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Button } from "@/components/ui/button";
+import { optimizedSrc } from "@/lib/optimizedImage";
 
 import { Youtube,Instagram ,Linkedin ,Globe ,Cpu ,KeyRound  } from 'lucide-react';
 
@@ -62,7 +63,13 @@ const Map = () => {
 
 
 <div className="w-full h-full flex flex-col justify-center">
-  <img src="/assets/map/map.png" className="w-full h-[400px] lg:h-[550px]"/>
+  <img
+    src={optimizedSrc("/assets/map/map.png", 1080)}
+    alt="Map of colleges across India whose students participate"
+    loading="lazy"
+    decoding="async"
+    className="w-full h-[400px] lg:h-[550px]"
+  />
   <div className=" md:hidden md:mt-4 pt-4">
              <MapScroll/>
              </div>

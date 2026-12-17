@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { BentoGrid } from "react-bento";
+import { BentoGrid } from "@/components/ui/bento-grid";
+import { optimizedSrc } from "@/lib/optimizedImage";
 import { motion, AnimatePresence } from "framer-motion";
 import { Inter, Poppins } from "next/font/google";
 
@@ -34,15 +35,14 @@ const ImageCycler: React.FC<ImageCyclerProps> = ({
       <AnimatePresence mode="wait">
         <motion.img
           key={currentIndex}
-          src={images[currentIndex]}
+          src={optimizedSrc(images[currentIndex], 640)}
           alt="Cycling image"
           className="w-full h-full object-cover absolute inset-0"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: transitionDuration }}
-          loading={currentIndex === 0 ? "eager" : "lazy"}
-          fetchPriority={currentIndex === 0 ? "high" : "auto"}
+          loading="lazy"
           decoding="async"
         />
       </AnimatePresence>

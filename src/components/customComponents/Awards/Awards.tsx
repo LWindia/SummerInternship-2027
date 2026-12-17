@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card } from "@/components/ui/card";
+import { optimizedSrc } from "@/lib/optimizedImage";
 import { Inter,Poppins } from 'next/font/google'
 const poppins = Poppins({
    subsets: ['latin'],
@@ -39,7 +40,9 @@ const Award = () => {
               <div className="relative hidden md:block  border-white">
                 <img
                   className='relative md:w-[320px] md:h-400px] w-[300px] h-full object-fit'
-                  src='/assets/Award/award-image.png'
+                  src={optimizedSrc('/assets/Award/award-image.png', 640)}
+                  loading="lazy"
+                  decoding="async"
                   alt="Award"
                 />
               </div>
@@ -47,7 +50,9 @@ const Award = () => {
               <div className="relative sm:block w-[300px] -ml-20 h-[175px] z-30 md:hidden  border-white">
                 <img
                   className='relative w-full h-full object-fit'
-                  src='/assets/Award/awardMobile.png'
+                  src={optimizedSrc('/assets/Award/awardMobile.png', 640)}
+                  loading="lazy"
+                  decoding="async"
                   alt="Award"
                 />
               </div>

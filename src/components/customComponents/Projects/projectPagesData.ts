@@ -1,10 +1,12 @@
-// Content for each course landing page. One entry per course (8 total).
-// The URL of every page is `/${slug}`. Topics, prices and payment links come
-// from ./data.ts so they stay in sync. Edit the text below; the design is shared.
-// NOTE: headline/description copy is starter content. Replace with final copy.
+// Content for each course landing page. The URL of every page is `/${slug}`.
+// Courses with an official PDF brochure (/brocher) take their curriculum, projects and
+// tools from ./brochureCourses.ts (built with fromBrochure) or inline brochure rows
+// (Cloud Computing, Mastering GenAI). Prices and payment links come from ./data.ts.
+// Java Programming has no brochure yet and still uses starter content.
 
 import { NewData } from "./data";
 import type { CourseVideo } from "./CourseVideoTestimonials";
+import { BROCHURES, type BrochureCourse } from "./brochureCourses";
 
 export interface ProjectPage {
   slug: string;
@@ -39,6 +41,12 @@ export interface ProjectPage {
   // { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }.
   // Empty list = the section shows "coming soon" placeholders.
   videos: CourseVideo[];
+  // ---- Optional sections, filled for courses built from an official PDF brochure ----
+  about?: string[]; // "About the internship" paragraphs
+  audience?: string[]; // "Who should join" points
+  targetRole?: string; // role named in the brochure, e.g. "Data Analyst"
+  roadmap?: { title: string; steps: string[] };
+  brochureSource?: { pdf: string; pages: number }; // file in /brocher the content came from
 }
 
 const IGNORED_TOPICS = new Set(["MACHINE LEARNING-AI", "MERN STACK DEVELOPMENT"]);
@@ -110,15 +118,6 @@ const COMMON_FAQS: { question: string; answer: string; points?: string[] }[] = [
   },
 ];
 
-const faqs = (_name: string) => [
-  ...COMMON_FAQS,
-  {
-    question: "Do I get to showcase my project?",
-    answer:
-      "Yes. Best projects are showcased on JAZBAA 4.0, a platform where industry experts and investors review student work.",
-  },
-];
-
 interface Spec {
   dataIndex?: number; // index in data.ts (omit for courses not in data.ts, then set topics + pricing)
   topics?: string[];
@@ -158,22 +157,18 @@ const make = (s: Spec): ProjectPage => {
     subheadline: s.subheadline,
     image: { src: s.image, alt: `${s.shortTitle} summer internship 2027` },
     duration: "45/60/90 Days",
-    mode: "Live + Hands-on Labs",
+    // Hero chips, stats, outcomes and FAQs follow the approved GenAI template.
+    mode: "Online & Offline Available",
     price: source.price.trim(),
     originalPrice: source.originalPrice.trim(),
     paymentLink: source.registerLink.trim(),
     brochurePdfUrl: s.brochure, // Dummy - replace with real brochure PDF
-    stats: [
-      { value: "100%", label: "Practical Learning" },
-      { value: "6/8", label: "Weeks Live Project" },
-      { value: `${topics.length}+`, label: "Core Topics" },
-      { value: "1", label: "Industry Certificate" },
-    ],
+    stats: LW_STATS,
     tech: topics.slice(0, 12),
     whatYouBuild: s.whatYouBuild,
     curriculum: phases(s.phaseTitles, topics),
-    outcomes: [...s.outcomes, "Get Industry Recognised Training Certificate", "Get Internship (Project) Certificate"],
-    faqs: faqs(s.shortTitle),
+    outcomes: LW_BENEFITS,
+    faqs: COMMON_FAQS,
     videos: s.videos,
   };
 };
@@ -219,37 +214,134 @@ const brochureModules = (rows: [string, string[], string][], projectsAfter: Reco
     projectsAfter: projectsAfter[i + 1],
   }));
 
+// ---- Courses built from an official PDF brochure (content in ./brochureCourses.ts) ----
+
+// Price, original price and payment link from data.ts (the live Razorpay configuration).
+const pricingFrom = (dataIndex: number) => ({
+  price: NewData.projects[dataIndex].price.trim(),
+  originalPrice: NewData.projects[dataIndex].originalPrice.trim(),
+  paymentLink: NewData.projects[dataIndex].registerLink.trim(),
+});
+
+// Courses that have no data.ts entry yet.
+// TODO: set the real price and Razorpay payment link for these courses.
+const PENDING_PRICING = { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" };
+
+const isCapstone = (label: string) => /capstone/i.test(label);
+
+// Course-specific FAQs for brochure courses, answered only from the page's own
+// curriculum, tools and projects (which come from the brochure).
+const brochureFaqs = (p: ProjectPage) => {
+  const minis = p.whatYouBuild.filter((x) => !isCapstone(x.label ?? ""));
+  const capstones = p.whatYouBuild.filter((x) => isCapstone(x.label ?? ""));
+  const projectText = [
+    minis.length ? `${minis.length} mini ${minis.length === 1 ? "project" : "projects"} built alongside the modules` : "",
+    capstones.length
+      ? `${capstones.length} capstone ${capstones.length === 1 ? "project" : "projects"}: ${capstones.map((x) => x.title).join("; ")}`
+      : "",
+  ]
+    .filter(Boolean)
+    .join(", and ");
+  return [
+    {
+      question: `What will I learn in the ${p.shortTitle} summer internship?`,
+      answer: `The curriculum has ${p.curriculum.length} modules: ${p.curriculum.map((m) => m.title).join(", ")}.`,
+      points: p.curriculum.map((m, i) => `Module ${i + 1}: ${m.title}`),
+    },
+    {
+      question: `Which tools and technologies are covered in ${p.shortTitle}?`,
+      answer: `${p.tech.join(", ")}.`,
+    },
+    {
+      question: `Which projects will I build in ${p.shortTitle}?`,
+      answer: `You work on ${projectText}.`,
+    },
+  ];
+};
+
+// Brochure courses: shared FAQs first, then the course-specific ones.
+const withCourseFaqs = (p: ProjectPage): ProjectPage =>
+  p.brochureSource ? { ...p, faqs: [...COMMON_FAQS, ...brochureFaqs(p)] } : p;
+
+interface BrochureSpec {
+  brochure: BrochureCourse;
+  slug: string;
+  shortTitle: string;
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
+  headlineAccent: string;
+  image: { src: string; alt: string };
+  about: string[];
+  pricing: { price: string; originalPrice: string; paymentLink: string };
+  videos?: CourseVideo[];
+}
+
+const fromBrochure = (s: BrochureSpec): ProjectPage => {
+  const b = s.brochure;
+  return {
+    slug: s.slug,
+    shortTitle: s.shortTitle,
+    seoTitle: s.seoTitle,
+    seoDescription: s.seoDescription,
+    keywords: s.keywords,
+    badge: "100% Project based Summer Industrial Training 2027",
+    headline: "Summer Industrial Training on",
+    headlineAccent: s.headlineAccent,
+    subheadline: b.tagline,
+    image: s.image,
+    duration: "45/60/90 Days",
+    mode: "Online & Offline Available",
+    ...s.pricing,
+    brochurePdfUrl: b.url,
+    stats: LW_STATS,
+    tech: b.tech,
+    whatYouBuild: b.projects.map(([title, points, label]) => ({
+      title,
+      description: points.join(" "),
+      points: points.length ? points : undefined,
+      label,
+    })),
+    curriculum: brochureModules(b.modules, b.projectsAfter),
+    outcomes: LW_BENEFITS,
+    faqs: COMMON_FAQS, // course-specific FAQs are added by withCourseFaqs()
+    videos: s.videos ?? [],
+    about: s.about,
+    audience: [...(COMMON_FAQS[0].points ?? []), "No prior knowledge required. Training starts from the basics."],
+    targetRole: b.targetRole || undefined,
+    roadmap: b.roadmap,
+    brochureSource: { pdf: b.pdf, pages: b.pages },
+  };
+};
+
+const CDN = "https://res.cloudinary.com/ykzebbhr/image/upload";
+
+// Cloud Computing keeps its curriculum inline below (verified identical to the brochure).
+const BROCHURE_CLOUD = { pdf: "Cloud Computing.pdf", pages: 20, url: "/brochures/cloud-computing.pdf" };
+
 const allPages: ProjectPage[] = [
-  make({
-    dataIndex: 0,
+  // Data Science with Machine Learning & AI. Source: brocher/Data Science with Machine Learning & AI.pdf
+  fromBrochure({
+    brochure: BROCHURES.ds,
     slug: "data-science-machine-learning-ai-summer-internship",
     shortTitle: "Data Science with Machine Learning & AI",
-    seoTitle: "Data Science with Machine Learning & AI Summer Internship 2027 | Live AI Project & Certificate",
+    seoTitle: "Data Science with Machine Learning & AI Summer Internship 2027 | LinuxWorld",
     seoDescription:
-      "Learn Python, deep learning, NLP and computer vision by building a live AI project in a 4-6 week machine learning summer internship 2027. Industry mentors and certificate.",
-    keywords: ["machine learning summer internship 2027", "AI internship for engineering students", "deep learning NLP computer vision training", "python machine learning course"],
-    badge: "100% Project based Summer Industrial Training 2027",
-    headline: "Train Real Models on a",
-    headlineAccent: "Live Machine Learning Project",
-    subheadline:
-      "Master Python, data science and deep learning, then turn raw data into a working AI product with industry mentors.",
-    image: "/assets/Projects/MLAI.png",
-    phaseTitles: ["Python & Data Science Basics", "Classical Machine Learning", "Deep Learning, NLP & Vision", "Evaluation & Capstone"],
-    whatYouBuild: [
-      { title: "Data Pipelines", description: "Clean, preprocess and engineer features from messy real-world data." },
-      { title: "Supervised & Unsupervised Models", description: "Classification and clustering with proper validation." },
-      { title: "Deep Learning Models", description: "CNNs and neural networks for vision and language tasks." },
-      { title: "Capstone AI Project", description: "A tuned, evaluated model packaged as a demo-ready product." },
+      "Data Science and AI Internship 2027 by LinuxWorld: Python, NumPy, Pandas, EDA, statistics, supervised and unsupervised ML and AI concepts across 10 modules with 15 projects.",
+    keywords: [
+      "Data Science and AI Internship 2027",
+      "Machine Learning Summer Internship 2027",
+      "LinuxWorld Summer Internship 2027",
+      "Summer Internship for Engineering Students",
+      "Python NumPy Pandas machine learning training",
     ],
-    outcomes: [
-      "Build and evaluate machine learning models from scratch",
-      "Apply deep learning to images and text",
-      "Tune and validate models the way industry teams do",
-      "Showcase an AI project on your resume and GitHub",
+    headlineAccent: "Data Science with Machine Learning & AI",
+    image: { src: `${CDN}/v1796896197/Data_Science_ML.png`, alt: "Data Science with Machine Learning & AI Summer Internship 2027 by LinuxWorld" },
+    about: [
+      "Data Science, Machine Learning and AI help companies predict customer churn, forecast demand, segment customers and recommend products. The work follows one lifecycle: frame the business problem, prepare the data, analyse it, build a model and turn the result into a decision.",
+      "This internship covers that lifecycle in 10 modules: Python for data science, NumPy and Pandas, exploratory data analysis, statistics, machine learning fundamentals, supervised and unsupervised learning, core AI concepts such as NLP, computer vision and deep learning, and model deployment with ethics and best practices. You complete a project after every module and five capstone projects, including churn prediction, demand forecasting and a recommendation system.",
     ],
-    // YouTube learner videos for this course, e.g. { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }
-    videos: [],
-    brochure: brochure("machine-learning-ai"),
+    pricing: pricingFrom(0),
   }),
   // Cloud Computing (AWS + Azure)
   // Source of truth: LinuxWorld "Summer Industrial Training on CLOUD COMPUTING" brochure.
@@ -257,38 +349,45 @@ const allPages: ProjectPage[] = [
   {
     slug: "aws-cloud-computing-summer-internship",
     shortTitle: "AWS Cloud Computing",
-    seoTitle: "Cloud Computing Summer Industrial Training | AWS & Azure | LinuxWorld",
+    seoTitle: "Cloud Computing Summer Internship 2027 | AWS & Azure Training | LinuxWorld",
     seoDescription:
-      "Summer Industrial Training on Cloud Computing by LinuxWorld Informatics Pvt. Ltd. Master the Concepts of Cloud Computing with AWS and Microsoft Azure. 6/8 Weeks Duration, Real - Live Projects, NO Pre-requisite required.",
+      "Cloud Computing Summer Internship 2027 by LinuxWorld: AWS EC2, IAM, S3, VPC, serverless, RDS, CloudWatch, Boto3 automation and Microsoft Azure across 19 modules with 8 projects.",
     keywords: [
-      "Cloud Computing summer training",
+      "Cloud Computing Summer Internship 2027",
       "Summer Industrial Training on Cloud Computing",
-      "AWS summer internship",
+      "AWS summer internship 2027",
       "Microsoft Azure training",
-      "LinuxWorld Informatics",
+      "LinuxWorld Summer Internship 2027",
     ],
     badge: "100% Project based Summer Industrial Training 2027",
     headline: "Summer Industrial Training on",
     headlineAccent: "Cloud Computing",
     subheadline: "Master the Concepts of Cloud Computing",
-    image: { src: "/assets/Projects/AWS.png", alt: "Summer Industrial Training on Cloud Computing" },
+    image: { src: "/assets/Projects/AWS.png", alt: "Cloud Computing Summer Internship 2027 by LinuxWorld" },
     duration: "45/60/90 Days",
     mode: "Online & Offline Available",
     price: NewData.projects[1].price.trim(),
     originalPrice: NewData.projects[1].originalPrice.trim(),
     paymentLink: NewData.projects[1].registerLink.trim(),
-    brochurePdfUrl: brochure("cloud-computing"), // Dummy - replace with real brochure PDF
+    brochurePdfUrl: BROCHURE_CLOUD.url,
     stats: LW_STATS,
     tech: [
       "AWS",
       "Microsoft Azure",
       "GCP",
       "Amazon EC2",
-      "Amazon S3",
+      "AMI",
       "IAM",
-      "VPC",
+      "MFA",
+      "RBAC",
+      "Amazon S3",
       "EBS",
       "EFS",
+      "VPC",
+      "Internet Gateway",
+      "NAT",
+      "Security Groups",
+      "NACL",
       "Load Balancer",
       "Auto Scaling",
       "AWS Lambda",
@@ -297,9 +396,14 @@ const allPages: ProjectPage[] = [
       "DynamoDB",
       "CloudWatch",
       "CloudTrail",
+      "Infrastructure as Code",
       "AWS CloudFormation",
       "Python",
       "Boto3",
+      "Azure Resource Manager",
+      "Azure Virtual Machines",
+      "Azure Storage",
+      "Azure Virtual Network",
     ],
     // Mini Projects 1-3 sit between modules (as in the brochure); Capstone Projects 1-5 follow Module 19.
     whatYouBuild: brochureProjects([
@@ -342,68 +446,58 @@ const allPages: ProjectPage[] = [
     faqs: LW_FAQS,
     // YouTube learner videos for this course, e.g. { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }
     videos: [],
+    about: [
+      "Cloud computing lets companies run applications on infrastructure from providers such as AWS and Microsoft Azure instead of their own data centres, and scale it up or down on demand.",
+      "This internship covers 19 modules, from cloud fundamentals and AWS global infrastructure to EC2, IAM, storage, VPC networking, load balancing and auto scaling, serverless computing, databases, monitoring, infrastructure as code, Python automation with Boto3, security and compliance, cost management, Microsoft Azure fundamentals, architecture design principles, industry case studies and emerging trends. You build 3 mini projects alongside the modules and 5 capstone architectures on AWS and Azure.",
+    ],
+    audience: [...(COMMON_FAQS[0].points ?? []), "No prior knowledge required. Training starts from the basics."],
+    brochureSource: { pdf: BROCHURE_CLOUD.pdf, pages: BROCHURE_CLOUD.pages },
   },
-  make({
-    dataIndex: 2,
+  // Python Programming. Source: brocher/Python Programming.pdf
+  fromBrochure({
+    brochure: BROCHURES.python,
     slug: "python-programming-summer-internship",
     shortTitle: "Python Programming",
-    seoTitle: "Python Programming Summer Internship 2027 | Live Project & Certificate",
+    seoTitle: "Python Programming Internship 2027 | Summer Industrial Training | LinuxWorld",
     seoDescription:
-      "Learn Python from scratch, from data structures and OOP to multi-threading and sockets, with a live project in a 4-6 week python summer internship 2027, with certificate.",
-    keywords: ["python summer internship 2027", "python programming training for students", "python OOP multithreading course", "learn python with live project"],
-    badge: "100% Project based Summer Industrial Training 2027",
-    headline: "Master Python and Build a",
-    headlineAccent: "Real-World Python Project",
-    subheadline:
-      "Start from zero and finish with strong Python fundamentals, clean code habits and a project you can show in interviews.",
-    image: "/assets/Projects/Python.png",
-    phaseTitles: ["Python Basics", "Data Structures & Logic", "Files, Modules & Errors", "OOP, Threads & Capstone"],
-    whatYouBuild: [
-      { title: "Command-Line Tools", description: "Automate everyday tasks with scripts and file handling." },
-      { title: "Data Processing Programs", description: "Use data structures and regular expressions effectively." },
-      { title: "Object-Oriented Applications", description: "Design reusable classes, modules and packages." },
-      { title: "Capstone Python Project", description: "A complete project with threading and socket programming." },
+      "Python Programming Internship 2027 by LinuxWorld: data types, control flow, data structures, functions, files, exceptions, OOP and automation in 14 modules with 8 mini projects and a capstone.",
+    keywords: [
+      "Python Programming Internship 2027",
+      "Python summer training for students",
+      "LinuxWorld Summer Internship 2027",
+      "Technical Internship for College Students",
+      "Python OOP and automation course",
     ],
-    outcomes: [
-      "Write clean, reusable Python code",
-      "Handle files, errors and modules like a professional",
-      "Apply object-oriented design in projects",
-      "Get ready for data science, web and automation roles",
+    headlineAccent: "Python Programming",
+    image: { src: `${CDN}/v1796896196/Python.png`, alt: "Python Programming Summer Internship 2027 by LinuxWorld" },
+    about: [
+      "Python is used for automation, web development, data science and AI. Its simple syntax makes it a common first programming language for engineering students, and a strong base for almost every other technology track.",
+      "Across 14 modules you learn Python from installation to object-oriented programming: data types, operators, control flow, strings, lists, tuples, dictionaries and sets, functions, file handling, exception handling, modules and libraries, OOP, automation with the OS module, and sending emails, WhatsApp messages and SMS from Python. You build 8 mini projects and finish with a CLI-based Student Management System as the capstone project.",
     ],
-    // YouTube learner videos for this course, e.g. { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }
-    videos: [],
-    brochure: brochure("python-programming"),
+    pricing: pricingFrom(2),
   }),
-  make({
-    dataIndex: 4,
+  // MERN - Full Stack Web Development. Source: brocher/MERN - Full Stack Web Development.pdf
+  fromBrochure({
+    brochure: BROCHURES.mern,
     slug: "mern-stack-web-development-summer-internship",
     shortTitle: "MERN Full Stack Web Development",
-    seoTitle: "MERN Full Stack Web Development Summer Internship 2027 | Live Project & Certificate",
+    seoTitle: "MERN Stack Internship 2027 | Full Stack Web Development Training | LinuxWorld",
     seoDescription:
-      "Build a production-grade full stack app with MongoDB, Express, React and Node.js in a 4-6 week MERN stack summer internship 2027. Live project and certificate.",
-    keywords: ["MERN stack summer internship 2027", "full stack web development internship", "React Node.js summer training", "MongoDB Express React Node course"],
-    badge: "100% Project based Summer Industrial Training 2027",
-    headline: "Build & Ship a Real",
-    headlineAccent: "MERN Stack Product",
-    subheadline:
-      "Go from HTML to a deployed full stack application with React, Node.js, Express and MongoDB, guided by industry mentors.",
-    image: "/assets/Projects/MERN.png",
-    phaseTitles: ["Web Foundations", "Modern JavaScript & React", "Backend with Node & Express", "Database, Integration & Capstone"],
-    whatYouBuild: [
-      { title: "Responsive React Frontend", description: "Component-driven UI with hooks and routing." },
-      { title: "REST API with Node & Express", description: "Structured APIs with validation and error handling." },
-      { title: "MongoDB Data Layer", description: "Schema design and queries for real application data." },
-      { title: "Deployed Capstone Project", description: "Authentication, CRUD and deployment of a product-style app." },
+      "MERN Stack Internship 2027 by LinuxWorld: HTML5, CSS3, JavaScript ES6+, Git, Node.js, Express.js REST APIs, MongoDB, authentication and deployment in 10 modules with 15 projects.",
+    keywords: [
+      "MERN Stack Internship 2027",
+      "Full Stack Web Development Summer Internship 2027",
+      "LinuxWorld Summer Internship 2027",
+      "Summer Internship for Engineering Students",
+      "Node.js Express MongoDB training",
     ],
-    outcomes: [
-      "Design and build full stack applications end to end",
-      "Create and consume REST APIs confidently",
-      "Use Git and GitHub like a professional team",
-      "Present a deployable project in interviews",
+    headlineAccent: "MERN - Full Stack Web Development",
+    image: { src: `${CDN}/v1796896196/MERN.png`, alt: "MERN Full Stack Web Development Summer Internship 2027 by LinuxWorld" },
+    about: [
+      "A full stack developer builds both sides of a web application: the pages people use in the browser, and the server, APIs and database behind them. Understanding the whole request-response flow is what lets you build and ship a complete product on your own.",
+      "This internship covers 10 modules: how the internet and web applications work, HTML5, CSS3 and responsive design, JavaScript fundamentals and modern ES6+, Git and GitHub, backend development with Node.js, REST APIs with Express.js, MongoDB, and authentication, deployment and best practices. Every module ends with a hands-on project, and five capstone projects include a portfolio website, a CRUD management system, an e-commerce or booking application and an admin dashboard.",
     ],
-    // YouTube learner videos for this course, e.g. { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }
-    videos: [],
-    brochure: brochure("mern-stack"),
+    pricing: pricingFrom(4),
   }),
   // Mastering GenAI : Prompt Engineering to AI Agents
   // Source of truth: LinuxWorld brochure PDF. Keep wording exactly as printed.
@@ -517,97 +611,129 @@ const allPages: ProjectPage[] = [
       // Uncomment once it is set to Public or Unlisted.
       // { youtubeUrl: "https://www.youtube.com/shorts/w00RMkRp1Oc", name: "Venaya Mulani", college: "LNMIIT" },
     ],  },
-  // ---- Courses without a brochure/data.ts entry yet. Starter content: replace with final brochure copy. ----
+  // ---- Java Programming: no official brochure yet. Starter content: replace with final brochure copy. ----
   // TODO: set the real price and Razorpay payment link (these use the standard price and the application form).
   make({
+    slug: "java-programming-summer-internship",
+    shortTitle: "Java Programming",
+    seoTitle: "Java Programming Summer Internship 2027 | Live Project & Certificate",
+    seoDescription:
+      "Become a Java developer: learn Core Java, OOP, collections, JDBC and build real-world applications with hands-on projects in a summer internship 2027 with certificate.",
+    keywords: ["java summer internship 2027", "java programming training for students", "core java OOP course", "java developer internship"],
+    badge: "100% Project based Summer Industrial Training 2027",
+    headline: "Summer Industrial Training on",
+    headlineAccent: "Java Programming",
+    subheadline: "Master the Concepts of Java Programming",
+    image: "/assets/Projects/Python.png", // TODO: replace with a Java image
+    topics: ["Java Fundamentals", "Data Types, Operators & Control Flow", "Methods & Arrays", "Object-Oriented Programming", "Inheritance & Polymorphism", "Exception Handling", "Collections Framework", "File I/O & Streams", "Multithreading", "JDBC & Databases", "Java 8+ Features (Lambdas & Streams)", "Capstone Java Project"],
+    pricing: { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" },
+    phaseTitles: ["Java Basics", "Object-Oriented Programming", "Collections, Threads & I/O", "JDBC & Capstone"],
+    whatYouBuild: [
+      { title: "Console Applications", description: "Solve real problems with clean, well-structured Java code." },
+      { title: "OOP-Based Systems", description: "Design reusable classes, interfaces and packages." },
+      { title: "Database-Connected App", description: "Store and fetch data with JDBC." },
+      { title: "Capstone Java Project", description: "A complete application with collections, threads and file handling." },
+    ],
+    outcomes: [
+      "Write clean, object-oriented Java code",
+      "Use collections, exceptions and multithreading confidently",
+      "Connect Java applications to databases",
+      "Prepare for Java developer roles and interviews",
+    ],
+    videos: [],
+    brochure: brochure("java-programming"),
+  }),
+  // Data Analytics & Visualization. Source: brocher/Data Analytics & Visualization.pdf
+  fromBrochure({
+    brochure: BROCHURES.da,
     slug: "data-analytics-visualization-summer-internship",
     shortTitle: "Data Analytics & Visualization",
-    seoTitle: "Data Analytics & Visualization Summer Internship 2027 | Live Project & Certificate",
+    seoTitle: "Data Analytics Summer Internship 2027 | Excel, SQL, Python & Power BI | LinuxWorld",
     seoDescription:
-      "Learn data analytics: analyze data, create insights and build dashboards with Excel, SQL, Python and Power BI in a 4-6 week summer internship 2027 with live projects and certificate.",
-    keywords: ["data analytics summer internship 2027", "data visualization training", "Power BI SQL Python course", "data analyst internship for students"],
-    badge: "100% Project based Summer Industrial Training 2027",
-    headline: "Turn Raw Data into Decisions with",
+      "Data Analytics Summer Internship 2027 by LinuxWorld: Excel, SQL, Python, data cleaning, EDA and dashboards in Power BI and Tableau across 10 modules with 15 hands-on projects.",
+    keywords: [
+      "Data Analytics Summer Internship 2027",
+      "Data visualization training Power BI Tableau",
+      "LinuxWorld Summer Internship 2027",
+      "Summer Internship for Engineering Students",
+      "Excel SQL Python analytics course",
+    ],
     headlineAccent: "Data Analytics & Visualization",
-    subheadline: "Learn Data Analytics | Analyze data, create insights, and make data-driven decisions.",
-    image: "/assets/Projects/FullStackML.png", // TODO: replace with a Data Analytics image
-    topics: ["Excel for Analytics", "SQL & Databases", "Python for Data Analysis", "NumPy & Pandas", "Data Cleaning & Preparation", "Exploratory Data Analysis", "Statistics for Analytics", "Data Visualization with Matplotlib & Seaborn", "Power BI Dashboards", "Storytelling with Data", "Business Case Studies", "Capstone Analytics Project"],
-    pricing: { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" },
-    phaseTitles: ["Excel & SQL Foundations", "Python for Data Analysis", "Visualization & Dashboards", "Business Analytics & Capstone"],
-    whatYouBuild: [
-      { title: "Data Cleaning Pipelines", description: "Prepare messy real-world datasets for analysis." },
-      { title: "Exploratory Analysis Reports", description: "Find patterns and insights with statistics and charts." },
-      { title: "Interactive Dashboards", description: "Build business dashboards in Power BI." },
-      { title: "Capstone Analytics Project", description: "Answer a real business question end to end." },
+    image: { src: `${CDN}/v1796896196/Data_Analytics.png`, alt: "Data Analytics & Visualization Summer Internship 2027 by LinuxWorld" },
+    about: [
+      "Data analytics turns raw business data into answers: what happened, why it happened, what is likely to happen next and what should be done. Retail, finance, healthcare, marketing and operations teams use it every day to make decisions.",
+      "Over 10 modules you move from Excel basics and advanced Excel reporting to SQL, Python with NumPy and Pandas, data cleaning and preparation, exploratory data analysis, and dashboards in Power BI and Tableau, ending with business reporting and career readiness. Each module ends with a hands-on project, and five capstone projects cover sales performance, customer behaviour, marketing campaigns, operations KPIs and an industry-level analytics case.",
     ],
-    outcomes: [
-      "Clean, analyze and visualize data with SQL, Python and Power BI",
-      "Turn data into insights for business decisions",
-      "Build a dashboard portfolio for interviews",
-      "Prepare for data analyst roles",
-    ],
-    videos: [],
-    brochure: brochure("data-analytics"),
+    pricing: PENDING_PRICING,
   }),
-  make({
+  // Linux Administration. Source: brocher/Linux Admin.pdf
+  fromBrochure({
+    brochure: BROCHURES.linux,
     slug: "linux-system-administration-summer-internship",
     shortTitle: "LINUX System Administration",
-    seoTitle: "Linux System Administration Summer Internship 2027 | Hands-on Labs & Certificate",
+    seoTitle: "Linux Administration Internship 2027 | RHEL, Shell Scripting & Networking | LinuxWorld",
     seoDescription:
-      "Become a Linux expert: learn Linux administration, file management, permissions and real-time server handling with hands-on labs in a 4-6 week summer internship 2027.",
-    keywords: ["linux summer internship 2027", "linux system administration training", "linux server administration course", "RHCSA style training for students"],
-    badge: "100% Project based Summer Industrial Training 2027",
-    headline: "Run Real Servers with",
-    headlineAccent: "Linux System Administration",
-    subheadline: "Become a Linux Expert | Learn Linux Administration, file management, permissions & real-time server handling with hands-on labs.",
-    image: "/assets/TechStackLogo/linux7.png", // TODO: replace with a Linux image
-    topics: ["Linux Fundamentals & Installation", "Linux Commands & Shell", "File System & File Management", "Users, Groups & Permissions", "Package Management", "Process & Service Management", "Disk, Partitions & LVM", "Networking & SSH", "Shell Scripting", "Web, FTP & DNS Servers", "Firewall & SELinux Basics", "Job Scheduling & Logs"],
-    pricing: { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" },
-    phaseTitles: ["Linux Basics & Commands", "Users, Permissions & Storage", "Networking & Services", "Scripting, Security & Capstone"],
-    whatYouBuild: [
-      { title: "Managed Linux Server", description: "Install, configure and secure a Linux server." },
-      { title: "User & Permission Setup", description: "Control access with users, groups and permissions." },
-      { title: "Automation Scripts", description: "Automate admin tasks with shell scripting." },
-      { title: "Capstone Server Project", description: "Host and manage web services on Linux." },
+      "Linux Administration Internship 2027 by LinuxWorld: commands, processes, file system, users, permissions, shell scripting, storage and networking on RHEL in 15 modules with hands-on projects.",
+    keywords: [
+      "Linux Administration Internship 2027",
+      "Linux system administration summer training",
+      "LinuxWorld Summer Internship 2027",
+      "Technical Internship for College Students",
+      "RHEL shell scripting course",
     ],
-    outcomes: [
-      "Administer Linux servers with confidence",
-      "Manage users, files, storage and services",
-      "Automate routine tasks with shell scripts",
-      "Prepare for DevOps, cloud and sysadmin roles",
+    headlineAccent: "Linux Administration",
+    image: { src: `${CDN}/v1796896197/Linux.png`, alt: "Linux Administration Summer Internship 2027 by LinuxWorld" },
+    about: [
+      "Linux runs most servers, cloud platforms and DevOps pipelines, so system administrators, cloud engineers and DevOps engineers all need to work confidently on the Linux command line.",
+      "In 15 modules you set up a lab on Oracle VirtualBox and learn Linux fundamentals, basic commands, process and service management, the Linux file system, shell variables, text editors, input/output and pipes, archiving and backup, user and group management, permissions and security, shell scripting, storage and disk management, and networking. Mini projects are built along the way, and the course ends with a shell scripting capstone project.",
     ],
-    videos: [],
-    brochure: brochure("linux-system-administration"),
+    pricing: PENDING_PRICING,
   }),
-  make({
+  // Cyber Security & Ethical Hacking. Source: brocher/Cyber Security & Ethical Hacking.pdf
+  fromBrochure({
+    brochure: BROCHURES.cyber,
     slug: "ethical-hacking-cyber-security-summer-internship",
     shortTitle: "Ethical Hacking / Cyber Security",
-    seoTitle: "Ethical Hacking & Cyber Security Summer Internship 2027 | Hands-on Labs & Certificate",
+    seoTitle: "Cyber Security Internship 2027 | Ethical Hacking Summer Training | LinuxWorld",
     seoDescription:
-      "Become an ethical hacker: identify vulnerabilities, secure systems and protect networks with hands-on labs in a 4-6 week cyber security summer internship 2027.",
-    keywords: ["ethical hacking summer internship 2027", "cyber security training for students", "penetration testing course", "network security internship"],
-    badge: "100% Project based Summer Industrial Training 2027",
-    headline: "Find and Fix Vulnerabilities with",
-    headlineAccent: "Ethical Hacking / Cyber Security",
-    subheadline: "Become an Ethical Hacker | Learn to identify vulnerabilities, secure systems, and protect networks with hands-on labs.",
-    image: "/assets/Projects/CloudFullStack.png", // TODO: replace with a Cyber Security image
-    topics: ["Cyber Security Fundamentals", "Networking Essentials", "Linux for Security", "Footprinting & Reconnaissance", "Scanning & Enumeration", "Vulnerability Assessment", "System Hacking & Privilege Escalation", "Web Application Security (OWASP Top 10)", "Wireless & Network Attacks", "Malware & Social Engineering Basics", "Cryptography Basics", "Incident Response & Reporting"],
-    pricing: { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" },
-    phaseTitles: ["Security & Networking Foundations", "Recon, Scanning & Vulnerabilities", "Attacks & Web Security", "Defense, Reporting & Capstone"],
-    whatYouBuild: [
-      { title: "Security Lab Setup", description: "A safe, isolated environment for practising attacks." },
-      { title: "Vulnerability Assessment Report", description: "Scan systems and document findings." },
-      { title: "Web App Penetration Test", description: "Test an application against the OWASP Top 10." },
-      { title: "Capstone Security Project", description: "Find, exploit (in a lab) and fix real vulnerabilities." },
+      "Cyber Security Internship 2027 by LinuxWorld: Kali Linux, recon, Nmap, Metasploit, OWASP Top 10, Burp Suite, wireless, Active Directory and bug bounty across 25 modules with 15 projects.",
+    keywords: [
+      "Cyber Security Internship 2027",
+      "Ethical Hacking Summer Internship 2027",
+      "LinuxWorld Summer Internship 2027",
+      "Summer Internship for Engineering Students",
+      "Kali Linux Metasploit Burp Suite training",
     ],
-    outcomes: [
-      "Identify and assess vulnerabilities ethically",
-      "Secure systems and protect networks",
-      "Write professional security reports",
-      "Prepare for cyber security roles and certifications",
+    headlineAccent: "Ethical Hacking & Cyber Security",
+    image: { src: `${CDN}/v1796896195/Ethical_hacking.png`, alt: "Ethical Hacking & Cyber Security Summer Internship 2027 by LinuxWorld" },
+    about: [
+      "Ethical hacking is the authorised practice of testing systems, networks and applications the way an attacker would, so the weaknesses can be fixed before they are misused. Security teams need people who understand both attack and defence.",
+      "This internship follows that full cycle across 25 modules: lab setup and Linux essentials, reconnaissance, scanning and vulnerability analysis, system hacking, privilege escalation, web application hacking (OWASP Top 10), password, network and wireless attacks, Python for cybersecurity, payloads, Active Directory, bug bounty, anonymity, cloud and mobile security basics, malware analysis, blue-team defence, and CTF and reporting. Every technique is practised in a lab environment, with 12 mini projects and 3 capstone projects, including a full penetration test.",
     ],
-    videos: [],
-    brochure: brochure("ethical-hacking-cyber-security"),
+    pricing: PENDING_PRICING,
+  }),
+  // Salesforce Administration. Source: brocher/Salesforce Administration.pdf
+  fromBrochure({
+    brochure: BROCHURES.sf,
+    slug: "salesforce-administration-summer-internship",
+    shortTitle: "Salesforce Administration",
+    seoTitle: "Salesforce Internship 2027 | Salesforce Administration Summer Training | LinuxWorld",
+    seoDescription:
+      "Salesforce Internship 2027 by LinuxWorld: CRM, data modelling, security, automation, data management, reports, dashboards, Lightning, Sales and Service Cloud in 12 modules with 15 projects.",
+    keywords: [
+      "Salesforce Internship 2027",
+      "Salesforce Administration summer training",
+      "LinuxWorld Summer Internship 2027",
+      "Technical Internship for College Students",
+      "Salesforce admin CRM course",
+    ],
+    headlineAccent: "Salesforce Administration",
+    image: { src: "/assets/Projects/Salesforce.jpg", alt: "Salesforce Administration Summer Internship 2027 by LinuxWorld" },
+    about: [
+      "Salesforce is a cloud-based CRM platform used by sales, service and marketing teams. A Salesforce administrator configures objects, security, automation, reports and dashboards so these teams can manage leads, customers and support cases without writing code.",
+      "This internship covers 12 modules: Salesforce fundamentals, objects and data modelling, user management and security, automation with workflow rules, Process Builder and approval processes, data management, reports and dashboards, Chatter, Lightning components and UI customisation, Sales Cloud and Service Cloud, change sets and deployment, Salesforce Einstein analytics, and certification guidance. You complete a project after every module and three capstone projects: a lead-to-opportunity sales pipeline, a case management system and an analytics dashboard.",
+    ],
+    pricing: PENDING_PRICING,
   }),
 ];
 
@@ -619,14 +745,18 @@ const COURSE_ORDER = [
   "data-analytics-visualization-summer-internship",
   "linux-system-administration-summer-internship",
   "python-programming-summer-internship",
+  "java-programming-summer-internship",
   "aws-cloud-computing-summer-internship",
   "ethical-hacking-cyber-security-summer-internship",
+  // Hidden for now (page, menus, search and sitemap). Uncomment to show again;
+  // also re-enable its card in coursesData.ts and its option in ApplicationForm.tsx.
+  // "salesforce-administration-summer-internship",
 ];
 
 export const projectPages: ProjectPage[] = COURSE_ORDER.map((slug) => {
   const page = allPages.find((p) => p.slug === slug);
   if (!page) throw new Error(`Missing course page for slug: ${slug}`);
-  return page;
+  return withCourseFaqs(page);
 });
 export const getProjectPage = (slug: string) =>
   projectPages.find((p) => p.slug === slug);

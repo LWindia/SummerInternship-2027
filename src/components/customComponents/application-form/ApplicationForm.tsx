@@ -290,15 +290,18 @@ export function ApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="cloud">AWS CLOUD COMPUTING</SelectItem>
+                    {/* Values are stored in the Google Sheet. Keep existing values unchanged (google-apps-script/Code.gs maps them to labels); new courses use their readable name as the value. */}
+                    <SelectItem value="mldevops">MASTERING GENAI : PROMPT ENGINEERING TO AI AGENTS</SelectItem>
+                    <SelectItem value="clouddevops">MERN FULL STACK WEB DEVELOPMENT</SelectItem>
+                    <SelectItem value="genai">DATA SCIENCE WITH MACHINE LEARNING &amp; AI</SelectItem>
+                    <SelectItem value="Data Analytics & Visualization">DATA ANALYTICS &amp; VISUALIZATION</SelectItem>
+                    <SelectItem value="LINUX System Administration">LINUX SYSTEM ADMINISTRATION</SelectItem>
                     <SelectItem value="fullstack">PYTHON PROGRAMMING</SelectItem>
-                    <SelectItem value="ml"> PYTHON FULL STACK WEB DEVELOPMENT</SelectItem>
-                    <SelectItem value="genai">MACHINE LEARNING - AI</SelectItem>
-                    <SelectItem value="clouddevops"> MERN STACK DEVELOPMENT</SelectItem>
-                    <SelectItem value="mldevops"> GENERATIVE AI + MACHINE LEARNING</SelectItem>
-                    <SelectItem value="fullStackMachineLearning">FULL STACK + MACHINE LEARNING</SelectItem>
-                    <SelectItem value="CloudComputingAndFullStack"> CLOUD COMPUTING + FULL STACK WEB DEVELOPMENT</SelectItem>
-                    <SelectItem value="others"> OTHERS</SelectItem>
+                    <SelectItem value="Java Programming">JAVA PROGRAMMING</SelectItem>
+                    <SelectItem value="cloud">AWS CLOUD COMPUTING</SelectItem>
+                    <SelectItem value="Ethical Hacking / Cyber Security">ETHICAL HACKING / CYBER SECURITY</SelectItem>
+                    {/* Salesforce hidden for now: <SelectItem value="Salesforce Administration">SALESFORCE ADMINISTRATION</SelectItem> */}
+                    <SelectItem value="others">OTHERS</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />

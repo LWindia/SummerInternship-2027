@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
 import toast, { Toaster } from 'react-hot-toast';
+import { optimizedSrc } from "@/lib/optimizedImage";
 import { Poppins } from 'next/font/google';
 
 // Font configurations
@@ -267,7 +268,7 @@ export default function QueryForm() {
             <div 
               className="w-full lg:w-1/2 bg-cover bg-center flex items-center justify-center p-8"
               style={{
-                backgroundImage: `url('/assets/Projects/form.jpg')`,
+                backgroundImage: `url('${optimizedSrc('/assets/Projects/form.jpg', 828)}')`,
                 backgroundBlendMode: 'overlay',
                 backgroundColor: 'rgba(0,0,0,0.6)'
               }}

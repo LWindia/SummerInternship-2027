@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { BsCalendarCheck } from "react-icons/bs";
 import { AiOutlineHourglass } from "react-icons/ai";
 import { Album, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import heroImage from "../../../../public/assets/summer2027.jpeg";
 
 interface FormData {
   fullName: string;
@@ -100,7 +102,14 @@ const Hero2 = () => {
     <div className="h-full mx-auto w-full">
       <div className="hidden md:flex lg:flex w-full">
         <div className="w-2/3">
-          <img className="w-full h-full object-cover" src="/assets/summer2027.jpeg" alt="Hero" />
+          {/* Resized WebP instead of the 5057px original (696 KB) */}
+          <Image
+            className="w-full h-full object-cover"
+            src={heroImage}
+            alt="LinuxWorld Summer Internship 2027"
+            sizes="66vw"
+            priority
+          />
         </div>
 
         <div className="w-1/3 flex items-center justify-center pr-8">
@@ -206,7 +215,7 @@ const Hero2 = () => {
 
       <div className="grid grid-row-2 md:hidden lg:hidden sm:block">
         <div className="mb-2">
-          <img src="/assets/summer2027.jpeg" alt="Hero" />
+          <Image src={heroImage} alt="LinuxWorld Summer Internship 2027" sizes="100vw" className="h-auto w-full" priority />
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import React from "react";
 import localFont from "next/font/local";
 import { Roboto } from 'next/font/google';
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import Navbar from "@/components/customComponents/Navbar";
 import Footer from "@/components/customComponents/Footer";
 import Footer2 from "@/components/customComponents/Footer2";
@@ -25,6 +26,8 @@ const khandFont = localFont(
 
 // https://www.thecreator.one/
 export const metadata: Metadata = {
+  // Makes canonical and Open Graph URLs absolute on every page.
+  metadataBase: new URL(SITE_URL),
   title: "The Creator",
   description: "Summer Internship Industrial Training Program 2026 | Exclusively for Engineering Students",
 };

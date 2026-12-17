@@ -1,18 +1,24 @@
+import type React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProjectPageView from "@/components/customComponents/Projects/ProjectPageView";
 import GenAIPageView from "@/components/customComponents/Projects/GenAIPageView";
 import CloudPageView from "@/components/customComponents/Projects/CloudPageView";
+import { courseShowcase } from "@/components/customComponents/Projects/CourseShowcases";
 
-// Courses with their own hero visual. Every other course uses ProjectPageView.
-const CUSTOM_VIEWS: Record<string, typeof ProjectPageView> = {
+// GenAI and Cloud have their own page views; every other course uses ProjectPageView
+// with its 3D hero visual from CourseShowcases (same template as GenAI).
+const CUSTOM_VIEWS: Record<string, React.ComponentType<{ page: ProjectPage }>> = {
   "generative-ai-machine-learning-summer-internship": GenAIPageView,
   "aws-cloud-computing-summer-internship": CloudPageView,
 };
 import {
   getProjectPage,
   projectPages,
+  type ProjectPage,
 } from "@/components/customComponents/Projects/projectPagesData";
+
+import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -47,8 +53,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function ProjectPageRoute({ params }: { params: { slug: string } }) {
   const page = getProjectPage(params.slug);
   if (!page) notFound();
-  const View = CUSTOM_VIEWS[page.slug] ?? ProjectPageView;
+  const View = CUSTOM_VIEWS[page.slug];
 
+  const pageUrl = `${SITE_URL}/${page.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -56,13 +63,24 @@ export default function ProjectPageRoute({ params }: { params: { slug: string } 
         "@type": "Course",
         name: page.seoTitle,
         description: page.seoDescription,
-        provider: { "@type": "Organization", name: "The Creator" },
+        url: pageUrl,
+        provider: { "@type": "Organization", name: "LinuxWorld Informatics Pvt. Ltd.", sameAs: SITE_URL },
+        syllabusSections: page.curriculum.map((m) => ({ "@type": "Syllabus", name: `${m.week}: ${m.title}` })),
         offers: {
           "@type": "Offer",
           price: page.price.replace(/,/g, "").trim(),
           priceCurrency: "INR",
-          url: page.paymentLink,
+          category: "Paid",
+          url: new URL(page.paymentLink, SITE_URL).toString(),
         },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Summer Internship 2027", item: `${SITE_URL}/#Projects` },
+          { "@type": "ListItem", position: 3, name: page.shortTitle, item: pageUrl },
+        ],
       },
       {
         "@type": "FAQPage",
@@ -81,7 +99,7 @@ export default function ProjectPageRoute({ params }: { params: { slug: string } 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <View page={page} />
+      {View ? <View page={page} /> : <ProjectPageView page={page} visual={courseShowcase(page.slug)} />}
     </>
   );
 }

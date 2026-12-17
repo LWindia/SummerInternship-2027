@@ -1,0 +1,145 @@
+/* Course hero artwork: a transparent PNG shown as a floating 3D object.
+   Each effect has its own wrapper so their transforms never fight:
+   root (perspective) > enter (entrance) > tilt (mouse, set from JS)
+   > float (keyframes) > hover (scale) > fit (per-image scale/offset) > img */
+
+.root {
+  --float-y: -12px;
+  --accent: 255 0 0;
+  --si: 1; /* shadow intensity */
+  position: relative;
+  width: 100%; /* about 91% of a 375px phone, the full right column on desktop */
+  max-width: 680px;
+  margin-inline: auto;
+  perspective: 1300px;
+  /* no background, border or box-shadow: the art sits straight on the hero */
+}
+
+@media (max-width: 767px) {
+  .root {
+    --float-y: -6px;
+  }
+}
+
+.enter {
+  opacity: 0;
+  transform: translateY(28px) scale(0.95);
+}
+
+.entered {
+  animation: heroEnter 1000ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.float {
+  animation: heroFloat var(--float-duration, 6s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.hover {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.root:hover .hover {
+  transform: scale(1.03);
+}
+
+.fit {
+  position: relative;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* contour shadows: they follow the PNG's alpha, so no rectangle appears */
+  filter:
+    drop-shadow(0 28px 36px rgb(0 0 0 / calc(0.6 * var(--si))))
+    drop-shadow(0 0 26px rgb(var(--accent) / calc(0.16 * var(--si))));
+  transition: filter 600ms ease;
+}
+
+.root:hover .img {
+  filter:
+    drop-shadow(0 38px 44px rgb(0 0 0 / calc(0.7 * var(--si))))
+    drop-shadow(0 0 34px rgb(var(--accent) / calc(0.26 * var(--si))));
+}
+
+/* For art whose backdrop is not fully transparent: fade the canvas edges out. */
+.feather {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* Soft contact shadow under the object; shrinks as the object rises. */
+.ground {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -2%;
+  height: 9%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(0 0 0 / calc(0.75 * var(--si))), transparent);
+  filter: blur(10px);
+  animation: heroGround var(--float-duration, 6s) ease-in-out infinite;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--float-y), 0);
+  }
+}
+
+@keyframes heroGround {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.86);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .entered {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .float,
+  .ground {
+    animation: none;
+  }
+  .hover,
+  .img {
+    transition: none;
+  }
+  .root:hover .hover {
+    transform: none;
+  }
+}

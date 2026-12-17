@@ -2,6 +2,7 @@ import React from 'react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Linkedin } from 'lucide-react';
+import { avatarThumb } from '@/lib/cloudinary';
 
 interface StudentProfileCardProps {
   linkedinUrl: string;
@@ -23,8 +24,12 @@ const StudentProfileCard: React.FC<StudentProfileCardProps> = ({
       {/* Left - Student Image */}
       <div className="flex-shrink-0 w-8 h-8 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden bg-gray-100">
         <img
-          src={profileImage}
+          src={avatarThumb(profileImage)}
           alt={`Profile of ${studentName}`}
+          width={80}
+          height={80}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </div>

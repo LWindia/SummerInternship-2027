@@ -1,6 +1,7 @@
 import React from "react";
 import { Card, CardHeader } from "@/components/ui/card";
 import Image from "next/image";
+import { optimizedSrc } from "@/lib/optimizedImage";
 import { Inter,Poppins } from 'next/font/google'
 const poppins = Poppins({
    subsets: ['latin'],
@@ -100,7 +101,7 @@ export default function MediaSection() {
                 {/* Background Image */}
                 <div
                   className="absolute inset-0 bg-cover  transition-transform duration-300 group-hover:scale-110"
-                  style={{ backgroundImage: `url(${media.backgroundImage})` }}
+                  style={{ backgroundImage: `url(${optimizedSrc(media.backgroundImage, 640)})` }}
                 />
                 
                 {/* Overlay */}

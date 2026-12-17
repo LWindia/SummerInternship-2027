@@ -1,5 +1,6 @@
 import React from 'react';
 import { SpeakerProps } from './types';
+import { optimizedSrc } from '@/lib/optimizedImage';
 import { Inter, Poppins } from 'next/font/google'
 import localFont from "next/font/local";
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
@@ -36,7 +37,9 @@ const Tedx2: React.FC<SpeakerProps> = ({
         {/* Main circle with gradient border */}
         <div className="absolute inset-0 rounded-full bg-emerald-500 overflow-hidden">
           <img 
-            src={imageUrl} 
+            src={optimizedSrc(imageUrl, 828)}
+            loading="lazy"
+            decoding="async"
             alt={`${firstName} ${lastName}`}
             className="w-full h-full object-cover"
           />

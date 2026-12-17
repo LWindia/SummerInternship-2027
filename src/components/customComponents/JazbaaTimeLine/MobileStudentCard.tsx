@@ -2,6 +2,7 @@ import React from 'react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Linkedin } from 'lucide-react';
+import { avatarThumb } from '@/lib/cloudinary';
 
 
 interface StudentProfileCardProps {
@@ -25,8 +26,12 @@ const StudentMobileCard: React.FC<StudentProfileCardProps> = ({
       <div className="flex-shrink-0">
         <div className="w-12 h-12 sm:w-8 sm:h-8 md:w-16 md:h-16 rounded-full overflow-hidden bg-gray-100">
           <img
-            src={profileImage} // Dynamic LinkedIn URL from props
+            src={avatarThumb(profileImage)} // small face-cropped thumbnail of the profile photo
             alt={`Profile of ${studentName}`} // Dynamic alt text - more accessible
+            width={64}
+            height={64}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>

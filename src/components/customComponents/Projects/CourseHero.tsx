@@ -2,7 +2,7 @@
 
 // Hero shared by every course page: breadcrumb with Back, badge, headline,
 // feature badges, price and CTAs. The right column is passed in as `visual`
-// (GenAI uses its AI showcase, other courses use CourseImageShowcase).
+// (course artwork from CourseHeroVisual, else a showcase or CourseImageShowcase).
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
