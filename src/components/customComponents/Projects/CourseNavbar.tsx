@@ -31,7 +31,8 @@ const NAV: NavEntry[] = [
     items: [
       { label: "Summer Internship 2027", href: LISTING_URL },
       { label: "Placement", href: "/#Placement" },
-      { label: "Benefits", href: "/#Benefits" },
+      { label: "Certificates", href: "/#certificates" },
+      { label: "Student Stories", href: "/#testimonials" },
       { label: "Previous Summer", href: "/#Preivous" },
       { label: "Apply Now", href: "/application-form" },
     ],

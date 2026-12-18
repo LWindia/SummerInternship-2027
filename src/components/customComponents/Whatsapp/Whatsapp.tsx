@@ -1,67 +1,37 @@
 "use client";
-// src/components/WhatsAppBot.js
-import React, { useState } from "react";
+
+// Floating "Summer Internship Counselling" WhatsApp button, shown on every page.
+// Number and message: src/lib/contact.ts. On a course page the message names
+// that program.
+
+import React from "react";
+import { usePathname } from "next/navigation";
 import { FaWhatsapp } from "react-icons/fa";
+import { WHATSAPP_LABEL, whatsappLink, whatsappProgramMessage } from "@/lib/contact";
+import { track } from "@/lib/track";
+import { getProjectPage } from "../Projects/projectPagesData";
 
 const WhatsAppBot = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const phoneNumber = "9829105960"; // Replace with your desired phone number
-  const photoURL =
-    "https://media.licdn.com/dms/image/v2/C4E0BAQER-Sage-ex_A/company-logo_200_200/company-logo_200_200/0/1639050566015/linuxworld_informatics_pvt_ltd_logo?e=1740009600&v=beta&t=W2qpnHkepg2P04Ynh-QMXIg-Alwj7HRyvLWTPnxbnHM"; // Replace with your desired photo URL
-
-  // Toggle visibility of the chat window
-  const toggleChat = () => {
-    setIsOpen(!isOpen);
-  };
-
-  // Redirects user to WhatsApp chat with the specified phone number
-  const openWhatsAppChat = () => {
-    const whatsappURL = `https://wa.me/${phoneNumber}`;
-    window.open(whatsappURL, "_blank");
-  };
+  const pathname = usePathname();
+  const page = getProjectPage(pathname.replace(/^\//, ""));
+  const href = whatsappLink(page ? whatsappProgramMessage(page.shortTitle) : undefined);
 
   return (
-    <div className="fixed bottom-16 right-5 z-50 sm:bottom-5 sm:right-10">
-      {/* Modal for displaying phone number and additional information */}
-      {isOpen && (
-        <div className="bg-white w-72 sm:w-80 md:w-72 rounded-lg shadow-lg p-4 border border-gray-300 absolute bottom-16 right-0 sm:bottom-24 sm:right-10 md:bottom-28 md:right-0">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-semibold text-gray-800">Contact Us</h3>
-            <button
-              className="text-gray-500 hover:text-red-500"
-              onClick={toggleChat}
-            >
-              &#10005; {/* Close button */}
-            </button>
-          </div>
-          {/* Optional Photo */}
-          {photoURL && (
-            <div className="flex justify-center mb-4">
-              <img
-                src={photoURL}
-                alt="Contact"
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-lg"
-              />
-            </div>
-          )}
-          {/* Clickable phone number */}
-          <div
-            onClick={openWhatsAppChat}
-            className="text-center text-sm sm:text-lg font-semibold text-green-600 cursor-pointer underline hover:text-green-800"
-          >
-            WhatsApp Number: <br/><span>{phoneNumber}</span>
-          </div>
-        </div>
-      )}
-
-      {/* WhatsApp Button */}
-      <button
-        onClick={toggleChat}
-        className="bg-green-500 hover:bg-green-600 text-white p-3 sm:p-4 rounded-full shadow-lg focus:outline-none sm:mb-10"
-      >
-        <FaWhatsapp size={24} className="sm:size-[30]" />
-      </button>
-    </div>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => track("whatsapp_click", { placement: "floating_button", page: pathname })}
+      aria-label={`${WHATSAPP_LABEL} on WhatsApp`}
+      className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full bg-[#25D366] py-2.5 pl-3 pr-4 text-black shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-6 sm:right-6 sm:py-3 sm:pl-4 sm:pr-5"
+      style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+    >
+      <FaWhatsapp className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" aria-hidden />
+      <span className="text-left leading-tight">
+        <span className="block text-[13px] font-bold sm:text-sm">{WHATSAPP_LABEL}</span>
+        <span className="hidden text-[11px] font-medium text-black/70 sm:block">Chat with us on WhatsApp</span>
+      </span>
+    </a>
   );
 };
 

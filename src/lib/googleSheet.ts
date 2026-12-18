@@ -1,7 +1,18 @@
 // Sends a form submission to the Google Apps Script web app, which
 // saves it in the "All Submissions" sheet and emails the team.
 
-export type SheetFormType = 'application' | 'brochure_download' | 'query';
+// Page the form was sent from (e.g. "/aws-cloud-computing-summer-internship"),
+// read from the browser's Referer header. "" when the browser does not send it.
+export function pageFrom(req: Request): string {
+  try {
+    const ref = req.headers.get('referer');
+    return ref ? new URL(ref).pathname : '';
+  } catch {
+    return '';
+  }
+}
+
+export type SheetFormType = 'application' | 'brochure_download' | 'query' | 'counselling';
 
 export async function saveToGoogleSheet(
   formType: SheetFormType,

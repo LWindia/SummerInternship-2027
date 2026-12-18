@@ -2,7 +2,7 @@
 
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import { saveToGoogleSheet } from '@/lib/googleSheet';
+import { pageFrom, saveToGoogleSheet } from '@/lib/googleSheet';
 
 export async function POST(req: Request) {
   try {
@@ -10,7 +10,7 @@ export async function POST(req: Request) {
 
     // 1. Save the row in Google Sheets and email the team (see google-apps-script/Code.gs).
     //    If this fails, the student sees an error and can submit again.
-    await saveToGoogleSheet('application', formData);
+    await saveToGoogleSheet('application', { ...formData, page: pageFrom(req) });
 
     // 2. Confirmation email to the student. The entry is already saved,
     //    so a mail problem here does not fail the submission.

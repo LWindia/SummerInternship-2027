@@ -13,12 +13,12 @@ import { projectPages } from "./Projects/projectPagesData";
 const COURSE_PATHS = new Set(projectPages.map((p) => `/${p.slug}`));
 
 // Navigation Items
+// Homepage sections. The Benefits section is hidden (2026 copy), so it is not linked.
 const NAV_ITEMS = [
-  { href: "#Projects", text: "Projects" },
-
+  { href: "#Projects", text: "Programs" },
+  { href: "#certificates", text: "Certificates" },
+  { href: "#testimonials", text: "Student Stories" },
   { href: "#Placement", text: "Placement" },
-  { href: "#Benefits", text: "Benefits" },
-  // { href: "#JAZBAA", text: "JAZBAA" },
   { href: "#Preivous", text: "Previous Summer" },
 ];
 
@@ -93,9 +93,9 @@ const Navbar: React.FC = () => {
 
   const handleNavClick = (href: string) => {
     closeMobileMenu();
-    document.querySelector(href)?.scrollIntoView({
-      behavior: 'smooth'
-    });
+    const target = document.querySelector(href);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    else router.push(`/${href}`); // section lives on the homepage
   };
 
   // const handleEnquiryClick = () => {
@@ -168,7 +168,7 @@ const Navbar: React.FC = () => {
 
         {/* Desktop CTA Button */}
         <Link
-          href="#query"
+          href="/#query"
           className="hidden lg:block bg-[#ff0000] text-white px-6 py-2 rounded-lg hover:bg-[#ff0000]/90 hover:shadow-lg transition-all duration-300 text-center"
         >
           {buttonText}

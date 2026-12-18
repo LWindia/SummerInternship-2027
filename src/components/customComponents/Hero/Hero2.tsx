@@ -8,6 +8,7 @@ import { AiOutlineHourglass } from "react-icons/ai";
 import { Album, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import heroImage from "../../../../public/assets/summer2027.jpeg";
+import { markLeadSubmitted } from "../LeadPopup/leadStorage";
 
 interface FormData {
   fullName: string;
@@ -67,9 +68,9 @@ const Hero2 = () => {
         throw new Error('Submission failed');
       }
 
-      const data = await response.json();
-      console.log('Form submitted successfully:', data);
+      await response.json();
       setSubmitStatus("success");
+      markLeadSubmitted();
 
       setFormData({
         fullName: "",
@@ -208,6 +209,9 @@ const Hero2 = () => {
                   'Submit Query'
                 )}
               </Button>
+              <p className="text-[10px] leading-snug text-gray-400">
+                By submitting, you agree that LinuxWorld may contact you by call, SMS, WhatsApp or email about the Summer Internship programs.
+              </p>
             </div>
           </div>
         </div>
@@ -289,16 +293,6 @@ const Hero2 = () => {
               </div>
             </div>
 
-            {/* Button Section */}
-            <div className="flex items-center justify-center lg:border-l lg:pl-6 w-full lg:w-auto mt-6 lg:mt-0">
-              <div className="flex flex-col items-center justify-center w-full lg:w-auto">
-                <a href="/application-form" target="_blank" rel="noopener noreferrer" className="w-full lg:w-auto">
-                  <Button className="bg-[#ff0000] w-full lg:w-auto text-sm py-6 px-8 hover:bg-[#ff0000]/90 hover:shadow-lg transition-all duration-300">
-                    Apply Now
-                  </Button>
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>

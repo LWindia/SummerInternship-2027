@@ -28,6 +28,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import ProjectCTA from "./ProjectCTA";
+import CertificateGallery from "../Certificates/CertificateGallery";
+import WhatsAppCTA from "../Whatsapp/WhatsAppCTA";
+import { whatsappProgramMessage } from "@/lib/contact";
 import type { ProjectPage } from "./projectPagesData";
 
 const GRADIENT_TEXT = "text-[#ff0000]";
@@ -278,21 +281,6 @@ export function RoadmapSection({ roadmap }: { roadmap?: ProjectPage["roadmap"] }
 
 /* ---------------- certificates (shown on every course page) ---------------- */
 
-// Sample certificates. "Project_Certificate" is the Certificate of Training;
-// "Internship_Certificate" is the internship letter on LinuxWorld letterhead.
-const CERTIFICATES = [
-  {
-    title: "Summer 2027 Training Certificate",
-    caption: "Certificate of Training from LinuxWorld Informatics Pvt. Ltd.",
-    src: "https://res.cloudinary.com/dgin6wumo/image/upload/v1797424448/Project_Certificate_kyh8d1.jpg",
-  },
-  {
-    title: "Internship Certificate",
-    caption: "Internship (Project) Certificate for your live project",
-    src: "https://res.cloudinary.com/dgin6wumo/image/upload/v1797424434/Internship_Certificate_otw9fb.jpg",
-  },
-];
-
 export function CertificationSection({ page }: { page: ProjectPage }) {
   return (
     <section aria-labelledby="certification-heading" className="container mx-auto max-w-5xl px-4 py-12 md:py-16">
@@ -302,41 +290,7 @@ export function CertificationSection({ page }: { page: ProjectPage }) {
       <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-gray-300 md:text-lg">
         Complete your {page.shortTitle} summer training and get both certificates for your resume.
       </p>
-      <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-6">
-        {CERTIFICATES.map((c) => (
-          <li key={c.title}>
-            <figure className="group h-full rounded-2xl bg-gradient-to-br from-[#ff0000] via-[#7a0b0b] to-[#ff0000]/60 p-[1.5px] shadow-[0_0_40px_-12px_rgba(255,0,0,0.6)]">
-              <div className="flex h-full flex-col rounded-[calc(1rem-1.5px)] bg-gradient-to-br from-[#1f0606] via-[#0b0202] to-[#1a0505] p-2 sm:p-4">
-                <a
-                  href={c.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block overflow-hidden rounded-xl bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff0000]"
-                  aria-label={`Open ${c.title} sample in a new tab`}
-                >
-                  <Image
-                    src={c.src}
-                    alt={`Sample ${c.title}, LinuxWorld Informatics Pvt. Ltd.`}
-                    width={900}
-                    height={1300}
-                    sizes="(min-width: 1024px) 460px, 46vw"
-                    className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
-                  />
-                </a>
-                <figcaption className="mt-2.5 flex items-start gap-2 sm:mt-4 sm:gap-3">
-                  <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ff0000]/15 ring-1 ring-[#ff0000]/30 sm:flex">
-                    <Award className="h-5 w-5 text-[#ff0000]" aria-hidden />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-bold leading-tight text-white sm:text-lg md:text-xl">{c.title}</span>
-                    <span className="mt-0.5 block text-[11px] leading-snug text-gray-300 sm:text-sm">{c.caption}</span>
-                  </span>
-                </figcaption>
-              </div>
-            </figure>
-          </li>
-        ))}
-      </ul>
+      <CertificateGallery className="mt-8" />
     </section>
   );
 }
@@ -392,6 +346,16 @@ export function FinalCTA({ page }: { page: ProjectPage }) {
             </h2>
             <p className="mt-2 text-gray-300">
               {starts ? `${starts} Training Starts · ` : ""}₹{page.price} +Taxes
+            </p>
+            <p className="mt-2 text-sm text-gray-300">
+              Have questions first?{" "}
+              <WhatsAppCTA
+                placement="course_final_cta"
+                variant="link"
+                label="Talk to a counsellor on WhatsApp"
+                message={whatsappProgramMessage(page.shortTitle)}
+                className="text-sm"
+              />
             </p>
           </div>
           <ProjectCTA courseName={page.shortTitle} paymentLink={page.paymentLink} brochurePdfUrl={page.brochurePdfUrl} />

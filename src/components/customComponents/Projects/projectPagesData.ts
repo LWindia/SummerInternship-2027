@@ -24,17 +24,23 @@ export interface ProjectPage {
   price: string;
   originalPrice: string;
   paymentLink: string;
-  brochurePdfUrl: string;
+  brochurePdfUrl: string; // "" = no PDF yet (brochure shared by a counsellor)
   stats: { value: string; label: string }[];
   tech: string[];
   // points: optional bullet list, shown instead of description when present
   // label: optional card label, e.g. "Mini Project 1" (default "Project 01")
-  whatYouBuild: { title: string; description: string; points?: string[]; label?: string }[];
+  // tag: optional highlight pill, e.g. "Summer 2027 Capstone Project"
+  // intro: optional paragraph above the points; a point ending in ":" is a sub-heading
+  // tech: optional "Technologies" line
+  whatYouBuild: { title: string; description: string; points?: string[]; label?: string; tag?: string; intro?: string; tech?: string[] }[];
   // outcome: optional "Learning Outcome" line, shown only when present
   // projectsAfter: optional project numbers (1-based, from whatYouBuild) shown right
   // after this module. If any module sets it, the page uses the large
   // "modules + projects in between" curriculum layout instead of the roadmap.
-  curriculum: { week: string; title: string; topics: string[]; outcome?: string; projectsAfter?: number[] }[];
+  // tag: optional highlight pill on the module, e.g. "New in Summer 2027"
+  curriculum: { week: string; title: string; topics: string[]; outcome?: string; projectsAfter?: number[]; tag?: string }[];
+  curriculumTag?: string; // pill above the Course Content heading, e.g. "2027 Updated Curriculum"
+  careers?: string[]; // "Career Opportunities" card at the end of the course content
   outcomes: string[];
   faqs: { question: string; answer: string; points?: string[] }[];
   // Learner video testimonials for this course. Paste YouTube links here, e.g.
@@ -162,7 +168,7 @@ const make = (s: Spec): ProjectPage => {
     price: source.price.trim(),
     originalPrice: source.originalPrice.trim(),
     paymentLink: source.registerLink.trim(),
-    brochurePdfUrl: s.brochure, // Dummy - replace with real brochure PDF
+    brochurePdfUrl: s.brochure,
     stats: LW_STATS,
     tech: topics.slice(0, 12),
     whatYouBuild: s.whatYouBuild,
@@ -173,7 +179,11 @@ const make = (s: Spec): ProjectPage => {
   };
 };
 
-const brochure = (name: string) => `https://example.com/brochures/${name}-brochure.pdf`;
+// No official PDF yet: "" makes the Download Brochure form collect the student's
+// details so a counsellor can share the brochure (never a dummy link in production).
+// When the PDF arrives, put it in public/brochures and use "/brochures/<file>.pdf".
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const brochure = (_name: string) => "";
 
 // ---- Shared LinuxWorld brochure content (identical in the GenAI and Cloud brochures) ----
 
@@ -227,13 +237,13 @@ const pricingFrom = (dataIndex: number) => ({
 // TODO: set the real price and Razorpay payment link for these courses.
 const PENDING_PRICING = { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" };
 
-const isCapstone = (label: string) => /capstone/i.test(label);
+export const isCapstone = (p: { label?: string; tag?: string }) => /capstone/i.test(`${p.label ?? ""} ${p.tag ?? ""}`);
 
 // Course-specific FAQs for brochure courses, answered only from the page's own
 // curriculum, tools and projects (which come from the brochure).
 const brochureFaqs = (p: ProjectPage) => {
-  const minis = p.whatYouBuild.filter((x) => !isCapstone(x.label ?? ""));
-  const capstones = p.whatYouBuild.filter((x) => isCapstone(x.label ?? ""));
+  const minis = p.whatYouBuild.filter((x) => !isCapstone(x));
+  const capstones = p.whatYouBuild.filter((x) => isCapstone(x));
   const projectText = [
     minis.length ? `${minis.length} mini ${minis.length === 1 ? "project" : "projects"} built alongside the modules` : "",
     capstones.length
@@ -343,27 +353,27 @@ const allPages: ProjectPage[] = [
     ],
     pricing: pricingFrom(0),
   }),
-  // Cloud Computing (AWS + Azure)
-  // Source of truth: LinuxWorld "Summer Industrial Training on CLOUD COMPUTING" brochure.
-  // Keep wording exactly as printed. Price and payment link are unchanged (data.ts index 1).
+  // Cloud Computing: "AI-Native Cloud Engineering & Automation", Summer Industrial
+  // Training 2027 (2027 Updated Curriculum, as supplied). Keep wording as printed.
+  // Price and payment link are unchanged (data.ts index 1).
   {
     slug: "aws-cloud-computing-summer-internship",
     shortTitle: "AWS Cloud Computing",
-    seoTitle: "Cloud Computing Summer Internship 2027 | AWS & Azure Training | LinuxWorld",
+    seoTitle: "AWS Cloud Computing Summer Internship 2027 | AI-Native Cloud Engineering & Automation | LinuxWorld",
     seoDescription:
-      "Cloud Computing Summer Internship 2027 by LinuxWorld: AWS EC2, IAM, S3, VPC, serverless, RDS, CloudWatch, Boto3 automation and Microsoft Azure across 19 modules with 8 projects.",
+      "AWS Cloud Computing Summer Internship 2027 by LinuxWorld: Linux, EC2, IAM, VPC, S3, RDS, serverless, Docker, ECS, Terraform, GitHub Actions, CloudOps and Amazon Bedrock across 12 modules with 5 minor projects and a capstone.",
     keywords: [
-      "Cloud Computing Summer Internship 2027",
+      "AWS Cloud Computing Summer Internship 2027",
+      "AI-Native Cloud Engineering & Automation",
       "Summer Industrial Training on Cloud Computing",
-      "AWS summer internship 2027",
-      "Microsoft Azure training",
+      "AWS Terraform Docker training for students",
       "LinuxWorld Summer Internship 2027",
     ],
     badge: "100% Project based Summer Industrial Training 2027",
     headline: "Summer Industrial Training on",
     headlineAccent: "Cloud Computing",
-    subheadline: "Master the Concepts of Cloud Computing",
-    image: { src: "/assets/Projects/AWS.png", alt: "Cloud Computing Summer Internship 2027 by LinuxWorld" },
+    subheadline: "Master Cloud Infrastructure, Application Deployment, Cloud Automation, Security & CloudOps",
+    image: { src: "/assets/Projects/AWS.png", alt: "AWS Cloud Computing Summer Internship 2027 by LinuxWorld" },
     duration: "45/60/90 Days",
     mode: "Online & Offline Available",
     price: NewData.projects[1].price.trim(),
@@ -371,84 +381,173 @@ const allPages: ProjectPage[] = [
     paymentLink: NewData.projects[1].registerLink.trim(),
     brochurePdfUrl: BROCHURE_CLOUD.url,
     stats: LW_STATS,
+    // "Technologies You Will Work With"
     tech: [
       "AWS",
-      "Microsoft Azure",
-      "GCP",
-      "Amazon EC2",
-      "AMI",
-      "IAM",
-      "MFA",
-      "RBAC",
-      "Amazon S3",
-      "EBS",
-      "EFS",
-      "VPC",
-      "Internet Gateway",
-      "NAT",
-      "Security Groups",
-      "NACL",
-      "Load Balancer",
-      "Auto Scaling",
-      "AWS Lambda",
-      "API Gateway",
-      "Amazon RDS",
-      "DynamoDB",
-      "CloudWatch",
-      "CloudTrail",
-      "Infrastructure as Code",
-      "AWS CloudFormation",
+      "Linux",
+      "Docker",
+      "Terraform",
       "Python",
       "Boto3",
-      "Azure Resource Manager",
-      "Azure Virtual Machines",
-      "Azure Storage",
-      "Azure Virtual Network",
+      "Git",
+      "GitHub Actions",
+      "Amazon ECS",
+      "Amazon RDS",
+      "CloudWatch",
+      "Amazon Bedrock",
     ],
-    // Mini Projects 1-3 sit between modules (as in the brochure); Capstone Projects 1-5 follow Module 19.
-    whatYouBuild: brochureProjects([
-      ["Static Website Hosting", ["Design static website hosting using S3", "Understand object storage and accessibility", "Focus on cost-efficient hosting model"], "Mini Project 1"],
-      ["Secure Access Design", ["Design IAM-based access control system", "Apply least privilege principle", "Define role-based access"], "Mini Project 2"],
-      ["Custom VPC Design", ["Design secure network architecture", "Create subnet segmentation", "Define routing and access control"], "Mini Project 3"],
-      ["Scalable Web App Architecture (AWS)", ["Design scalable and highly available system", "Integrate EC2, S3, Load Balancer, Auto Scaling", "Implement monitoring with CloudWatch"], "Capstone Project 1"],
-      ["Secure Cloud Infrastructure Design (AWS)", ["Design secure architecture using IAM and VPC", "Implement logging and auditing with CloudTrail", "Apply encryption and security controls"], "Capstone Project 2"],
-      ["Multi-Tier Application Architecture", ["Design 3-tier architecture (Web, App, Database)", "Use EC2 and RDS", "Implement scalability and isolation"], "Capstone Project 3"],
-      ["Cloud Automation using Python (Boto3)", ["Design automation workflows", "Manage AWS resources programmatically", "Automate operations and backups"], "Capstone Project 4"],
-      ["Microsoft Azure Application Architecture", ["Design application deployment on Azure", "Use Azure VM, Storage, Networking", "Implement monitoring using Azure tools"], "Capstone Project 5"],
-    ]),
-    curriculum: brochureModules(
+    curriculumTag: "2027 Updated Curriculum",
+    // Minor Projects follow Modules 2, 4, 6, 7 and 10; the capstone follows Module 12.
+    whatYouBuild: [
+      {
+        label: "Minor Project 01",
+        title: "CloudLaunch – Live Application Hosting Platform",
+        points: [
+          "Deploy a live web application on AWS",
+          "Configure the Linux server environment",
+          "Implement secure remote access",
+          "Automate server initialization",
+          "Troubleshoot application availability issues",
+        ],
+        tech: ["Linux", "Amazon EC2", "SSH", "User Data"],
+      },
+      {
+        label: "Minor Project 02",
+        title: "CloudVault – Secure Enterprise Network",
+        points: [
+          "Design a custom enterprise VPC",
+          "Configure public and private subnets",
+          "Implement controlled internet access",
+          "Secure internal application servers",
+          "Configure routing and network access policies",
+        ],
+        tech: ["AWS VPC", "IAM", "EC2", "Security Groups", "Route Tables"],
+      },
+      {
+        label: "Minor Project 03",
+        title: "ScaleX – High-Availability Application Platform",
+        points: [
+          "Deploy an application across multiple cloud servers",
+          "Implement automated traffic distribution",
+          "Configure dynamic infrastructure scaling",
+          "Integrate a managed database",
+          "Simulate server failures and automatic recovery",
+        ],
+        tech: ["EC2", "ELB", "Auto Scaling", "RDS", "CloudWatch"],
+      },
+      {
+        label: "Minor Project 04",
+        title: "EventFlow – Automated Cloud Document Processing System",
+        points: [
+          "Develop an automated document processing application",
+          "Trigger backend operations on file upload",
+          "Manage asynchronous processing tasks",
+          "Send automated processing notifications",
+          "Monitor the complete serverless workflow",
+        ],
+        tech: ["S3", "Lambda", "API Gateway", "SQS", "SNS"],
+      },
+      {
+        label: "Minor Project 05",
+        title: "CloudPilot – Automated Cloud Deployment System",
+        points: [
+          "Automate infrastructure provisioning using Terraform",
+          "Manage application source code using GitHub",
+          "Automate container image creation",
+          "Publish container images to Amazon ECR",
+          "Automatically deploy application updates on AWS",
+        ],
+        tech: ["Terraform", "GitHub Actions", "Docker", "Amazon ECR", "Amazon ECS"],
+      },
+      {
+        label: "Major Industry Project",
+        tag: "Summer 2027 Capstone Project",
+        title: "ShopCloud – Enterprise E-Commerce Application Deployment on AWS",
+        intro:
+          "Deploy a complete e-commerce application on AWS using a secure, scalable and highly available cloud infrastructure inspired by real-world online shopping platforms.",
+        points: [
+          "Application Features:",
+          "Customer registration and authentication",
+          "Product catalog and search functionality",
+          "Shopping cart management",
+          "Order placement and tracking",
+          "Product image management",
+          "Admin and inventory management dashboard",
+          "Automated order confirmation notifications",
+          "Infrastructure Engineering:",
+          "Design a secure multi-tier cloud architecture",
+          "Configure custom VPC with public and private subnets",
+          "Provision cloud infrastructure using Terraform",
+          "Application Deployment:",
+          "Containerize the e-commerce application using Docker",
+          "Manage application images using Amazon ECR",
+          "Deploy the application using Amazon ECS",
+          "Automate application deployments using GitHub Actions",
+          "Database & Storage Management:",
+          "Manage application data using Amazon RDS",
+          "Store product images using Amazon S3",
+          "Configure global content delivery using Amazon CloudFront",
+          "Implement database backups and recovery",
+          "Scalability & Availability:",
+          "Distribute application traffic using Application Load Balancer",
+          "Configure automatic application scaling",
+          "Implement application health checks",
+          "Simulate infrastructure failures and recovery",
+          "Cloud Automation:",
+          "Automate order processing using Amazon SQS",
+          "Implement event-driven operations using AWS Lambda",
+          "Send order notifications using Amazon SNS",
+          "CloudOps & Security:",
+          "Configure production monitoring using CloudWatch",
+          "Implement secure access using IAM roles",
+          "Monitor application performance and infrastructure health",
+          "Perform AI-assisted incident troubleshooting",
+          "Analyze and optimize cloud infrastructure costs",
+        ],
+      },
+    ].map((p) => ({ ...p, description: p.intro ?? p.points.filter((x) => !x.endsWith(":")).join(" ") })),
+    curriculum: (
       [
-        ["Fundamentals of Cloud Computing", ["Evolution of IT Infrastructure: Traditional vs Cloud", "Characteristics: On-demand, Elasticity, Scalability", "Cloud Service Models: IaaS, PaaS, SaaS", "Deployment Models: Public, Private, Hybrid, Multi-Cloud", "High Availability, Fault Tolerance, Disaster Recovery", "Benefits and Challenges of Cloud Computing"], "Students will understand the core concepts of cloud computing, including service models, deployment models, and how cloud infrastructure differs from traditional IT systems."],
-        ["Cloud Ecosystem & Providers", ["Overview of AWS, Azure, GCP", "Market Trends and Industry Adoption", "Service Comparison Across Providers", "Vendor Lock-in and Multi-Cloud Strategies", "Real-world Cloud Use Cases"], "Students will gain knowledge of major cloud platforms like AWS and Azure, their services, and how organizations choose cloud providers based on requirements."],
-        ["AWS Global Infrastructure & Architecture", ["AWS Regions, Availability Zones, Edge Locations", "Global Network Design and Content Delivery", "Shared Responsibility Model", "Resource Organization and Tagging", "Billing Concepts and Cost Awareness"], "Students will understand how AWS global infrastructure is designed, including regions, availability zones, and how applications are distributed for high availability."],
-        ["Compute Services (Amazon EC2)", ["Virtual Machines and Cloud Compute Concepts", "EC2 Architecture and Components", "Instance Types and Workload Mapping", "AMI (Machine Images)", "Pricing Models (On-Demand, Reserved, Spot)", "Elastic Scaling Concepts"], "Students will understand how virtual machines work in the cloud and how compute resources are provisioned, scaled, and optimized."],
-        ["Identity & Access Management (IAM)", ["IAM Users, Groups, Roles", "Policies and Permission Models", "Role-Based Access Control (RBAC)", "Multi-Factor Authentication (MFA)", "Identity Federation Concepts", "Security Best Practices"], "Students will understand how access control and security are managed in the cloud using users, roles, and permission policies."],
-        ["Cloud Storage Services", ["Object, Block, and File Storage Concepts", "Amazon S3 Architecture", "Storage Classes and Lifecycle Policies", "Data Durability and Availability", "EBS vs EFS vs S3 Comparison", "Backup and Archival Strategies"], "Students will understand different storage types in cloud environments and how data is stored, managed, and protected."],
-        ["Networking in Cloud (VPC)", ["VPC Architecture and Components", "Subnetting and IP Addressing", "Public vs Private Subnets", "Internet Gateway and NAT Concepts", "Route Tables and Traffic Flow", "Security Groups vs NACL"], "Students will understand how networking works in the cloud, including virtual networks, subnets, routing, and secure communication."],
-        ["Load Balancing & Auto Scaling", ["Load Balancing Concepts", "Types: Application and Network Load Balancer", "Traffic Distribution Strategies", "Auto Scaling Concepts and Policies", "Designing Highly Available Systems"], "Students will understand how applications handle traffic efficiently and scale automatically to ensure high availability and performance."],
-        ["Serverless Computing", ["Serverless Architecture Concepts", "Event-driven Computing", "AWS Lambda Overview", "API Gateway Concepts", "Microservices Architecture"], "Students will understand event-driven architectures and how applications can run without managing servers."],
-        ["Database Services", ["Relational vs NoSQL Databases", "Amazon RDS Concepts", "Backup, Replication, and Scaling", "DynamoDB Overview", "Database Selection Strategies"], "Students will understand different database types and how cloud databases are designed for scalability, availability, and performance."],
-        ["Monitoring, Logging & Observability", ["CloudWatch Concepts", "Metrics, Logs, and Alerts", "CloudTrail for Auditing", "Observability in Distributed Systems"], "Students will understand how cloud systems are monitored, how logs are analyzed, and how issues are detected and resolved."],
-        ["Automation & Infrastructure Management", ["Infrastructure as Code (IaC) Concepts", "AWS CloudFormation Overview", "Automation in Cloud Environments", "Resource Provisioning Strategies"], "Students will understand how cloud resources are automated and managed using infrastructure as code concepts."],
-        ["Python for Cloud Automation (Boto3)", ["Introduction to Python in Cloud", "Boto3 (AWS SDK) Overview", "Cloud APIs and SDK Concepts", "Authentication using IAM", "Resource Automation Concepts:", "EC2 lifecycle management using scripts", "S3 bucket operations automation", "IAM user and role automation", "Backup and snapshot automation", "Industry Use Cases:", "Infrastructure automation", "Scheduled cloud operations", "DevOps scripting workflows"], "Students will understand how Python is used to automate cloud operations and manage resources programmatically using AWS SDK."],
-        ["Cloud Security & Compliance", ["Security Challenges in Cloud", "Data Encryption (At Rest & In Transit)", "IAM Security Best Practices", "Compliance Standards Overview", "Risk Management"], "Students will understand security best practices, data protection techniques, and compliance requirements in cloud environments."],
-        ["Cost Management & Optimization", ["Cloud Pricing Models", "Budgeting and Cost Allocation", "Cost Optimization Strategies", "Avoiding Cost Overruns"], "Students will understand cloud pricing models and how to optimize costs while maintaining performance and efficiency."],
-        ["Microsoft Azure Fundamentals", ["Azure Architecture Overview", "Azure Resource Manager", "Azure Virtual Machines", "Azure Storage (Blob, Disk, File)", "Azure Virtual Network", "Azure Identity & Access Management", "Azure Monitoring Concepts"], "Students will understand the basics of Microsoft Azure services and how cloud solutions are designed on the Azure platform."],
-        ["Cloud Architecture Design Principles", ["Well-Architected Framework", "Designing Scalable Systems", "High Availability and Fault Tolerance", "Performance Optimization", "Cost-efficient Architecture"], "Students will understand how to design scalable, reliable, and cost-effective cloud architectures using industry best practices."],
-        ["Industry Use Cases & Case Studies", ["Cloud in E-commerce", "Cloud in Banking Systems", "SaaS Application Architectures", "Real-world Architecture Analysis"], "Students will understand how cloud computing is applied in real-world industries and how solutions are designed for different domains."],
-        ["Emerging Trends in Cloud", ["Multi-Cloud Strategies", "Edge Computing", "AI/ML Integration with Cloud", "Future of Cloud Technologies"], "Students will gain awareness of modern cloud trends such as AI integration, edge computing, and future advancements."],
-      ],
-      // Mini Project 1 after Module 4, Mini Project 2 after Module 5, Mini Project 3 after Module 7,
-      // Capstone Projects 1-5 after Module 19.
-      { 4: [1], 5: [2], 7: [3], 19: [4, 5, 6, 7, 8] }
-    ),
+        ["Cloud Computing & the Modern Technology Ecosystem", ["Understanding how modern IT companies operate on the cloud", "Evolution from traditional infrastructure to cloud computing", "Cloud service models: IaaS, PaaS and SaaS", "Public, private, hybrid and multi-cloud environments", "Understanding virtualization, elasticity and scalability", "Introduction to AWS, Microsoft Azure and Google Cloud", "Understanding global infrastructure, Regions and Availability Zones", "AWS Management Console and AWS CLI", "Cloud billing, budgets and resource management", "Understanding the responsibilities of a Cloud Engineer"], "You will learn how modern organizations utilize cloud technologies, how global cloud infrastructure operates and the fundamental skills required to begin your career in cloud engineering."],
+        ["Linux Administration & Cloud Server Deployment", ["Essential Linux commands for Cloud Engineers", "Linux filesystem and permission management", "User, package and service management", "Managing processes and system logs", "Understanding virtual machines and Amazon EC2", "Instance types and workload selection", "Amazon Machine Images (AMI)", "Remote server management using SSH", "Automated server configuration using User Data", "Deploying web applications on cloud servers", "Troubleshooting Linux servers and application failures"], "You will learn how to launch, configure and manage Linux-based cloud servers, host live applications and troubleshoot common server-related problems."],
+        ["Cloud Identity, Security & Access Management", ["Understanding the AWS Shared Responsibility Model", "IAM users, groups, roles and policies", "Identity-based and resource-based permissions", "Role-Based Access Control (RBAC)", "Principle of least privilege", "Multi-Factor Authentication (MFA)", "Temporary credentials using AWS STS", "Introduction to AWS IAM Identity Center", "Secure application authentication using IAM roles", "Managing secrets using AWS Secrets Manager", "Troubleshooting cloud access and permission issues"], "You will learn how to protect cloud infrastructure, manage identities and permissions, secure sensitive application information and implement enterprise access management practices."],
+        ["Cloud Network Engineering & Connectivity", ["Networking fundamentals for Cloud Engineers", "IP addressing, CIDR and subnetting", "Designing Virtual Private Cloud (VPC) infrastructure", "Public and private subnet architecture", "Internet Gateway and NAT Gateway", "Route tables and network traffic management", "Security Groups and Network ACLs", "VPC Peering and VPC Endpoints", "DNS management using Amazon Route 53", "Understanding VPC Flow Logs", "Cloud networking and connectivity troubleshooting"], "You will learn how to design secure cloud networks, isolate application infrastructure, manage network communication and troubleshoot real-world connectivity issues."],
+        ["Cloud Storage & Global Content Delivery", ["Understanding object, block and file storage", "Amazon S3 architecture and bucket management", "Storage classes and lifecycle automation", "S3 versioning, encryption and access control", "Amazon EBS volumes and snapshots", "Amazon EFS and shared file storage", "Cloud backup and data recovery", "Static website hosting using Amazon S3", "Global Content Delivery Network using Amazon CloudFront", "Secure S3 origin access using OAC", "Pre-signed URLs for secure file sharing", "Storage performance and cost optimization"], "You will learn how to securely store, manage and protect application data, automate storage management and deliver website content efficiently to users across the globe."],
+        ["Scalable Applications & Cloud Database Engineering", ["Understanding multi-tier application architectures", "Application and Network Load Balancers", "Target groups and application health checks", "EC2 launch templates", "Auto Scaling Groups and scaling policies", "Designing highly available applications", "Relational vs NoSQL databases", "Amazon RDS architecture and deployment", "Database security and connectivity", "Multi-AZ deployments, backups and Read Replicas", "Amazon DynamoDB fundamentals", "Application failure simulation and recovery"], "You will learn how to build scalable cloud applications, distribute user traffic across multiple servers, integrate managed databases and design infrastructure capable of recovering from failures."],
+        ["Serverless Computing & Event-Driven Applications", ["Introduction to serverless computing", "Understanding event-driven architecture", "Developing cloud functions using AWS Lambda", "Building REST APIs using Amazon API Gateway", "Asynchronous processing using Amazon SQS", "Automated notifications using Amazon SNS", "Event scheduling using Amazon EventBridge", "S3 event-triggered applications", "Integrating serverless services into business workflows", "Managing permissions for serverless applications", "Monitoring and debugging serverless applications"], "You will learn how to build backend APIs, automate business processes and develop event-driven applications without managing traditional cloud servers.", "2027 Enhanced"],
+        ["Containerization & Cloud-Native Application Deployment", ["Introduction to cloud-native application architecture", "Virtual machines vs containers", "Docker architecture and fundamentals", "Working with Docker images and containers", "Creating Dockerfiles for applications", "Containerizing existing applications", "Container image management using Amazon ECR", "Deploying applications using Amazon ECS", "Serverless container deployment using AWS Fargate", "Container networking and scaling concepts", "Introduction to Kubernetes and Amazon EKS"], "You will learn how to package applications into containers, manage container images and deploy modern applications using cloud-based container orchestration services.", "New in Summer 2027"],
+        ["Infrastructure as Code with Terraform", ["Introduction to Infrastructure as Code (IaC)", "Traditional infrastructure vs programmable infrastructure", "Terraform architecture and workflow", "Terraform providers and resources", "Variables, outputs and data sources", "Terraform state management", "Remote state using Amazon S3", "Automated provisioning of AWS infrastructure", "Creating reusable infrastructure configurations", "Infrastructure validation and change management", "Infrastructure cleanup and resource lifecycle management"], "You will learn how to create, modify and manage cloud infrastructure using code instead of manual configuration, enabling consistent, repeatable and automated infrastructure deployments.", "New in Summer 2027"],
+        ["Cloud Automation & Continuous Deployment", ["Git fundamentals and version control", "GitHub repository management", "Python scripting for cloud automation", "Introduction to Boto3 and AWS SDK", "Programmatic cloud resource management", "Automating EC2 and S3 operations", "Automated backup and snapshot management", "Cloud resource inventory generation", "Introduction to CI/CD pipelines", "Automated application deployment using GitHub Actions", "Secure pipeline authentication using OIDC", "Application updates and rollback strategies"], "You will learn how to automate repetitive cloud operations using Python and develop CI/CD pipelines that automatically build and deploy applications whenever source code changes.", "New in Summer 2027"],
+        ["CloudOps, Production Monitoring & Cost Optimization", ["Understanding real-world CloudOps responsibilities", "Infrastructure monitoring using Amazon CloudWatch", "Creating monitoring dashboards and automated alerts", "Application and infrastructure log management", "Log analysis using CloudWatch Logs Insights", "Cloud infrastructure auditing using CloudTrail", "Incident management and troubleshooting", "Root Cause Analysis (RCA)", "Security threat detection using Amazon GuardDuty", "Introduction to Cloud Financial Operations (FinOps)", "Cloud cost analysis using AWS Cost Explorer", "Identifying idle and underutilized cloud resources", "Resource rightsizing and cost optimization strategies"], "You will learn how to monitor production cloud infrastructure, investigate incidents, analyze application logs, identify security risks and optimize cloud infrastructure expenditure.", "New in Summer 2027"],
+        ["AI for Cloud Engineers & Intelligent Cloud Operations", ["Understanding the role of AI in modern cloud engineering", "Introduction to Generative AI services on AWS", "Amazon Bedrock and foundation model fundamentals", "AI-assisted cloud infrastructure planning", "Generating and validating Terraform configurations using AI", "AI-assisted Linux and cloud troubleshooting", "Intelligent cloud log analysis", "AI-assisted incident investigation", "AI-powered cloud security and cost analysis", "Building automated cloud operations workflows", "Secure and responsible use of AI tools in cloud environments"], "You will learn how to use AI-powered tools to improve your productivity as a Cloud Engineer, accelerate infrastructure provisioning, troubleshoot production issues and automate everyday cloud operations.", "New in Summer 2027"],
+      ] as [string, string[], string, string?][]
+    ).map(([title, topics, outcome, tag], i) => ({
+      week: `Module ${i + 1}`,
+      title,
+      topics,
+      outcome,
+      tag,
+      projectsAfter: ({ 2: [1], 4: [2], 6: [3], 7: [4], 10: [5], 12: [6] } as Record<number, number[]>)[i + 1],
+    })),
+    careers: [
+      "Cloud Engineer",
+      "AWS Cloud Engineer",
+      "CloudOps Engineer",
+      "Cloud Support Engineer",
+      "Cloud Infrastructure Engineer",
+      "Cloud Automation Engineer",
+      "Junior DevOps Engineer",
+      "Junior Site Reliability Engineer",
+      "Cloud Security Associate",
+      "Cloud Technical Support Engineer",
+    ],
     outcomes: LW_BENEFITS,
     faqs: LW_FAQS,
     // YouTube learner videos for this course, e.g. { youtubeUrl: "https://youtube.com/shorts/VIDEO_ID", name: "Learner Name", college: "College Name" }
     videos: [],
     about: [
-      "Cloud computing lets companies run applications on infrastructure from providers such as AWS and Microsoft Azure instead of their own data centres, and scale it up or down on demand.",
-      "This internship covers 19 modules, from cloud fundamentals and AWS global infrastructure to EC2, IAM, storage, VPC networking, load balancing and auto scaling, serverless computing, databases, monitoring, infrastructure as code, Python automation with Boto3, security and compliance, cost management, Microsoft Azure fundamentals, architecture design principles, industry case studies and emerging trends. You build 3 mini projects alongside the modules and 5 capstone architectures on AWS and Azure.",
+      "AI-Native Cloud Engineering & Automation: master cloud infrastructure, application deployment, cloud automation, security and CloudOps.",
+      "This internship covers 12 modules, from cloud computing fundamentals and Linux server deployment to IAM security, VPC networking, storage and content delivery, scalable applications and databases, serverless computing, containers with Docker and Amazon ECS, Infrastructure as Code with Terraform, automation and CI/CD with Python, Boto3 and GitHub Actions, CloudOps, monitoring and cost optimization, and AI for cloud engineers with Amazon Bedrock. You build 5 minor projects alongside the modules and finish with ShopCloud, an enterprise e-commerce deployment on AWS.",
     ],
     audience: [...(COMMON_FAQS[0].points ?? []), "No prior knowledge required. Training starts from the basics."],
     brochureSource: { pdf: BROCHURE_CLOUD.pdf, pages: BROCHURE_CLOUD.pages },
@@ -528,7 +627,7 @@ const allPages: ProjectPage[] = [
     price: NewData.projects[5].price.trim(),
     originalPrice: NewData.projects[5].originalPrice.trim(),
     paymentLink: NewData.projects[5].registerLink.trim(),
-    brochurePdfUrl: brochure("mastering-genai"), // Dummy - replace with real brochure PDF
+    brochurePdfUrl: brochure("mastering-genai"), // TODO: official GenAI brochure PDF
     stats: LW_STATS,
     tech: [
       "LLMs",

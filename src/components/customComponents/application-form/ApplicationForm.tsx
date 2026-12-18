@@ -300,6 +300,7 @@ export function ApplicationForm() {
                     <SelectItem value="Java Programming">JAVA PROGRAMMING</SelectItem>
                     <SelectItem value="cloud">AWS CLOUD COMPUTING</SelectItem>
                     <SelectItem value="Ethical Hacking / Cyber Security">ETHICAL HACKING / CYBER SECURITY</SelectItem>
+                    <SelectItem value="Digital Marketing">DIGITAL MARKETING</SelectItem>
                     {/* Salesforce hidden for now: <SelectItem value="Salesforce Administration">SALESFORCE ADMINISTRATION</SelectItem> */}
                     <SelectItem value="others">OTHERS</SelectItem>
                   </SelectContent>
@@ -348,9 +349,9 @@ export function ApplicationForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="may2025">May 2025</SelectItem>
-                    <SelectItem value="june2025">June 2025</SelectItem>
-                    <SelectItem value="july2025">July 2025</SelectItem>
+                    <SelectItem value="may2027">May 2027</SelectItem>
+                    <SelectItem value="june2027">June 2027</SelectItem>
+                    <SelectItem value="july2027">July 2027</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />

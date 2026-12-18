@@ -9,6 +9,7 @@ import Footer from "@/components/customComponents/Footer";
 import Footer2 from "@/components/customComponents/Footer2";
 import Footer3 from "@/components/Footer3";
 import WhatsAppBot from "@/components/customComponents/Whatsapp/Whatsapp";
+import Script from "next/script";
 const roboto = Roboto({
   weight: ['400', '700'],
   style: ['normal', 'italic'],
@@ -28,9 +29,21 @@ const khandFont = localFont(
 export const metadata: Metadata = {
   // Makes canonical and Open Graph URLs absolute on every page.
   metadataBase: new URL(SITE_URL),
-  title: "The Creator",
-  description: "Summer Internship Industrial Training Program 2026 | Exclusively for Engineering Students",
+  title: "LinuxWorld Summer Internship 2027 | Summer Industrial Training with Live Projects",
+  description:
+    "LinuxWorld Summer Internship 2027: 45/60/90-day summer industrial training with live projects, a Training Certificate and an Internship (Project) Certificate. For B.Tech, BCA, MCA, B.Sc. IT and B.E. students.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "LinuxWorld Summer Internship 2027",
+    description: "Summer industrial training with live projects and two certificates, for engineering and computer science students.",
+    url: "/",
+    type: "website",
+  },
 };
+
+// Google Analytics 4: set NEXT_PUBLIC_GA_ID (e.g. G-XXXXXXX) in .env to record
+// brochure downloads, counselling leads and WhatsApp clicks (see src/lib/track.ts).
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({
   children,
@@ -51,6 +64,14 @@ export default function RootLayout({
         <Footer3/>
         {/* <Footer2/> */}
         </div>
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga4" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

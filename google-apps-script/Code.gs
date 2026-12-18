@@ -1,27 +1,26 @@
 /**
- * Summer Internship 2027 — all website forms into ONE Google Sheet + email alert.
+ * Summer Internship 2027 — every website form into ONE Google Sheet,
+ * plus an email alert and a Slack message in #summer2027_query.
  *
- * Handles the 3 forms on the website:
- *   - Application form       (formType: "application")
- *   - Download Brochure form (formType: "brochure_download")
- *   - Query / Contact form   (formType: "query")
+ * Forms handled (the website sends formType):
+ *   - Application form            (formType: "application")
+ *   - Download Brochure form      (formType: "brochure_download")
+ *   - Query / Contact forms       (formType: "query")       hero form + "Confused about..." form
+ *   - Counselling pop-up          (formType: "counselling") "Get Free Career Counselling"
  *
- * Every submission is added as a new row in the "All Submissions" tab,
- * then an email is sent to NOTIFY_EMAIL, e.g.
- *   "New Query in Summer / Rahul Sharma - Downloaded the Brochure (AWS Cloud Computing)"
+ * Every submission is added as a new row in the "All Submissions" tab, then:
+ *   - an email is sent to NOTIFY_EMAIL
+ *   - a message is posted to Slack (channel chosen when the webhook was created)
+ * The row is saved first, so an email or Slack problem never loses a lead.
+ * "Email Status" shows whether the email went out. Slack results are only in the
+ * execution log (Apps Script -> Executions), not in the sheet.
  *
- * SETUP (once):
- *   1. Create a Google Sheet -> Extensions -> Apps Script -> paste this file.
- *   2. (Optional) set SECRET below to any random text and put the same text
- *      in the website's .env as GOOGLE_SCRIPT_SECRET.
- *   3. Run the function `setup` once and accept the permissions.
- *   4. Run `testSubmission` once -> check a row appears and the email arrives.
- *   5. Deploy -> New deployment -> type "Web app"
- *        Execute as: Me      Who has access: Anyone
- *      Copy the Web app URL (ends with /exec) into the website's .env as
- *      GOOGLE_SCRIPT_URL.
- *   6. Any time you change this code: Deploy -> Manage deployments -> Edit ->
- *      Version: "New version" -> Deploy (otherwise the old code keeps running).
+ * SETUP: see google-apps-script/SETUP.md (step by step).
+ * The Slack webhook URL is NOT written in this file: it is stored in
+ * Project Settings -> Script Properties as SLACK_WEBHOOK_URL.
+ *
+ * Any time you change this code: Deploy -> Manage deployments -> Edit (pencil) ->
+ * Version: "New version" -> Deploy. Otherwise the old code keeps running.
  */
 
 // ===================== SETTINGS =====================
@@ -29,8 +28,11 @@ const NOTIFY_EMAIL = 'chandak.preeti@gmail.com';
 const SHEET_NAME = 'All Submissions';
 const SECRET = ''; // optional; must match GOOGLE_SCRIPT_SECRET on the website
 const SENDER_NAME = 'Summer Internship 2027 Website';
+const SLACK_CHANNEL_NAME = '#summer2027_query'; // shown in logs only; the webhook decides the channel
+const SITE_URL = 'https://summerinternship.in'; // for the Page link in Slack
 // ====================================================
 
+// New columns are only ever added at the END, so existing sheets keep lining up.
 const HEADERS = [
   'Timestamp',
   'Form',
@@ -47,24 +49,25 @@ const HEADERS = [
   'Source',
   'Query',
   'Email Status',
+  'Page',
 ];
 
 const FORM_LABELS = {
   application: 'Application Form',
   brochure_download: 'Download Brochure',
   query: 'Query',
+  counselling: 'Counselling Pop-up',
 };
 
-// Values used in the Application form's "Applying for" dropdown -> text shown to students
+// Values of the Application form's "Applying for" dropdown
+// (src/components/customComponents/application-form/ApplicationForm.tsx) -> course name.
+// Options whose value is already the course name need no entry here.
 const COURSE_LABELS = {
-  cloud: 'AWS Cloud Computing',
+  mldevops: 'Mastering GenAI : Prompt Engineering to AI Agents',
+  clouddevops: 'MERN Full Stack Web Development',
+  genai: 'Data Science with Machine Learning & AI',
   fullstack: 'Python Programming',
-  ml: 'Python Full Stack Web Development',
-  genai: 'Machine Learning - AI',
-  clouddevops: 'MERN Stack Development',
-  mldevops: 'Generative AI + Machine Learning',
-  fullStackMachineLearning: 'Full Stack + Machine Learning',
-  CloudComputingAndFullStack: 'Cloud Computing + Full Stack Web Development',
+  cloud: 'AWS Cloud Computing',
   others: 'Others',
 };
 
@@ -94,7 +97,7 @@ function doPost(e) {
     SpreadsheetApp.flush();
     lock.releaseLock();
 
-    // Email after the row is saved, so a mail problem never loses an entry
+    // Alerts after the row is saved, so a mail/Slack problem never loses an entry
     let emailStatus = 'Sent';
     try {
       sendNotification_(record);
@@ -104,7 +107,9 @@ function doPost(e) {
     }
     sheet.getRange(rowNumber, HEADERS.indexOf('Email Status') + 1).setValue(emailStatus);
 
-    return json_({ ok: true, row: rowNumber, email: emailStatus });
+    const slackStatus = sendSlack_(record, rowNumber); // logged only, not saved in the sheet
+
+    return json_({ ok: true, row: rowNumber, email: emailStatus, slack: slackStatus });
   } catch (err) {
     console.error('doPost failed', err);
     return json_({ ok: false, error: String(err && err.message ? err.message : err) });
@@ -135,7 +140,8 @@ function normalise_(d) {
   const type = clean_(d.formType).toLowerCase();
   const formType =
     type === 'brochure_download' || type === 'brochure' ? 'brochure_download' :
-    type === 'application' ? 'application' : 'query';
+    type === 'application' ? 'application' :
+    type === 'counselling' ? 'counselling' : 'query';
 
   const rawCourse = clean_(d.courseName || d.applyingFor);
   const course = COURSE_LABELS[rawCourse] || rawCourse;
@@ -156,6 +162,7 @@ function normalise_(d) {
   r['Source'] = clean_(d.source);
   r['Query'] = clean_(d.query);
   r['Email Status'] = 'Sending...';
+  r['Page'] = clean_(d.page);
   r._formType = formType;
   return r;
 }
@@ -167,27 +174,33 @@ function getSheet_() {
 
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length)
-      .setFontWeight('bold')
-      .setBackground('#dc2626')
-      .setFontColor('#ffffff');
-    sheet.setFrozenRows(1);
     sheet.getRange('A:A').setNumberFormat('dd-mmm-yyyy hh:mm:ss');
     sheet.getRange('E:E').setNumberFormat('@'); // keep phone numbers as text
+    sheet.setFrozenRows(1);
+  } else {
+    // Sheet made by an older version of this script: add any new column headers at the end
+    const width = sheet.getLastColumn();
+    if (width < HEADERS.length) {
+      sheet.getRange(1, width + 1, 1, HEADERS.length - width).setValues([HEADERS.slice(width)]);
+    }
   }
+  sheet.getRange(1, 1, 1, HEADERS.length)
+    .setFontWeight('bold')
+    .setBackground('#dc2626')
+    .setFontColor('#ffffff');
   return sheet;
 }
 
-function sendNotification_(r) {
-  let action;
-  if (r._formType === 'brochure_download') {
-    action = 'Downloaded the Brochure' + (r['Course / Applying For'] ? ' (' + r['Course / Applying For'] + ')' : '');
-  } else if (r._formType === 'application') {
-    action = 'Application Form' + (r['Course / Applying For'] ? ' (' + r['Course / Applying For'] + ')' : '');
-  } else {
-    action = 'Sent a Query';
-  }
+function actionText_(r) {
+  const course = r['Course / Applying For'] ? ' (' + r['Course / Applying For'] + ')' : '';
+  if (r._formType === 'brochure_download') return 'Downloaded the Brochure' + course;
+  if (r._formType === 'application') return 'Application Form' + course;
+  if (r._formType === 'counselling') return 'Requested Free Career Counselling' + course;
+  return 'Sent a Query' + course;
+}
 
+function sendNotification_(r) {
+  const action = actionText_(r);
   const subject = 'New Query in Summer / ' + r['Full Name'] + ' - ' + action;
 
   const rows = HEADERS
@@ -220,6 +233,91 @@ function sendNotification_(r) {
   MailApp.sendEmail(NOTIFY_EMAIL, subject, 'New Query in Summer / ' + r['Full Name'] + ' - ' + action, options);
 }
 
+// ------------------------------- Slack ---------------------------------------
+
+// Posts the submission to Slack through an Incoming Webhook. The result is only
+// written to the execution log (Apps Script -> Executions), not to the sheet.
+function sendSlack_(r, rowNumber) {
+  const url = PropertiesService.getScriptProperties().getProperty('SLACK_WEBHOOK_URL');
+  if (!url) {
+    console.warn('Slack not set up: add SLACK_WEBHOOK_URL in Project Settings -> Script Properties');
+    return 'Not set up';
+  }
+  try {
+    const res = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify(slackMessage_(r, rowNumber)),
+      muteHttpExceptions: true,
+    });
+    const code = res.getResponseCode();
+    if (code >= 200 && code < 300) return 'Sent';
+    console.error('Slack failed', code, res.getContentText());
+    return 'Failed: HTTP ' + code;
+  } catch (err) {
+    console.error('Slack failed', err);
+    return 'Failed: ' + err.message;
+  }
+}
+
+function slackMessage_(r, rowNumber) {
+  const emoji = {
+    application: ':memo:',
+    brochure_download: ':page_facing_up:',
+    counselling: ':telephone_receiver:',
+    query: ':speech_balloon:',
+  }[r._formType] || ':bell:';
+
+  const phone = r['Phone / WhatsApp'];
+  const whatsapp = !phone ? '-'
+    : /^\d{10}$/.test(phone) ? slackEscape_(phone) + '  <https://wa.me/91' + phone + '|Open WhatsApp>'
+    : slackEscape_(phone);
+  const email = r['Email'] ? '<mailto:' + r['Email'] + '|' + slackEscape_(r['Email']) + '>' : '-';
+  const path = r['Page'] || '';
+  const page = path ? '<' + SITE_URL + path + '|' + slackEscape_(path) + '>' : '-';
+
+  const field = function (label, value) { return { type: 'mrkdwn', text: '*' + label + '*\n' + value }; };
+
+  // Always shown, in this order
+  const main = [
+    field('Name', slackEscape_(r['Full Name'])),
+    field('Email', email),
+    field('WhatsApp Number', whatsapp),
+    field('Course', r['Course / Applying For'] ? slackEscape_(r['Course / Applying For']) : '-'),
+    field('Page', page),
+  ];
+  // Shown only when filled in (mostly from the Application form)
+  const extra = ['College', 'Branch', 'Current Semester', 'Tentative Dates', 'Source', 'Reference Name', 'Other Specification']
+    .filter(function (h) { return r[h]; })
+    .map(function (h) { return field(h, slackEscape_(r[h])); });
+
+  const fields = main.concat(extra);
+  const blocks = [
+    { type: 'header', text: { type: 'plain_text', text: (r['Form'] + ' - ' + r['Full Name']).slice(0, 150) } },
+  ];
+  for (let i = 0; i < fields.length; i += 10) { // Slack allows max 10 fields per section
+    blocks.push({ type: 'section', fields: fields.slice(i, i + 10) });
+  }
+  blocks.push({
+    type: 'section',
+    text: { type: 'mrkdwn', text: '*Message*\n' + (r['Query'] ? slackEscape_(r['Query']).slice(0, 2900) : '-') },
+  });
+  blocks.push({
+    type: 'context',
+    elements: [{
+      type: 'mrkdwn',
+      text: emoji + ' ' + Utilities.formatDate(r['Timestamp'], Session.getScriptTimeZone(), 'dd MMM yyyy, hh:mm a') +
+        ' · <' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '|Open Google Sheet> (row ' + rowNumber + ')',
+    }],
+  });
+
+  return {
+    // plain text: used in phone notifications and if blocks cannot be shown
+    text: slackEscape_(r['Form'] + ': ' + r['Full Name'] + ' - ' + actionText_(r)),
+    blocks: blocks,
+  };
+}
+
 // ---------------------------------------------------------------------------
 
 function clean_(v) {
@@ -240,6 +338,11 @@ function escape_(s) {
     .replace(/"/g, '&quot;');
 }
 
+// Slack mrkdwn: escape the three control characters so student text cannot inject links/mentions
+function slackEscape_(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
@@ -247,25 +350,42 @@ function json_(obj) {
 
 // ------------------------- run these from the editor -------------------------
 
-/** Run once: creates the tab + header row and asks for permissions. */
+/** Run once: creates the tab + header row and asks for permissions (Sheets, Mail, external requests). */
 function setup() {
   getSheet_();
   MailApp.getRemainingDailyQuota();
+  UrlFetchApp.getRequest('https://slack.com'); // asks for the "connect to an external service" permission
 }
 
-/** Adds a test row and sends a test email (delete the row afterwards). */
+/** Sends one test message to Slack only (no sheet row, no email). */
+function testSlack() {
+  const r = normalise_({
+    formType: 'counselling',
+    fullName: 'Test Student',
+    phone: '9876543210',
+    email: 'test@example.com',
+    courseName: 'AWS Cloud Computing',
+    source: 'Website counselling pop-up',
+    query: 'This is a test message from the Apps Script editor',
+    page: '/',
+  });
+  console.log('Slack (' + SLACK_CHANNEL_NAME + '): ' + sendSlack_(r, 0));
+}
+
+/** Adds a test row, sends a test email and a Slack message (delete the row afterwards). */
 function testSubmission() {
   const res = doPost({
     postData: {
       contents: JSON.stringify({
-        formType: 'brochure_download',
+        formType: 'counselling',
         secret: SECRET,
         fullName: 'Test Student',
         email: 'test@example.com',
         phone: '9876543210',
-        college: 'Test College',
         courseName: 'AWS Cloud Computing',
+        source: 'Website counselling pop-up',
         query: 'This is a test entry',
+        page: '/',
       }),
     },
   });

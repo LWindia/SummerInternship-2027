@@ -5,11 +5,16 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { track } from '@/lib/track';
+import { markLeadSubmitted } from '../LeadPopup/leadStorage';
+import { whatsappLink, whatsappProgramMessage } from '@/lib/contact';
 
 interface BrochureFormDialogProps {
   isOpen: boolean;
   onClose: () => void;
   courseName: string;
+  /** "" when the program has no PDF yet: the request is saved and a counsellor shares it */
   brochurePdfUrl: string;
 }
 
@@ -37,6 +42,17 @@ export default function BrochureFormDialog({
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [loading, setLoading] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const hasPdf = brochurePdfUrl.trim() !== '';
+  // Programs without a PDF keep the dialog open after submitting, to show the next step.
+  const [requested, setRequested] = useState(false);
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      setRequested(false);
+      setSubmitStatus('idle');
+      onClose();
+    }
+  };
 
   const validateForm = (): boolean => {
     const newErrors: Partial<FormData> = {};
@@ -101,6 +117,7 @@ export default function BrochureFormDialog({
         body: JSON.stringify({
           ...formData,
           courseName,
+          ...(hasPdf ? {} : { query: [formData.query, 'Brochure requested (PDF not yet on website)'].filter(Boolean).join(' | ') }),
         }),
       });
 
@@ -109,7 +126,16 @@ export default function BrochureFormDialog({
       }
 
       setSubmitStatus('success');
-      
+      markLeadSubmitted();
+
+      if (!hasPdf) {
+        track('brochure_request', { program: courseName });
+        setFormData({ fullName: '', email: '', phone: '', college: '', query: '' });
+        setRequested(true);
+        return;
+      }
+
+      track('brochure_download', { program: courseName });
       // Download PDF after successful submission
       setTimeout(() => {
         downloadPdf();
@@ -135,7 +161,7 @@ export default function BrochureFormDialog({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="bg-black border-white text-white max-w-md">
         <DialogHeader>
           <DialogTitle className="text-white text-xl">
@@ -143,6 +169,24 @@ export default function BrochureFormDialog({
           </DialogTitle>
         </DialogHeader>
 
+        {requested ? (
+          <div className="mt-4 space-y-4 text-sm">
+            <p className="rounded bg-green-100 p-3 text-green-800">
+              Thank you! Our counsellor will share the {courseName} brochure with you on your email / WhatsApp shortly.
+            </p>
+            <p className="text-gray-300">Want it sooner? Message us on WhatsApp and we will send it right away.</p>
+            <a
+              href={whatsappLink(whatsappProgramMessage(courseName) + ' Please share the brochure.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('whatsapp_click', { placement: 'brochure_dialog', program: courseName })}
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 font-semibold text-black hover:bg-[#1ebe5b]"
+            >
+              <FaWhatsapp className="h-5 w-5" aria-hidden />
+              Get the brochure on WhatsApp
+            </a>
+          </div>
+        ) : (
         <div className="space-y-4 mt-4">
           {submitStatus === 'success' && (
             <div className="p-3 bg-green-100 text-green-800 rounded text-sm">
@@ -161,6 +205,7 @@ export default function BrochureFormDialog({
               type="text"
               name="fullName"
               placeholder="Full Name"
+              aria-label="Full Name"
               value={formData.fullName}
               onChange={handleInputChange}
               disabled={loading}
@@ -176,6 +221,7 @@ export default function BrochureFormDialog({
               type="email"
               name="email"
               placeholder="Email Address"
+              aria-label="Email Address"
               value={formData.email}
               onChange={handleInputChange}
               disabled={loading}
@@ -190,7 +236,8 @@ export default function BrochureFormDialog({
             <Input
               type="tel"
               name="phone"
-              placeholder="Phone Number"
+              placeholder="Mobile Number"
+              aria-label="Mobile Number"
               value={formData.phone}
               onChange={handleInputChange}
               disabled={loading}
@@ -207,6 +254,7 @@ export default function BrochureFormDialog({
               type="text"
               name="college"
               placeholder="College Name"
+              aria-label="College Name"
               value={formData.college}
               onChange={handleInputChange}
               disabled={loading}
@@ -221,6 +269,7 @@ export default function BrochureFormDialog({
             <textarea
               name="query"
               placeholder="Your Query (Optional)"
+              aria-label="Your Query (Optional)"
               value={formData.query}
               onChange={handleInputChange}
               disabled={loading}
@@ -240,10 +289,14 @@ export default function BrochureFormDialog({
                 Submitting...
               </>
             ) : (
-              'Download Brochure'
+              hasPdf ? 'Download Brochure' : 'Request Brochure'
             )}
           </Button>
+          <p className="text-[11px] leading-snug text-gray-400">
+            By submitting, you agree that LinuxWorld Informatics Pvt. Ltd. may contact you by call, SMS, WhatsApp or email about the Summer Internship programs.
+          </p>
         </div>
+        )}
       </DialogContent>
     </Dialog>
   );

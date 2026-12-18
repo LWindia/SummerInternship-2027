@@ -52,6 +52,8 @@ export default function ProjectPageView({ page, visual }: { page: ProjectPage; v
       <CourseCurriculum
         curriculum={page.curriculum}
         projects={page.whatYouBuild}
+        tag={page.curriculumTag}
+        careers={page.careers}
         footer={<CurriculumCTA page={page} />}
       />
 

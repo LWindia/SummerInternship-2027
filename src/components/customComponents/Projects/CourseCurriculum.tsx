@@ -32,13 +32,14 @@ import {
   Search,
   Server,
   Share2,
+  Sparkles,
   Target,
   Trophy,
   Users,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
-import type { ProjectPage } from "./projectPagesData";
+import { isCapstone, type ProjectPage } from "./projectPagesData";
 
 type Module = ProjectPage["curriculum"][number];
 type Project = ProjectPage["whatYouBuild"][number];
@@ -100,19 +101,33 @@ function buildItems(curriculum: Module[], projects: Project[]): Item[] {
   return items;
 }
 
+// Highlight pill for module / project tags ("New in Summer 2027", "2027 Enhanced"), in yellow.
+function Tag({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-[#facc15] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black shadow-[0_0_12px_rgba(250,204,21,0.45)]">
+      <Sparkles className="h-3 w-3" aria-hidden />
+      {children}
+    </span>
+  );
+}
+
 export default function CourseCurriculum({
   curriculum,
   projects,
   footer,
+  tag,
+  careers,
 }: {
   curriculum: Module[];
   projects: Project[];
   footer?: React.ReactNode;
+  tag?: string;
+  careers?: string[];
 }) {
   const items = buildItems(curriculum, projects);
   const isModules = labelParts(curriculum[0]?.week ?? "")?.prefix === "Module";
   const topicCount = curriculum.reduce((s, m) => s + m.topics.filter((t) => !t.trim().endsWith(":")).length, 0);
-  const capstones = projects.filter((p) => /capstone/i.test(p.label ?? "")).length;
+  const capstones = projects.filter(isCapstone).length;
 
   return (
     <section
@@ -127,6 +142,13 @@ export default function CourseCurriculum({
       <div className="container mx-auto max-w-7xl px-4">
         {/* heading */}
         <div className="text-center">
+          {tag && (
+            <p className="mb-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#facc15] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-black shadow-[0_0_18px_rgba(250,204,21,0.5)] sm:text-xs">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden /> {tag}
+              </span>
+            </p>
+          )}
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff0000] sm:text-sm">Course Content &amp; Projects</p>
           <h2 id="course-content-heading" className="mt-2 text-2xl font-extrabold leading-tight text-white sm:text-4xl">
             {isModules ? `${curriculum.length} Modules` : "Training Roadmap"} ·{" "}
@@ -160,6 +182,11 @@ export default function CourseCurriculum({
               {it.kind === "module" ? <ModuleCard m={it.m} n={it.n} /> : <ProjectCard p={it.p} n={it.n} />}
             </li>
           ))}
+          {careers && careers.length > 0 && (
+            <li className="mb-3 break-inside-avoid">
+              <CareersCard roles={careers} />
+            </li>
+          )}
         </ol>
 
         {footer && <div className="mt-4">{footer}</div>}
@@ -178,6 +205,11 @@ function ModuleCard({ m, n }: { m: Module; n: number }) {
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-widest text-[#ff0000] md:text-[11px]">{m.week}</p>
           <h3 className="text-[15px] font-bold leading-snug text-white md:text-base">{m.title}</h3>
+          {m.tag && (
+            <p className="mt-1">
+              <Tag>{m.tag}</Tag>
+            </p>
+          )}
         </div>
       </header>
 
@@ -210,7 +242,7 @@ function ModuleCard({ m, n }: { m: Module; n: number }) {
 }
 
 function ProjectCard({ p, n }: { p: Project; n: number }) {
-  const capstone = /capstone/i.test(p.label ?? "");
+  const capstone = isCapstone(p);
   // Untitled brochure projects (e.g. Salesforce mini projects) pick an icon from their points.
   const Icon = capstone ? Trophy : projectIcon(p.title || p.description);
   const points = (p.points ?? [p.description]).filter(Boolean);
@@ -226,19 +258,58 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
               {p.label ?? `Project ${pad(n)}`}
             </p>
             {p.title && <h3 className="text-[15px] font-extrabold leading-snug text-white md:text-base">{p.title}</h3>}
+            {p.tag && (
+              <p className="mt-1">
+                <Tag>{p.tag}</Tag>
+              </p>
+            )}
           </div>
         </header>
+        {p.intro && <p className="mt-2 text-[13px] leading-snug text-gray-300 md:text-sm">{p.intro}</p>}
         {points.length > 0 && (
           <ul className="mt-2 space-y-1">
-            {points.map((pt) => (
-              <li key={pt} className="flex items-start gap-2 text-[13px] leading-snug text-gray-200 md:text-sm">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff0000]" aria-hidden />
-                <span>{pt}</span>
-              </li>
-            ))}
+            {points.map((pt) =>
+              pt.trim().endsWith(":") ? (
+                // sub-heading inside a project, as printed in the brochure
+                <li key={pt} className="pt-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
+                  {pt}
+                </li>
+              ) : (
+                <li key={pt} className="flex items-start gap-2 text-[13px] leading-snug text-gray-200 md:text-sm">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff0000]" aria-hidden />
+                  <span>{pt}</span>
+                </li>
+              )
+            )}
           </ul>
         )}
+        {p.tech && p.tech.length > 0 && (
+          <p className="mt-2.5 border-t border-white/10 pt-2 text-[12px] leading-snug text-gray-300 md:text-[13px]">
+            <span className="mr-1 text-[10px] font-bold uppercase tracking-widest text-[#ff0000]">Technologies:</span>
+            {p.tech.join(", ")}
+          </p>
+        )}
       </div>
+    </article>
+  );
+}
+
+function CareersCard({ roles }: { roles: string[] }) {
+  return (
+    <article className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur transition-colors duration-300 hover:border-[#ff0000]/50 hover:bg-white/[0.06]">
+      <header className="flex items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#ff0000]/15 ring-1 ring-[#ff0000]/30">
+          <Briefcase className="h-5 w-5 text-[#ff0000]" aria-hidden />
+        </span>
+        <h3 className="text-[15px] font-bold leading-snug text-white md:text-base">Career Opportunities</h3>
+      </header>
+      <ul className="mt-2.5 flex flex-wrap gap-1.5">
+        {roles.map((r) => (
+          <li key={r} className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[12px] text-gray-100 md:text-[13px]">
+            {r}
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }

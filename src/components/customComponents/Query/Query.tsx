@@ -28,6 +28,7 @@ import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
 import toast, { Toaster } from 'react-hot-toast';
 import { optimizedSrc } from "@/lib/optimizedImage";
+import { markLeadSubmitted } from "../LeadPopup/leadStorage";
 import { Poppins } from 'next/font/google';
 
 // Font configurations
@@ -170,6 +171,7 @@ export default function QueryForm() {
       // Handle response
       if (response.ok) {
         toast.success("Query submitted successfully!");
+        markLeadSubmitted();
         // Reset form
         setFormData(INITIAL_FORM_STATE);
       } else {
@@ -184,7 +186,7 @@ export default function QueryForm() {
 
 
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center p-4 gap-6">
+    <div id="query" className="scroll-mt-20 min-h-screen bg-black flex flex-col items-center justify-center p-4 gap-6">
       <Toaster position="top-center" reverseOrder={false} />
       <div className="text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-[#ff0000]">Confused About the Right Internship?</h2>
