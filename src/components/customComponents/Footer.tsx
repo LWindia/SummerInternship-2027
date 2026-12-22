@@ -13,7 +13,7 @@ export default function Footer() {
             <span 
               className={`text-transparent transition-all duration-300 ${
                 hoveredWord === 'THE' 
-                  ? '[-webkit-text-stroke:1px_#ff0000] sm:[-webkit-text-stroke:2px_#ff0000] md:[-webkit-text-stroke:3px_#ff0000] lg:[-webkit-text-stroke:4px_#ff0000]' 
+                  ? '[-webkit-text-stroke:1px_rgb(var(--lw-red))] sm:[-webkit-text-stroke:2px_rgb(var(--lw-red))] md:[-webkit-text-stroke:3px_rgb(var(--lw-red))] lg:[-webkit-text-stroke:4px_rgb(var(--lw-red))]' 
                   : '[-webkit-text-stroke:1px_#333333] sm:[-webkit-text-stroke:2px_#333333] md:[-webkit-text-stroke:3px_#333333] lg:[-webkit-text-stroke:4px_#333333]'
               }`}
               onMouseEnter={() => setHoveredWord('THE')}
@@ -27,7 +27,7 @@ export default function Footer() {
             </span> 
             <span 
               className={`transition-colors duration-300 ${
-                hoveredWord === 'CREATOR' ? 'text-[#ff0000]' : 'text-gray-700'
+                hoveredWord === 'CREATOR' ? 'text-lw-red' : 'text-gray-700'
               }`}
               onMouseEnter={() => setHoveredWord('CREATOR')}
               onMouseLeave={() => setHoveredWord(null)}
@@ -42,7 +42,7 @@ export default function Footer() {
             <span 
               className={`text-transparent transition-all duration-300 ${
                 hoveredWord === 'GATHERING' 
-                  ? '[-webkit-text-stroke:1px_#ff0000] sm:[-webkit-text-stroke:2px_#ff0000] md:[-webkit-text-stroke:3px_#ff0000] lg:[-webkit-text-stroke:4px_#ff0000]' 
+                  ? '[-webkit-text-stroke:1px_rgb(var(--lw-red))] sm:[-webkit-text-stroke:2px_rgb(var(--lw-red))] md:[-webkit-text-stroke:3px_rgb(var(--lw-red))] lg:[-webkit-text-stroke:4px_rgb(var(--lw-red))]' 
                   : '[-webkit-text-stroke:1px_#333333] sm:[-webkit-text-stroke:2px_#333333] md:[-webkit-text-stroke:3px_#333333] lg:[-webkit-text-stroke:4px_#333333]'
               }`}
               onMouseEnter={() => setHoveredWord('GATHERING')}

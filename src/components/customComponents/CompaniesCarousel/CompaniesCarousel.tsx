@@ -52,10 +52,10 @@ const khandFont = localFont(
 export function LeftRightAlumniCarousel() {
   
   return (
-    <div className="max-w-full px-4 md:py-6 lg:py-6 py-6 mx-auto relative bg-white">
+    <div className="max-w-full px-4 md:py-6 lg:py-6 py-6 mx-auto relative bg-lw-white border-y border-lw-line">
       <div className="text-center mb-8">
         <div className="font-bold text-3xl md:text-4xl lg:text-4xl inline-block ">
-          <span className={`text-[#ff0000] ${khandFont.className} text-3xl`}>Companies Where Our Summer Learners Are Working</span>
+          <span className={`text-lw-ink ${khandFont.className} text-3xl`}>Companies Where Our Summer Learners Are Working</span>
         </div>
         {/* <div className="text-gray-500 ">
           Become a part of our Alumni working at Leading Companies

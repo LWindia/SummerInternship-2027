@@ -54,14 +54,13 @@ export default function LearnerSuccessWall() {
     <section
       ref={sectionRef}
       aria-labelledby="learners-heading"
-      className="relative isolate overflow-hidden bg-[#000000] py-16 md:py-24"
+      className="relative isolate overflow-hidden bg-lw-ink py-16 md:py-24"
     >
       <Ambient />
 
       {/* premium transition from the curriculum */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff0000] to-transparent opacity-70" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#ff0000]/[0.07] to-transparent" />
-
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-lw-red to-transparent opacity-70" />
+      
       {/* heading */}
       <div
         className={`container relative mx-auto max-w-4xl px-4 text-center transition-all duration-700 motion-reduce:transition-none ${
@@ -69,25 +68,25 @@ export default function LearnerSuccessWall() {
         }`}
       >
         <div className="flex items-center justify-center gap-3">
-          <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#ff0000] sm:w-20" />
-          <p className="text-xs font-bold uppercase tracking-[0.35em] text-[#ff0000] sm:text-sm">Our Learners</p>
-          <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#ff0000] sm:w-20" />
+          <span className="h-px w-10 bg-gradient-to-r from-transparent to-lw-red sm:w-20" />
+          <p className="text-xs font-bold uppercase tracking-[0.35em] text-lw-red-bright sm:text-sm">Our Learners</p>
+          <span className="h-px w-10 bg-gradient-to-l from-transparent to-lw-red sm:w-20" />
         </div>
 
         <h2 id="learners-heading" className="relative mt-4 text-3xl font-extrabold leading-tight text-white sm:text-5xl md:text-6xl">
-          <Sparkle className="absolute -left-1 -top-3 h-4 w-4 text-[#ff0000] sm:-left-6 sm:h-6 sm:w-6" />
+          <Sparkle className="absolute -left-1 -top-3 h-4 w-4 text-lw-red sm:-left-6 sm:h-6 sm:w-6" />
           Meet the People Behind{" "}
-          <span className="text-[#ff0000]">
+          <span className="text-lw-red">
             Our Success
           </span>
-          <Sparkle className="absolute -bottom-2 -right-1 h-3 w-3 text-[#ff0000] [animation-delay:1.2s] sm:-right-6 sm:h-5 sm:w-5" />
+          <Sparkle className="absolute -bottom-2 -right-1 h-3 w-3 text-lw-red [animation-delay:1.2s] sm:-right-6 sm:h-5 sm:w-5" />
         </h2>
 
-        <p className="mx-auto mt-4 max-w-2xl text-base text-gray-300 sm:text-lg">
+        <p className="mx-auto mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
           Real learners. Real experiences. Real journeys. A community building the future with LinuxWorld.
         </p>
 
-        <div className="mx-auto mt-7 h-[2px] w-40 rounded-full bg-gradient-to-r from-[#7a0b0b] via-[#ff0000] to-[#7a0b0b]" />
+        <div className="mx-auto mt-7 h-[2px] w-16 rounded-full bg-lw-red" />
       </div>
 
       {/* wall */}
@@ -105,9 +104,9 @@ export default function LearnerSuccessWall() {
               type="button"
               onClick={() => setActive(i)}
               aria-label={`Open ${altFor(i)}`}
-              className="group relative block w-full rounded-2xl bg-gradient-to-br from-[#ff0000]/50 via-white/10 to-[#ff0000]/50 p-[1.5px] text-left outline-none transition-all duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1 hover:from-[#ff0000] hover:to-[#ff0000] hover:shadow-[0_14px_40px_-10px_rgba(255,0,0,0.65)] focus-visible:from-[#ff0000] focus-visible:to-[#ff0000] focus-visible:shadow-[0_0_0_3px_rgba(255,255,255,0.6)]"
+              className="group relative block w-full rounded-2xl bg-white/15 p-[1px] text-left outline-none transition-all duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1 hover:bg-lw-red focus-visible:bg-lw-red focus-visible:shadow-[0_0_0_3px_rgb(var(--lw-white)/0.6)]"
             >
-              <span className="relative block overflow-hidden rounded-[calc(1rem-1.5px)] bg-[#111]">
+              <span className="relative block overflow-hidden rounded-[calc(1rem-1px)] bg-lw-charcoal">
                 <img
                   src={cloudinaryThumb(src, 400)}
                   srcSet={THUMB_WIDTHS.map((w) => `${cloudinaryThumb(src, w)} ${w}w`).join(", ")}
@@ -120,8 +119,8 @@ export default function LearnerSuccessWall() {
                   className="block aspect-square h-auto w-full object-contain transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.06]"
                 />
                 {/* hover glow + expand hint */}
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#ff0000]/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
-                <span className="pointer-events-none absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-lw-ink/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                <span className="pointer-events-none absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-lw-ink/70 text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <Expand className="h-4 w-4" />
                 </span>
               </span>
@@ -188,7 +187,7 @@ function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={altFor(index)}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md animate-in fade-in-0 duration-200"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-lw-ink/90 p-4 backdrop-blur-md animate-in fade-in-0 duration-200"
       onClick={onClose}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -203,7 +202,7 @@ function Lightbox({
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-[#ff0000] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:right-6 sm:top-6"
+        className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-lw-red focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:right-6 sm:top-6"
       >
         <X className="h-6 w-6" />
       </button>
@@ -212,8 +211,8 @@ function Lightbox({
       <NavButton side="right" onClick={next} />
 
       <figure className="relative w-full max-w-[min(92vw,80vh)]" onClick={(e) => e.stopPropagation()}>
-        <div className="rounded-2xl bg-gradient-to-br from-[#7a0b0b] via-[#ff0000] to-[#7a0b0b] p-[2px] shadow-[0_0_60px_rgba(255,0,0,0.45)]">
-          <div className="relative overflow-hidden rounded-[calc(1rem-2px)] bg-[#111]">
+        <div className="rounded-2xl bg-white/20 p-[1px]">
+          <div className="relative overflow-hidden rounded-[calc(1rem-1px)] bg-lw-charcoal">
             {!loaded && (
               <img
                 src={cloudinaryThumb(learnerStoryImages[index], 640)}
@@ -235,7 +234,7 @@ function Lightbox({
             />
           </div>
         </div>
-        <figcaption className="mt-3 text-center text-sm text-gray-300">
+        <figcaption className="mt-3 text-center text-sm text-white/80">
           {index + 1} / {total}
         </figcaption>
       </figure>
@@ -253,7 +252,7 @@ function NavButton({ side, onClick }: { side: "left" | "right"; onClick: () => v
         onClick();
       }}
       aria-label={side === "left" ? "Previous image" : "Next image"}
-      className={`absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition-colors hover:bg-[#ff0000] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-14 sm:w-14 ${
+      className={`absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition-colors hover:bg-lw-red focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-14 sm:w-14 ${
         side === "left" ? "left-2 sm:left-6" : "right-2 sm:right-6"
       }`}
     >
@@ -271,13 +270,13 @@ const LIGHTS = [
 function Ambient() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-      <div className="absolute left-1/2 top-[30%] h-[28rem] w-[70%] -translate-x-1/2 rounded-full bg-[#ff0000]/20 blur-[140px] animate-glow" />
-      <div className="absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-[#ff0000]/15 blur-[120px] animate-glow [animation-delay:2.5s]" />
-      <div className="absolute -right-20 top-10 h-72 w-72 rounded-full bg-[#ff0000]/10 blur-[120px] animate-glow [animation-delay:1.2s]" />
+      <div className="absolute left-1/2 top-[30%] h-[28rem] w-[70%] -translate-x-1/2 rounded-full bg-lw-red/[0.08] blur-[140px] animate-glow" />
+      <div className="absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-lw-red/[0.06] blur-[120px] animate-glow [animation-delay:2.5s]" />
+      <div className="absolute -right-20 top-10 h-72 w-72 rounded-full bg-lw-red/[0.05] blur-[120px] animate-glow [animation-delay:1.2s]" />
       {LIGHTS.map(([x, y], i) => (
         <span
           key={i}
-          className="absolute h-1 w-1 rounded-full bg-[#ff0000] shadow-[0_0_10px_#ff0000] animate-pulse"
+          className="absolute h-1 w-1 rounded-full bg-lw-red/70 animate-pulse"
           style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${(i % 5) * 0.5}s` }}
         />
       ))}

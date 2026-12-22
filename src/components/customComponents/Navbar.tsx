@@ -109,7 +109,7 @@ const Navbar: React.FC = () => {
     <header
       className={cn(
         "sticky top-0 z-50  w-full transition-colors duration-300",
-        scrolled ? "bg-black shadow-lg" : "bg-black"
+        scrolled ? "bg-lw-ink/95 backdrop-blur border-b border-white/10" : "bg-lw-ink border-b border-transparent"
       )}
     >
       <div className="container mx-auto flex items-center justify-between py-4 px-6">
@@ -132,7 +132,7 @@ const Navbar: React.FC = () => {
               <li key={index}>
                 <a
                   href={item.href}
-                  className="text-white hover:text-[#ff0000] transition-colors duration-200"
+                  className="text-white hover:text-lw-red-bright transition-colors duration-200"
                   onClick={(e) => {
                     e.preventDefault();
                     handleNavClick(item.href);
@@ -145,7 +145,7 @@ const Navbar: React.FC = () => {
             ))}
               <a
                   href="/application-form"
-                  className="text-white hover:text-[#ff0000] transition-colors duration-200"
+                  className="text-white hover:text-lw-red-bright transition-colors duration-200"
                  
                 >
                   Apply Now
@@ -155,7 +155,7 @@ const Navbar: React.FC = () => {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="lg:hidden p-2 text-white hover:text-[#ff0000] transition-colors duration-200"
+          className="lg:hidden p-2 text-white hover:text-lw-red-bright transition-colors duration-200"
           onClick={toggleMobileMenu}
           aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
         >
@@ -169,7 +169,7 @@ const Navbar: React.FC = () => {
         {/* Desktop CTA Button */}
         <Link
           href="/#query"
-          className="hidden lg:block bg-[#ff0000] text-white px-6 py-2 rounded-lg hover:bg-[#ff0000]/90 hover:shadow-lg transition-all duration-300 text-center"
+          className="hidden lg:block bg-lw-red text-white px-6 py-2 rounded-lg hover:bg-lw-red-hover transition-colors duration-300 text-center"
         >
           {buttonText}
         </Link>
@@ -186,7 +186,7 @@ const Navbar: React.FC = () => {
             exit="exit"
             
             transition={{ duration: 0.2 }}
-            className="lg:hidden absolute right-4 top-full bg-black w-64 shadow-lg z-10 rounded-lg border border-gray-800"
+            className="lg:hidden absolute right-4 top-full bg-lw-ink w-64 shadow-lg z-10 rounded-lg border border-white/10"
           >
             <div className="p-4">
               <ul className="space-y-4">
@@ -200,7 +200,7 @@ const Navbar: React.FC = () => {
                   >
                     <a
                       href={item.href}
-                      className="block text-white hover:text-[#ff0000] transition-colors duration-200"
+                      className="block text-white hover:text-lw-red-bright transition-colors duration-200"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavClick(item.href);
@@ -215,7 +215,7 @@ const Navbar: React.FC = () => {
               {/* Mobile CTA Button */}
               <Link
                 href="/application-form"
-                className="block w-full mt-6 bg-[#ff0000] text-white px-4 py-2 rounded-lg hover:bg-[#ff0000]/90 hover:shadow-lg transition-all duration-300 text-center"
+                className="block w-full mt-6 bg-lw-red text-white px-4 py-2 rounded-lg hover:bg-lw-red-hover transition-colors duration-300 text-center"
                 onClick={closeMobileMenu}
               >
                 {buttonText}

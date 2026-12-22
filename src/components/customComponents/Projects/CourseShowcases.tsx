@@ -83,9 +83,9 @@ const SHOWCASES: Record<string, ShowcaseConfig> = {
       { label: "Pandas", icon: <Table2 className={`${ICON} text-white`} /> },
     ],
     right: [
-      { label: "Machine Learning", icon: <BrainCircuit className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Machine Learning", icon: <BrainCircuit className={`${ICON} text-lw-red`} /> },
       { label: "Deep Learning", icon: <Network className={`${ICON} text-white`} /> },
-      { label: "NLP", icon: <MessageSquare className={`${ICON} text-[#ff0000]`} /> },
+      { label: "NLP", icon: <MessageSquare className={`${ICON} text-lw-red`} /> },
     ],
   },
   "data-analytics-visualization-summer-internship": {
@@ -101,7 +101,7 @@ const SHOWCASES: Record<string, ShowcaseConfig> = {
     right: [
       { label: "Power BI", icon: <BarChart3 className={`${ICON} text-[#F2C811]`} /> },
       { label: "Tableau", icon: <PieChart className={`${ICON} text-[#E97627]`} /> },
-      { label: "EDA", icon: <LineChart className={`${ICON} text-[#ff0000]`} /> },
+      { label: "EDA", icon: <LineChart className={`${ICON} text-lw-red`} /> },
     ],
   },
   "linux-system-administration-summer-internship": {
@@ -112,12 +112,12 @@ const SHOWCASES: Record<string, ShowcaseConfig> = {
     left: [
       { label: "RHEL", icon: TUX },
       { label: "Bash", icon: <Terminal className={`${ICON} text-white`} /> },
-      { label: "Shell Scripting", icon: <FileCode2 className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Shell Scripting", icon: <FileCode2 className={`${ICON} text-lw-red`} /> },
     ],
     right: [
-      { label: "Permissions", icon: <ShieldCheck className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Permissions", icon: <ShieldCheck className={`${ICON} text-lw-red`} /> },
       { label: "Storage", icon: <HardDrive className={`${ICON} text-white`} /> },
-      { label: "Networking", icon: <Network className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Networking", icon: <Network className={`${ICON} text-lw-red`} /> },
     ],
   },
   "python-programming-summer-internship": {
@@ -130,12 +130,12 @@ const SHOWCASES: Record<string, ShowcaseConfig> = {
     left: [
       { label: "Python", icon: PYTHON },
       { label: "OOP", icon: <Boxes className={`${ICON} text-white`} /> },
-      { label: "File Handling", icon: <FileText className={`${ICON} text-[#ff0000]`} /> },
+      { label: "File Handling", icon: <FileText className={`${ICON} text-lw-red`} /> },
     ],
     right: [
-      { label: "Functions", icon: <Braces className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Functions", icon: <Braces className={`${ICON} text-lw-red`} /> },
       { label: "Automation", icon: <Workflow className={`${ICON} text-white`} /> },
-      { label: "Email & SMS", icon: <Mail className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Email & SMS", icon: <Mail className={`${ICON} text-lw-red`} /> },
     ],
   },
   "java-programming-summer-internship": {
@@ -146,12 +146,12 @@ const SHOWCASES: Record<string, ShowcaseConfig> = {
     left: [
       { label: "Core Java", icon: <Coffee className={`${ICON} text-[#F89820]`} /> },
       { label: "OOP", icon: <Boxes className={`${ICON} text-white`} /> },
-      { label: "Collections", icon: <Layers className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Collections", icon: <Layers className={`${ICON} text-lw-red`} /> },
     ],
     right: [
-      { label: "JDBC", icon: <Database className={`${ICON} text-[#ff0000]`} /> },
+      { label: "JDBC", icon: <Database className={`${ICON} text-lw-red`} /> },
       { label: "Multithreading", icon: <GitBranch className={`${ICON} text-white`} /> },
-      { label: "Exceptions", icon: <Bug className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Exceptions", icon: <Bug className={`${ICON} text-lw-red`} /> },
     ],
   },
   "ethical-hacking-cyber-security-summer-internship": {
@@ -162,12 +162,12 @@ const SHOWCASES: Record<string, ShowcaseConfig> = {
     left: [
       { label: "Kali Linux", icon: <Terminal className={`${ICON} text-[#557C94]`} /> },
       { label: "Nmap", icon: <Radar className={`${ICON} text-white`} /> },
-      { label: "Metasploit", icon: <Bug className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Metasploit", icon: <Bug className={`${ICON} text-lw-red`} /> },
     ],
     right: [
       { label: "Burp Suite", icon: <Globe className={`${ICON} text-[#FF6633]`} /> },
       { label: "Wireshark", icon: <Activity className={`${ICON} text-[#1679A7]`} /> },
-      { label: "OWASP Top 10", icon: <ShieldAlert className={`${ICON} text-[#ff0000]`} /> },
+      { label: "OWASP Top 10", icon: <ShieldAlert className={`${ICON} text-lw-red`} /> },
     ],
   },
   "salesforce-administration-summer-internship": {
@@ -178,10 +178,10 @@ const SHOWCASES: Record<string, ShowcaseConfig> = {
     left: [
       { label: "CRM", icon: <Users className={`${ICON} text-[#00A1E0]`} /> },
       { label: "Sales Cloud", icon: <TrendingUp className={`${ICON} text-white`} /> },
-      { label: "Service Cloud", icon: <Headphones className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Service Cloud", icon: <Headphones className={`${ICON} text-lw-red`} /> },
     ],
     right: [
-      { label: "Automation", icon: <Workflow className={`${ICON} text-[#ff0000]`} /> },
+      { label: "Automation", icon: <Workflow className={`${ICON} text-lw-red`} /> },
       { label: "Dashboards", icon: <LayoutDashboard className={`${ICON} text-white`} /> },
       { label: "Lightning", icon: <Zap className={`${ICON} text-[#F2C811]`} /> },
     ],

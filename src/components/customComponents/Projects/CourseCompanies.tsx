@@ -20,7 +20,7 @@ function LogoRow({ items, reverse }: { items: { image: string }[]; reverse?: boo
           <li
             key={i}
             aria-hidden={i >= items.length}
-            className="flex h-16 w-36 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/95 px-4 shadow-[0_6px_24px_-10px_rgba(255,0,0,0.5)] transition-transform duration-300 hover:-translate-y-0.5 md:h-20 md:w-44"
+            className="flex h-16 w-36 shrink-0 items-center justify-center rounded-xl border border-lw-line bg-lw-white px-4 transition-transform duration-300 hover:-translate-y-0.5 md:h-20 md:w-44"
           >
             <Image
               src={c.image}
@@ -39,23 +39,22 @@ function LogoRow({ items, reverse }: { items: { image: string }[]; reverse?: boo
 
 export default function CourseCompanies() {
   return (
-    <section aria-labelledby="companies-heading" className="relative isolate overflow-hidden bg-[#000000] py-14 md:py-20">
+    <section aria-labelledby="companies-heading" className="relative isolate overflow-hidden bg-lw-white py-14 md:py-20">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute left-1/2 top-1/2 h-64 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff0000]/15 blur-[120px]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff0000]/60 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-px bg-lw-line" />
       </div>
 
       <div className="container mx-auto max-w-7xl px-4 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#ff0000]/40 bg-[#ff0000]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] text-[#ff0000] sm:text-sm">
+        <span className="inline-flex items-center gap-2 rounded-full bg-lw-red/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] text-lw-red sm:text-sm">
           <Building2 className="h-4 w-4" /> Alumni Network
         </span>
-        <h2 id="companies-heading" className="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-5xl">
+        <h2 id="companies-heading" className="mt-5 text-3xl font-extrabold leading-tight text-lw-ink sm:text-5xl">
           Our Summer Learner&apos;s{" "}
-          <span className="text-[#ff0000]">
+          <span className="text-lw-red">
             Are Working At
           </span>
         </h2>
-        <div className="mx-auto mt-5 h-[2px] w-32 rounded-full bg-gradient-to-r from-[#7a0b0b] via-[#ff0000] to-[#7a0b0b]" />
+        <div className="mx-auto mt-5 h-[2px] w-16 rounded-full bg-lw-red" />
       </div>
 
       <div className="mt-10 space-y-3 md:space-y-4">

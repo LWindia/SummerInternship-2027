@@ -101,10 +101,10 @@ function buildItems(curriculum: Module[], projects: Project[]): Item[] {
   return items;
 }
 
-// Highlight pill for module / project tags ("New in Summer 2027", "2027 Enhanced"), in yellow.
+// Highlight pill for module / project tags ("New in Summer 2027", "2027 Enhanced"), in brand red.
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-[#facc15] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black shadow-[0_0_12px_rgba(250,204,21,0.45)]">
+    <span className="inline-flex items-center gap-1 rounded-full bg-lw-red px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
       <Sparkles className="h-3 w-3" aria-hidden />
       {children}
     </span>
@@ -134,44 +134,41 @@ export default function CourseCurriculum({
     <section
       id="course-content"
       aria-labelledby="course-content-heading"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-[#000000] py-10 md:py-14"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-lw-ink py-12 md:py-16"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute left-1/2 top-0 h-72 w-[70%] -translate-x-1/2 rounded-full bg-[#ff0000]/15 blur-[120px]" />
-      </div>
 
       <div className="container mx-auto max-w-7xl px-4">
         {/* heading */}
         <div className="text-center">
           {tag && (
             <p className="mb-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#facc15] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-black shadow-[0_0_18px_rgba(250,204,21,0.5)] sm:text-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-lw-red px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-xs">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden /> {tag}
               </span>
             </p>
           )}
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff0000] sm:text-sm">Course Content &amp; Projects</p>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-lw-red-bright sm:text-sm">Course Content &amp; Projects</p>
           <h2 id="course-content-heading" className="mt-2 text-2xl font-extrabold leading-tight text-white sm:text-4xl">
             {isModules ? `${curriculum.length} Modules` : "Training Roadmap"} ·{" "}
-            <span className="text-[#ff0000]">
+            <span className="text-lw-red">
               {projects.length} {projects.length === 1 ? "Project" : "Projects"}
             </span>
           </h2>
-          <div className="mx-auto mt-3 h-[2px] w-24 rounded-full bg-gradient-to-r from-[#7a0b0b] via-[#ff0000] to-[#7a0b0b]" />
-          <ul className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-semibold text-gray-200 sm:text-sm" aria-label="Course summary">
-            <li className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1">
-              <span className="text-[#ff0000]">{curriculum.length}</span> {isModules ? "Modules" : "Phases"}
+          <div className="mx-auto mt-3 h-[2px] w-16 rounded-full bg-lw-red" />
+          <ul className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-semibold text-white/85 sm:text-sm" aria-label="Course summary">
+            <li className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1">
+              <span className="text-lw-red-bright">{curriculum.length}</span> {isModules ? "Modules" : "Phases"}
             </li>
-            <li className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1">
-              <span className="text-[#ff0000]">{topicCount}</span> Topics
+            <li className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1">
+              <span className="text-lw-red-bright">{topicCount}</span> Topics
             </li>
-            <li className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1">
-              <span className="text-[#ff0000]">{projects.length - capstones}</span>{" "}
+            <li className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1">
+              <span className="text-lw-red-bright">{projects.length - capstones}</span>{" "}
               {capstones ? `${smallWord} ${projects.length - capstones === 1 ? "Project" : "Projects"}` : "Projects"}
             </li>
             {capstones > 0 && (
-              <li className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1">
-                <span className="text-[#ff0000]">{capstones}</span> {bigWord} {capstones === 1 ? "Project" : "Projects"}
+              <li className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1">
+                <span className="text-lw-red-bright">{capstones}</span> {bigWord} {capstones === 1 ? "Project" : "Projects"}
               </li>
             )}
           </ul>
@@ -194,13 +191,13 @@ export default function CourseCurriculum({
 
 function ModuleCard({ m, n }: { m: Module; n: number }) {
   return (
-    <article className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur transition-colors duration-300 hover:border-[#ff0000]/50 hover:bg-white/[0.06]">
+    <article className="rounded-xl border border-white/10 bg-lw-charcoal p-3.5 transition-colors duration-300 hover:border-lw-red/60">
       <header className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#ff0000]/15 text-lg font-extrabold leading-none text-[#ff0000] ring-1 ring-[#ff0000]/30">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lw-red/15 text-lg font-extrabold leading-none text-lw-red-bright">
           {pad(n)}
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#ff0000] md:text-[11px]">{m.week}</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-lw-red-bright md:text-[11px]">{m.week}</p>
           <h3 className="text-[15px] font-bold leading-snug text-white md:text-base">{m.title}</h3>
           {m.tag && (
             <p className="mt-1">
@@ -218,8 +215,8 @@ function ModuleCard({ m, n }: { m: Module; n: number }) {
               {t}
             </li>
           ) : (
-            <li key={t} className="flex items-start gap-2 text-[13px] leading-snug text-gray-200 md:text-sm">
-              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff0000]" aria-hidden />
+            <li key={t} className="flex items-start gap-2 text-[13px] leading-snug text-white/80 md:text-sm">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-lw-red" aria-hidden />
               <span>{t}</span>
             </li>
           )
@@ -227,8 +224,8 @@ function ModuleCard({ m, n }: { m: Module; n: number }) {
       </ul>
 
       {m.outcome && (
-        <p className="mt-2.5 rounded-lg border-l-2 border-[#ff0000] bg-[#ff0000]/10 px-2.5 py-1.5 text-[13px] leading-snug text-white">
-          <span className="mr-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-[#ff0000]">
+        <p className="mt-2.5 rounded-lg border-l-2 border-lw-red bg-lw-red/15 px-2.5 py-1.5 text-[13px] leading-snug text-white">
+          <span className="mr-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-lw-red-bright">
             <Target className="h-3 w-3" aria-hidden /> Outcome:
           </span>
           {m.outcome}
@@ -244,14 +241,14 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
   const Icon = capstone ? Trophy : projectIcon(p.title || p.description);
   const points = (p.points ?? [p.description]).filter(Boolean);
   return (
-    <article className="rounded-xl bg-gradient-to-br from-[#ff0000] via-[#7a0b0b] to-[#ff0000]/60 p-[1.5px] shadow-[0_0_30px_-12px_rgba(255,0,0,0.7)]">
-      <div className="rounded-[calc(0.75rem-1.5px)] bg-gradient-to-br from-[#1f0606] via-[#0b0202] to-[#1a0505] p-3.5">
+    <article className="rounded-xl border border-lw-red/40 border-t-4 border-t-lw-red bg-lw-ink-2">
+      <div className="rounded-xl p-3.5">
         <header className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ff0000] shadow-[0_0_14px_rgba(255,0,0,0.6)]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-lw-red">
             <Icon className="h-4 w-4 text-white" aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#ff0000] md:text-[11px]">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-lw-red-bright md:text-[11px]">
               {p.label ?? `Project ${pad(n)}`}
             </p>
             {p.title && <h3 className="text-[15px] font-extrabold leading-snug text-white md:text-base">{p.title}</h3>}
@@ -262,7 +259,7 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
             )}
           </div>
         </header>
-        {p.intro && <p className="mt-2 text-[13px] leading-snug text-gray-300 md:text-sm">{p.intro}</p>}
+        {p.intro && <p className="mt-2 text-[13px] leading-snug text-white/80 md:text-sm">{p.intro}</p>}
         {points.length > 0 && (
           <ul className="mt-2 space-y-1">
             {points.map((pt) =>
@@ -272,8 +269,8 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
                   {pt}
                 </li>
               ) : (
-                <li key={pt} className="flex items-start gap-2 text-[13px] leading-snug text-gray-200 md:text-sm">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff0000]" aria-hidden />
+                <li key={pt} className="flex items-start gap-2 text-[13px] leading-snug text-white/80 md:text-sm">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-lw-red" aria-hidden />
                   <span>{pt}</span>
                 </li>
               )
@@ -281,8 +278,8 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
           </ul>
         )}
         {p.tech && p.tech.length > 0 && (
-          <p className="mt-2.5 border-t border-white/10 pt-2 text-[12px] leading-snug text-gray-300 md:text-[13px]">
-            <span className="mr-1 text-[10px] font-bold uppercase tracking-widest text-[#ff0000]">Technologies:</span>
+          <p className="mt-2.5 border-t border-white/10 pt-2 text-[12px] leading-snug text-white/75 md:text-[13px]">
+            <span className="mr-1 text-[10px] font-bold uppercase tracking-widest text-lw-red-bright">Technologies:</span>
             {p.tech.join(", ")}
           </p>
         )}

@@ -13,7 +13,7 @@ export default function JazbaaStartupPlatform() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative">
         {/* Header Section */}
         <div className="text-center mb-12 max-w-4xl mx-auto">
-          <h1 className="text-3xl md:text-4xl lg:text-4xl font-bold text-[#ff0000] mb-4" id="JAZBAA" >
+          <h1 className="text-3xl md:text-4xl lg:text-4xl font-bold text-lw-red mb-4" id="JAZBAA" >
             JAZBAA Start-up Platform
           </h1>
           <p className={`text-gray-200 text-sm md:text-md lg:text-lg px-4 ${poppins.className}`}>
@@ -29,7 +29,7 @@ export default function JazbaaStartupPlatform() {
               <div className="flex flex-col items-center text-center h-full">
                 <div className="mb-4">
                   <svg
-                    className="w-8 h-8 md:w-12 md:h-12 text-[#ff0000]"
+                    className="w-8 h-8 md:w-12 md:h-12 text-lw-red"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -42,7 +42,7 @@ export default function JazbaaStartupPlatform() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold mb-2 text-[#ff0000]">65+ Top-Notch</h3>
+                <h3 className="text-xl md:text-2xl font-bold mb-2 text-lw-red">65+ Top-Notch</h3>
                 <p className={`text-gray-200 text-sm md:text-base  ${poppins.className}`}>
                   Angel Investors & Industry Experts from various cities namely Mumbai, Bangalore, Hyderabad, Gurgaon
                   were present at JAZBAA 2.0 & JAZBAA 3.0
@@ -52,7 +52,7 @@ export default function JazbaaStartupPlatform() {
           </Card>
 
           {/* Startups Card */}
-          <Card className="bg-[#ff0000] h-full">
+          <Card className="bg-lw-red h-full">
             <CardContent className="p-4 md:p-6 h-full">
               <div className="flex flex-col items-center text-center h-full">
                 <div className="mb-4">
@@ -86,7 +86,7 @@ export default function JazbaaStartupPlatform() {
               <div className="flex flex-col items-center text-center h-full">
                 <div className="mb-4">
                   <svg
-                    className="w-8 h-8 md:w-12 md:h-12 text-[#ff0000]"
+                    className="w-8 h-8 md:w-12 md:h-12 text-lw-red"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -99,7 +99,7 @@ export default function JazbaaStartupPlatform() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold mb-2 text-[#ff0000]">10+ Sectors</h3>
+                <h3 className="text-xl md:text-2xl font-bold mb-2 text-lw-red">10+ Sectors</h3>
                 <p className={`text-white text-sm md:text-base  ${poppins.className}`}>
 
                   Healthcare, Education, Logistics & Transportation, Agriculture, Consumer Products & Services, Retail,
@@ -112,10 +112,10 @@ export default function JazbaaStartupPlatform() {
 
         {/* Background Decoration - Made them more subtle and contained */}
         <div className="absolute top-0 right-0 -z-10 opacity-10 overflow-hidden">
-          <div className="w-48 h-48 md:w-64 md:h-64 bg-red-900 transform rotate-45 translate-x-1/2 -translate-y-1/2"></div>
+          <div className="w-48 h-48 md:w-64 md:h-64 bg-lw-red-deep transform rotate-45 translate-x-1/2 -translate-y-1/2"></div>
         </div>
         <div className="absolute bottom-0 left-0 -z-10 opacity-10 overflow-hidden">
-          <div className="w-48 h-48 md:w-64 md:h-64 bg-red-900 transform -rotate-45 -translate-x-1/2 translate-y-1/2"></div>
+          <div className="w-48 h-48 md:w-64 md:h-64 bg-lw-red-deep transform -rotate-45 -translate-x-1/2 translate-y-1/2"></div>
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@ export function OutCome() {
           <div className="flex flex-col items-center justify-center py-12 md:py-16 relative z-10">
 
             <div className="relative mb-12 md:mb-24">
-              <h2 className="text-3xl md:text-4xl lg:text-4xl text-[#ff0000] font-bold text-inter-var text-center px-4">
+              <h2 className="text-3xl md:text-4xl lg:text-4xl text-lw-red font-bold text-inter-var text-center px-4">
                 Outcome of Summer Internship Program
               </h2>
               
@@ -44,8 +44,8 @@ export function OutCome() {
               <div className="w-full md:w-1/2 max-w-[280px] relative">
                 {/* Mobile Arrow - Hidden on all screens */}
                 <div className="hidden">
-                  <div className="w-1 h-12 bg-[#ff0000]"></div>
-                  <div className="w-3 h-3 border-b-2 border-r-2 border-[#ff0000] transform rotate-45 absolute -bottom-1 left-1/2 -translate-x-1/2"></div>
+                  <div className="w-1 h-12 bg-lw-red"></div>
+                  <div className="w-3 h-3 border-b-2 border-r-2 border-lw-red transform rotate-45 absolute -bottom-1 left-1/2 -translate-x-1/2"></div>
                 </div>
                 <JazbaaCard />
               </div>
@@ -54,8 +54,8 @@ export function OutCome() {
               <div className="w-full md:w-1/2 max-w-[280px] relative mt-16 md:mt-0">
                 {/* Mobile Arrow - Hidden on all screens */}
                 <div className="hidden">
-                  <div className="w-1 h-12 bg-[#ff0000]"></div>
-                  <div className="w-3 h-3 border-b-2 border-r-2 border-[#ff0000] transform rotate-30 absolute -bottom-1 left-1/2 -translate-x-1/2"></div>
+                  <div className="w-1 h-12 bg-lw-red"></div>
+                  <div className="w-3 h-3 border-b-2 border-r-2 border-lw-red transform rotate-30 absolute -bottom-1 left-1/2 -translate-x-1/2"></div>
                 </div>
                 <InitCard />
               </div>

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 export default function HeroLeft() {
   return (
     
-    <div className="relative bg-red-600 text-white px-6 py-12 md:py-24 overflow-hidden">
+    <div className="relative bg-lw-red text-white px-6 py-12 md:py-24 overflow-hidden">
       <div className="max-w-full mx-auto">
         {/* Main Heading */}
         <h1 className="text-1xl md:text-6xl font-extrabold tracking-tight mb-4">Summer Internship 2025</h1>
@@ -21,14 +21,14 @@ export default function HeroLeft() {
         <Button
           size="lg"
           variant="secondary"
-          className="bg-white text-red-600 hover:bg-gray-100 text-lg font-bold px-8 py-6"
+          className="bg-white text-lw-red hover:bg-gray-100 text-lg font-bold px-8 py-6"
         >
           Applications Open
         </Button>
       </div>
 
       {/* Optional: Add a subtle gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-red-500/20 to-red-700/20" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-br from-lw-red/20 to-lw-red-hover/20" aria-hidden="true" />
     </div>
   )
 }

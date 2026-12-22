@@ -19,22 +19,16 @@ const khandFont = Khand({
 })
 const Map = () => {
   return (
-    <section className=" max-w-6xl pt-8 mx-auto ">
-      <div className="grid grid-cols-1 md:grid-cols-2 justify-center gap-0">
-<div className="bg-black h-full pb-0 lg:py-10 lg:pl-0 lg:pr-4 space-y-6">
-            {/* Decorative background elements */}
-            <div className="absolute inset-0">
-              <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_50%)]" />
-              <div className="absolute right-0 h-full w-[100px] bg-gradient-to-r from-transparent to-red-700/30" />
-            </div>
-
+    <section className="w-full bg-lw-ink py-10 md:py-16">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 justify-center gap-0">
+<div className="h-full pb-0 lg:py-10 lg:pl-0 lg:pr-4 space-y-6">
             <div className="relative p-8 md:p-0 z-10 pt-8 text-white space-y-5">
   {/* Main Content Stack */}
   <div className="space-y-2">
-    <h1 className={`text-3xl lg:text-4xl xl:text-4xl  text-center md:text-left md:block text-[#ff0000] tracking-tight ${khandFont.className}`}>
+    <h1 className={`text-3xl lg:text-4xl xl:text-4xl  text-center md:text-left md:block text-white tracking-tight ${khandFont.className}`}>
       Engineering Students from across India participate
     </h1>
-    <p className={`text-lg lg:text-2xl text-red-100 text-center md:text-left md:block ${poppins.className}`}>
+    <p className={`text-lg lg:text-2xl text-white/80 text-center md:text-left md:block ${poppins.className}`}>
       Gain Real-World Experience Through Industry-Oriented Summer Training 2027 Programs with Live Projects
     </p>
   </div>
@@ -49,7 +43,7 @@ const Map = () => {
     <a href="/application-form">
     <Button
                 size="lg"
-                className={`transform bg-[#ff0000] hover:bg-red-800 transition-all duration-300 hover:scale-105 px-10 py-3 rounded-md text-lg ${khandFont.className}`}
+                className={`bg-lw-red hover:bg-lw-red-hover text-white font-bold transition-colors duration-300 px-10 py-3 rounded-md text-lg ${khandFont.className}`}
                
               >
                Apply Now
@@ -80,7 +74,7 @@ const Map = () => {
     <a href="/application-form">
     <Button
                 size="lg"
-                className={`transform bg-[#ff0000] hover:bg-red-800 transition-all duration-300 hover:scale-105 px-8 py-3 rounded-lg shadow-lg hover:shadow-xl`}
+                className="bg-lw-red hover:bg-lw-red-hover text-white font-bold transition-colors duration-300 px-8 py-3 rounded-lg"
                
               >
                Apply Now

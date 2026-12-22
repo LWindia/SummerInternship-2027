@@ -136,12 +136,12 @@ export function ApplicationForm() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto p-6">
+    <div className="max-w-2xl mx-auto rounded-2xl border border-lw-line bg-lw-white p-6 md:p-10">
       <Toaster position="top-center" reverseOrder={false} />
       
       <div className="text-center mb-6">
-        <h1 className="text-2xl font-bold text-red-600">Summer Industrial Training Application Form</h1>
-        <p className="text-sm text-red-600">
+        <h1 className="text-2xl font-bold text-lw-ink md:text-3xl">Summer Industrial Training Application Form</h1>
+        <p className="mt-1 text-sm font-semibold text-lw-red">
           BECOME A PART OF ONE & ONLY RESEARCH BASED THE SUMMER INDUSTRIAL TRAINING PROGRAM OF INDIA
         </p>
       </div>
@@ -432,7 +432,7 @@ export function ApplicationForm() {
           <Button
             type="submit"
             className={cn(
-              "w-full bg-red-600 hover:bg-red-700 text-white",
+              "w-full bg-lw-red hover:bg-lw-red-hover text-white font-bold",
               isSubmitting && "opacity-50 cursor-not-allowed"
             )}
             disabled={isSubmitting}
@@ -450,10 +450,10 @@ export function ApplicationForm() {
       </Form>
 
       {/* Contact Information */}
-      <p className="text-sm text-center mt-6 text-gray-600">
+      <p className="text-sm text-center mt-6 text-lw-subtle">
         Note: In case of any query or issue feel free to connect with us on{" "}
         <span className="font-bold">+9193510 09002</span> or email us at{" "}
-        <span className="text-red-600">Preeti@lwindia.com</span>
+        <span className="font-semibold text-lw-red">Preeti@lwindia.com</span>
       </p>
     </div>
   )

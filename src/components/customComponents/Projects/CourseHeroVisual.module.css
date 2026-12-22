@@ -5,7 +5,7 @@
 
 .root {
   --float-y: -12px;
-  --accent: 255 0 0;
+  --accent: var(--lw-red); /* brand red glow (globals.css) */
   --si: 1; /* shadow intensity */
   position: relative;
   width: 100%; /* about 91% of a 375px phone, the full right column on desktop */

@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function ApplicationPage() {
   return (
-    <main className="min-h-screen bg-white py-12">
+    <main className="min-h-screen bg-lw-mist px-4 py-12">
       <ApplicationForm />
     </main>
   )

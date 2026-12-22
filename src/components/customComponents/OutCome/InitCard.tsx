@@ -13,7 +13,7 @@ export default function InitCard() {
     <Card className="w-full max-w-sm bg-zinc-900 text-white">
       <CardContent className="pt-6 space-y-6">
         <div className="space-y-2 text-center">
-          <h2 className="text-2xl text-[#ff0000] font-semibold">INIT</h2>
+          <h2 className="text-2xl text-lw-red font-semibold">INIT</h2>
           
 
           <div className="space-x-2">
@@ -33,7 +33,7 @@ export default function InitCard() {
 
       <CardFooter className="flex flex-col gap-4 pb-6">
         <Link href="/application-form">
-        <Button className="bg-red-600 hover:bg-red-700 text-white font-semibold px-8">
+        <Button className="bg-lw-red hover:bg-lw-red-hover text-white font-semibold px-8">
           APPLY NOW
         </Button>
         </Link>

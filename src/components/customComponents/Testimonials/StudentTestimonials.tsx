@@ -15,14 +15,16 @@ const FIRST_VIDEOS = 8; // more behind "Show more stories"
 
 type VideoItem = StudentTestimonial & { id: string };
 
-function Meta({ t }: { t: StudentTestimonial }) {
+// tone "image": white text over a video thumbnail; "light": ink text on a light card.
+function Meta({ t, tone = "light" }: { t: StudentTestimonial; tone?: "image" | "light" }) {
   const sub = [t.program, t.college].filter(Boolean).join(" · ");
+  const onImage = tone === "image";
   return (
     <>
-      <span className="block font-bold leading-tight text-white">{t.name}</span>
-      {sub && <span className="mt-0.5 block text-xs leading-snug text-gray-300">{sub}</span>}
+      <span className={`block font-bold leading-tight ${onImage ? "text-white" : "text-lw-ink"}`}>{t.name}</span>
+      {sub && <span className={`mt-0.5 block text-xs leading-snug ${onImage ? "text-white/80" : "text-lw-subtle"}`}>{sub}</span>}
       {t.cohort && (
-        <span className="mt-1 inline-block rounded bg-[#ff0000]/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#ff6b6b]">
+        <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${onImage ? "bg-lw-red text-white" : "bg-lw-red/10 text-lw-red"}`}>
           {t.cohort}
         </span>
       )}
@@ -33,7 +35,7 @@ function Meta({ t }: { t: StudentTestimonial }) {
 function VideoCard({ v, playing, onPlay }: { v: VideoItem; playing: boolean; onPlay: () => void }) {
   return (
     <figure className="flex w-[70vw] max-w-[260px] shrink-0 snap-start flex-col sm:w-auto sm:max-w-none">
-      <div className="relative aspect-[9/14] overflow-hidden rounded-xl border border-white/10 bg-[#111]">
+      <div className="relative aspect-[9/14] overflow-hidden rounded-xl border border-lw-line bg-lw-ink">
         {playing ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`}
@@ -46,7 +48,7 @@ function VideoCard({ v, playing, onPlay }: { v: VideoItem; playing: boolean; onP
           <button
             type="button"
             onClick={onPlay}
-            className="group absolute inset-0 h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff0000]"
+            className="group absolute inset-0 h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-lw-red"
             aria-label={`Play ${v.name}'s testimonial video`}
           >
             <img
@@ -55,12 +57,12 @@ function VideoCard({ v, playing, onPlay }: { v: VideoItem; playing: boolean; onP
               loading="lazy"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
             />
-            <span className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90" />
-            <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff0000] shadow-lg transition-transform group-hover:scale-110">
+            <span className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-lw-ink/90" />
+            <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-lw-red shadow-lg transition-transform group-hover:scale-110">
               <Play className="ml-0.5 h-6 w-6 fill-white text-white" aria-hidden />
             </span>
             <span className="absolute bottom-3 left-3 right-3 text-left text-sm">
-              <Meta t={v} />
+              <Meta t={v} tone="image" />
             </span>
           </button>
         )}
@@ -91,14 +93,14 @@ export default function StudentTestimonials() {
   const shown = showAll ? videos : videos.slice(0, FIRST_VIDEOS);
 
   return (
-    <section id="testimonials" aria-labelledby="testimonials-heading" className="scroll-mt-20 bg-black px-4 py-12 md:py-16">
+    <section id="testimonials" aria-labelledby="testimonials-heading" className="scroll-mt-20 bg-lw-mist px-4 py-14 md:py-20">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff0000] sm:text-sm">{TESTIMONIALS_EYEBROW}</p>
-          <h2 id="testimonials-heading" className="mt-3 text-3xl font-bold leading-tight text-white md:text-4xl">
-            Hear it from our <span className="text-[#ff0000]">Summer Learners</span>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-lw-red sm:text-sm">{TESTIMONIALS_EYEBROW}</p>
+          <h2 id="testimonials-heading" className="mt-3 text-3xl font-bold leading-tight text-lw-ink md:text-4xl">
+            Hear it from our <span className="text-lw-red">Summer Learners</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-300 md:text-lg">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-lw-body md:text-lg">
             Real students, in their own words, on what they learnt and built during their summer internship.
           </p>
         </div>
@@ -116,7 +118,7 @@ export default function StudentTestimonials() {
                 <button
                   type="button"
                   onClick={() => setShowAll((s) => !s)}
-                  className="rounded-lg border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+                  className="rounded-lg border border-lw-ink/20 bg-lw-white px-5 py-2.5 text-sm font-semibold text-lw-ink transition-colors hover:border-lw-ink"
                   aria-expanded={showAll}
                 >
                   {showAll ? "Show fewer stories" : `Show ${videos.length - FIRST_VIDEOS} more stories`}
@@ -129,9 +131,9 @@ export default function StudentTestimonials() {
         {quotes.length > 0 && (
           <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {quotes.map((t) => (
-              <li key={t.name + t.quote} className="flex h-full flex-col rounded-xl border border-white/10 bg-[#111111] p-5">
-                <Quote className="h-6 w-6 text-[#ff0000]" aria-hidden />
-                <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-gray-200 md:text-base">{t.quote}</blockquote>
+              <li key={t.name + t.quote} className="flex h-full flex-col rounded-xl border border-lw-line bg-lw-white p-5">
+                <Quote className="h-6 w-6 text-lw-red" aria-hidden />
+                <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-lw-body md:text-base">{t.quote}</blockquote>
                 <div className="mt-5 flex items-center gap-3">
                   {t.photo && (
                     <img src={t.photo} alt={t.name} loading="lazy" className="h-11 w-11 shrink-0 rounded-full object-cover" />
@@ -146,7 +148,7 @@ export default function StudentTestimonials() {
         )}
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center sm:flex-row">
-          <p className="text-sm text-gray-300 md:text-base">Want to know which program suits you?</p>
+          <p className="text-sm text-lw-body md:text-base">Want to know which program suits you?</p>
           <WhatsAppCTA placement="testimonials_section" variant="link" label="Talk to a counsellor on WhatsApp" />
         </div>
       </div>

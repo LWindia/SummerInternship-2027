@@ -137,11 +137,11 @@ export default function RecapPreviousYear() {
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-2 sm:p-6">
             <h3 className="text-sm sm:text-2xl font-bold text-white">{event.title}</h3>
-            <p className="text-xs sm:text-xl font-semibold text-red-400">{event.location}</p>
+            <p className="text-xs sm:text-xl font-semibold text-lw-red-bright">{event.location}</p>
           </div>
           <Button
             size="icon"
-            className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-red-500 hover:bg-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-lw-red hover:bg-lw-red opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             onClick={(e) => {
               e.stopPropagation();
               handleVideoSwap(event);

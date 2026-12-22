@@ -24,9 +24,12 @@ export default function WhatsAppCTA({
   className?: string;
 }) {
   const styles = {
-    solid: "rounded-lg bg-[#25D366] px-5 py-3 font-semibold text-black hover:bg-[#1ebe5b]",
-    outline: "rounded-lg border border-[#25D366] px-5 py-3 font-semibold text-[#25D366] hover:bg-[#25D366]/10",
-    link: "font-semibold text-[#25D366] underline-offset-4 hover:underline",
+    // WhatsApp green is third-party branding. Outline/link text inherits the
+    // section colour (ink on light, white on dark) so it stays readable; the
+    // icon carries the green.
+    solid: "rounded-lg bg-[#25D366] px-5 py-3 font-semibold text-lw-ink hover:bg-[#1ebe5b]",
+    outline: "rounded-lg border border-[#25D366] px-5 py-3 font-semibold text-current hover:bg-[#25D366]/10 [&>svg]:text-[#25D366]",
+    link: "font-semibold text-current underline decoration-[#25D366] underline-offset-4 hover:decoration-2 [&>svg]:text-[#1ebe5b]",
   }[variant];
 
   return (
@@ -36,7 +39,7 @@ export default function WhatsAppCTA({
       rel="noopener noreferrer"
       onClick={() => track("whatsapp_click", { placement })}
       className={cn(
-        "inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-black",
+        "inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
         styles,
         className
       )}

@@ -52,12 +52,12 @@ const InitPlacement = () => {
     <div className="flex flex-col items-center min-h-screen p-12 bg-[#181A1B]">
       {/* Component Title */}
       <h1 className="text-lg sm:text-2xl text-white">
-        {/* Our <span className="text-[#ff0000]">Placed </span>Students */}
+        {/* Our <span className="text-lw-red">Placed </span>Students */}
 
-        Rising Engineers, <span className="text-[#ff0000]">From INIT</span> 
+        Rising Engineers, <span className="text-lw-red">From INIT</span> 
 
       </h1>
-      <h1 className="text-sm  sm:text-lg text-white pt-2 mb-8"> Learn - Build - Lead with <span className="text-[#ff0000]"> Mr Vimal Daga</span> 
+      <h1 className="text-sm  sm:text-lg text-white pt-2 mb-8"> Learn - Build - Lead with <span className="text-lw-red"> Mr Vimal Daga</span> 
       </h1>
 
       {/* Employee Cards */}
@@ -76,7 +76,7 @@ const InitPlacement = () => {
 
             {/* Profile Image and Name */}
             <div className="flex flex-col items-center w-full mt-6">
-              <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-[#ff0000] flex-shrink-0">
+              <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-lw-red flex-shrink-0">
                 <img
                   src={employee.photo}
                   alt={employee.name}
@@ -84,7 +84,7 @@ const InitPlacement = () => {
                 />
               </div>
               <div className="mt-4 text-center">
-                <h3 className="text-lg font-bold text-[#ff0000] break-words">
+                <h3 className="text-lg font-bold text-lw-red break-words">
                   {employee.name}
                 </h3>
                 <p className="text-sm text-gray-600 break-words">
@@ -96,11 +96,11 @@ const InitPlacement = () => {
             {/* Designation */}
             <div className="mt-4 text-center text-gray-800 font-semibold">
               <p>Got Selected as</p>
-              <p className="text-[#ff0000]">{employee.designation}</p>
+              <p className="text-lw-red">{employee.designation}</p>
             </div>
 
             {/* Salary Package */}
-            <div className="mt-4 bg-[#ff0000] text-white py-2  w-72 text-center text-lg font-bold">
+            <div className="mt-4 bg-lw-red text-white py-2  w-72 text-center text-lg font-bold">
               {employee.package}
             </div>
 

@@ -5,7 +5,7 @@ export default function FactAndFigures() {
     <div className="max-w-4xl mx-auto ">
     <div className="max-w-6xl px-6  ">
       <div className="text-center mb-6">
-        <h2 className="text-3xl font-semibold text-[#ff0000] mb-2">Our Impact Numbers</h2>
+        <h2 className="text-3xl font-semibold text-lw-red mb-2">Our Impact Numbers</h2>
       
       </div>
 
@@ -93,8 +93,8 @@ export default function FactAndFigures() {
         {/* Right column - YouTube Card */}
         <Card className="rounded-2xl bg-white relative overflow-hidden border-0">
           <div className="absolute inset-0 z-0">
-            <div className="absolute bottom-0 right-0 w-full h-[2px] bg-[#ff0000]"></div>
-            <div className="absolute bottom-0 right-0 h-full w-[2px] bg-[#ff0000]"></div>
+            <div className="absolute bottom-0 right-0 w-full h-[2px] bg-lw-red"></div>
+            <div className="absolute bottom-0 right-0 h-full w-[2px] bg-lw-red"></div>
           </div>
           <CardContent className="p-0 relative z-10">
             <div className="relative h-full p-2">
@@ -151,7 +151,7 @@ export default function FactAndFigures() {
               <div className="text-center py-16">
                 <h3 className="text-5xl font-bold mb-2">90+</h3>
                 <p className="text-xl font-medium mb-2">
-                <span className="text-[#FF0000]"> StartUps </span>  Showcased
+                <span className="text-lw-red"> StartUps </span>  Showcased
                 </p>
                 <p className="text-[#4263EB] font-medium text-sm">
                   <a href="#" className="hover:underline">@LinuxWords</a>

@@ -66,7 +66,7 @@ interface MobileGalleryProps {
 
 const MobileGalleryFrame: React.FC<MobileGalleryProps> = ({ bentoItems }) => {
   return (
-    <div className="w-full max-w-7xl mx-auto h-auto bg-black p-0 mb-8"> {/* Removed min-h-screen */}
+    <div className="w-full max-w-7xl mx-auto h-auto bg-lw-white p-0 mb-8"> {/* Removed min-h-screen */}
       <BentoGrid
         items={bentoItems.map((item) => ({
           ...item,

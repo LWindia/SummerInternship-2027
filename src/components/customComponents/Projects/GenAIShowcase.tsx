@@ -26,9 +26,9 @@ export default function GenAIShowcase() {
           { label: "Gemini", icon: <GeminiMark /> },
         ],
         right: [
-          { label: "LLMs", icon: <BrainCircuit className={`${ICON} text-[#ff0000]`} /> },
+          { label: "LLMs", icon: <BrainCircuit className={`${ICON} text-lw-red`} /> },
           { label: "Prompt Engineering", icon: <Layers className={`${ICON} text-white`} /> },
-          { label: "Agentic AI", icon: <Sparkles className={`${ICON} text-[#ff0000]`} /> },
+          { label: "Agentic AI", icon: <Sparkles className={`${ICON} text-lw-red`} /> },
         ],
       }}
     />

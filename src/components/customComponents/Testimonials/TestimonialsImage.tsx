@@ -33,16 +33,16 @@ export default function ImageTestimonials() {
   };
 
   return (
-    <section className="bg-[#000000] py-6 ">
+    <section className="bg-lw-ink py-14 md:py-20">
       <div className="max-w-6xl mx-auto px-2">
-        <div className="bg-[#111111] border  border-gray-600 rounded-xl p-6 shadow-2xl">
+        <div className="bg-lw-ink-2 border border-white/10 rounded-xl p-6">
           {/* Header Section */}
           <div className="text-center mb-12">
-            <h2 className="text-[#ff0000] text-3xl md:text-4xl font-bold mt-2">
+            <h2 className="text-white text-3xl md:text-4xl font-bold mt-2">
               Summer Interns felt <br />
-              “It’s a Life Changing Program”
+              <span className="text-lw-red">“It’s a Life Changing Program”</span>
             </h2>
-            <h2 className={`text-white ${poppins.className} pt-2 text-lg font-semibold`}>Let's Hear From Them Why ?</h2>
+            <h2 className={`text-white/80 ${poppins.className} pt-2 text-lg font-semibold`}>Let's Hear From Them Why ?</h2>
           </div>
 
           {/* Testimonials Grid */}
@@ -50,7 +50,7 @@ export default function ImageTestimonials() {
             {displayedTestimonials.map((testimonial: Testimonial) => (
               <div key={testimonial.id} className="break-inside-avoid space-y-4">
                 {/* Testimonial Screenshot Card (Static Image) */}
-                <Card className="relative overflow-hidden bg-[#000000] border border-gray-500 hover:border-gray-400 transition-colors">
+                <Card className="relative overflow-hidden bg-lw-charcoal border border-white/10 hover:border-lw-red/60 transition-colors">
                   <CardContent className="p-4">
                     <Image 
                       className="w-full h-[96] rounded-lg object-cover" 
@@ -71,7 +71,7 @@ export default function ImageTestimonials() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 1.5 }} // Smooth fade effect
                   >
-                    <Card className="relative overflow-hidden bg-[#000000] border border-gray-500 hover:border-gray-400 transition-colors">
+                    <Card className="relative overflow-hidden bg-lw-charcoal border border-white/10 hover:border-lw-red/60 transition-colors">
                       <CardContent className="p-4">
                         <ImageSlideshow images={testimonial.images} />
                       </CardContent>
@@ -87,14 +87,14 @@ export default function ImageTestimonials() {
           </div>
           <div className="flex-grow flex items-end mt-4 flex-col justify-center">
     {/* Centered Text */}
-    <p className="text-[#ff0000] text-center">And many more...</p>
+    <p className="text-lw-red-bright font-semibold text-center">And many more...</p>
 
   
   </div>
 {/* 
           <Card className="relative border-[0px] h-8 overflow-hidden  bg-[#111111]  ">
   <CardContent className="p-4 h-full w-full flex items-center justify-center">
-    <h1 className="text-[#ff0000] text-lg text-center">And many More ...</h1>
+    <h1 className="text-lw-red text-lg text-center">And many More ...</h1>
   </CardContent>
 </Card> */}
 
@@ -102,7 +102,7 @@ export default function ImageTestimonials() {
           {hasMoreTestimonials && (
             <div className="flex items-center mt-12">
               <button
-                className="mx-auto px-6 py-3 border border-gray-500 rounded-lg hover:bg-gray-800 transition-colors text-white font-medium"
+                className="mx-auto px-6 py-3 border border-white/70 bg-white/[0.03] rounded-lg hover:border-lw-red hover:bg-lw-red transition-colors text-white font-semibold"
                 onClick={handleToggleDisplay}
               >
                 {showAll ? "View Less" : "See our Wall of Love"}

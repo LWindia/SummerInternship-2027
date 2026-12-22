@@ -89,8 +89,8 @@ export default function OutComeGallary() {
 
   return (
     <div className="flex flex-col bg-black items-center" id="gallery">
-      <h2 className="text-4xl font-bold text-white text-center mb-0 mt-12"><span className="text-[#ff0000]">Glimpse of JAZBAA 1.0, JAZBAA 2.0 & JAZBAA 3.0 </span> </h2>
-      {/* <div className="h-1 w-16 bg-red-500 mt-2 mb-6 mx-auto"></div> */}
+      <h2 className="text-4xl font-bold text-white text-center mb-0 mt-12"><span className="text-lw-red">Glimpse of JAZBAA 1.0, JAZBAA 2.0 & JAZBAA 3.0 </span> </h2>
+      {/* <div className="h-1 w-16 bg-lw-red mt-2 mb-6 mx-auto"></div> */}
       <br></br>
       <div className="relative w-full max-w-6xl flex overflow-hidden justify-center">
         <div className="flex transition-transform duration-500 ease-in-out">
@@ -101,7 +101,7 @@ export default function OutComeGallary() {
                 key={index}
                 className={cn(
                   "flex-shrink-0 transition-all duration-500 ease-in-out",
-                  isCenter ? "w-80 h-42 border-4 border-red-500" : "mt-6 w-60 h-32 border-none opacity-80 p-2"
+                  isCenter ? "w-80 h-42 border-4 border-lw-red" : "mt-6 w-60 h-32 border-none opacity-80 p-2"
                 )}
                 onClick={() => handleImageClick(image)} // Click to open modal
               >
@@ -127,7 +127,7 @@ export default function OutComeGallary() {
             className={cn(
               "w-2 h-2 mb-4 mt-2 rounded-full border-2",
               index === currentIndex
-                ? "bg-red-500 border-red-500"
+                ? "bg-lw-red border-lw-red"
                 : "bg-white border-gray-300"
             )}
           />

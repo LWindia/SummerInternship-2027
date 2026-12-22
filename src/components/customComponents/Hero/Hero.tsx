@@ -23,7 +23,7 @@ const Hero = () => {
             {/* Decorative background elements */}
             <div className="absolute inset-0">
               <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_50%)]" />
-              <div className="absolute right-0 h-full w-[100px] bg-gradient-to-r from-transparent to-red-700/30" />
+              <div className="absolute right-0 h-full w-[100px] bg-gradient-to-r from-transparent to-lw-red-hover/30" />
             </div>
 
             <div className="relative z-10 text-white space-y-5">
@@ -32,7 +32,7 @@ const Hero = () => {
                    <h1 className="text-4xl lg:text-4xl xl:text-5xl font-bold tracking-tight">
                       Summer Internship 2025
                     </h1>
-                    <p className="text-2xl lg:text-4xl font-bold text-[#ff0000]">
+                    <p className="text-2xl lg:text-4xl font-bold text-lw-red">
                       Industrial Training Program
                     </p>
                   </div>
@@ -44,7 +44,7 @@ const Hero = () => {
                 <h2 className="text-lg lg:text-xl font-medium">
                   For Engineering Students
                 </h2>
-                <p className="text-base lg:text-lg text-[#ff0000]">
+                <p className="text-base lg:text-lg text-lw-red">
                   Open for B.Tech | M.Tech | BCA | MCA | B.SC IT
                 </p>
               </div>
@@ -54,7 +54,7 @@ const Hero = () => {
               <Button
                 size="lg"
                 variant="secondary"
-                className="bg-white text-[#ff0000] hover:bg-red-200 font-semibold relative z-10 shadow-lg"
+                className="bg-white text-lw-red hover:bg-lw-red/25 font-semibold relative z-10 shadow-lg"
               >
                 Applications Open
               </Button>
@@ -79,8 +79,8 @@ const Hero = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
         {/* Admission Section */}
         <div className="flex items-start gap-2 justify-start min-w-[250px]">
-          <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-red-50 rounded-lg">
-            <BsCalendarCheck className="w-5 h-5 text-[#ff0000]" />
+          <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-lw-red/5 rounded-lg">
+            <BsCalendarCheck className="w-5 h-5 text-lw-red" />
           </div>
           <div className="flex flex-col flex-grow min-w-0">
             <span className="text-white text-xs font-medium uppercase tracking-wide">
@@ -89,7 +89,7 @@ const Hero = () => {
             <span className="font-bold text-xs text-white mt-1">
               May 2027 / June 2027 / July 2027
             </span>
-            <Badge variant="outline" className="text-[#ff0000] border-red-200 text-[10px] mt-2 w-fit">
+            <Badge variant="outline" className="text-lw-red border-lw-red/25 text-[10px] mt-2 w-fit">
               Limited seats
             </Badge>
           </div>
@@ -97,8 +97,8 @@ const Hero = () => {
 
         {/* Duration Section */}
         <div className="flex items-start gap-2 justify-start min-w-[250px]">
-          <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-red-50 rounded-lg">
-            <AiOutlineHourglass className="w-5 h-5 text-[#ff0000]" />
+          <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-lw-red/5 rounded-lg">
+            <AiOutlineHourglass className="w-5 h-5 text-lw-red" />
           </div>
           <div className="flex flex-col flex-grow min-w-0">
             <span className="text-white text-xs font-medium uppercase tracking-wide">
@@ -112,8 +112,8 @@ const Hero = () => {
 
         {/* Internship Section */}
         <div className="flex items-start gap-2 justify-start min-w-[250px]">
-          <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-red-50 rounded-lg">
-            <Album className="w-6 h-6 text-[#ff0000]" />
+          <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-lw-red/5 rounded-lg">
+            <Album className="w-6 h-6 text-lw-red" />
           </div>
           <div className="flex flex-col flex-grow min-w-0">
             <span className="text-white text-xs font-medium uppercase tracking-wide">
@@ -127,8 +127,8 @@ const Hero = () => {
 
         {/* Training Certificate Section */}
         <div className="flex items-start gap-3 justify-start min-w-[250px]">
-          <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-red-50 rounded-lg">
-            <ShieldCheck className="w-6 h-6 text-[#ff0000]" />
+          <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-lw-red/5 rounded-lg">
+            <ShieldCheck className="w-6 h-6 text-lw-red" />
           </div>
           <div className="flex flex-col flex-grow min-w-0">
             <span className="text-white text-xs font-medium uppercase tracking-wide">
@@ -147,7 +147,7 @@ const Hero = () => {
       <div className="flex items-center justify-center lg:border-l lg:pl-6 w-full lg:w-auto mt-6 lg:mt-0">
         <div className="flex flex-col items-center justify-center w-full lg:w-auto">
           <a href="/application-form" target="_blank" rel="noopener noreferrer" className="w-full lg:w-auto">
-            <Button className="bg-[#ff0000] w-full lg:w-auto text-sm py-6 px-8 hover:bg-[#ff0000]/90 hover:shadow-lg transition-all duration-300">
+            <Button className="bg-lw-red w-full lg:w-auto text-sm py-6 px-8 hover:bg-lw-red-hover hover:shadow-lg transition-all duration-300">
               Apply Now
             </Button>
           </a>

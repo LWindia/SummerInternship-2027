@@ -5,17 +5,19 @@
 // space and nothing shifts). `scale` and `offset*` even out the transparent padding
 // that differs between files, so every subject looks about the same size:
 // measured visible-subject bounds are noted on each entry.
-// `accent` is taken from the artwork's own secondary colour and is used only for a
-// faint glow that follows the object's outline.
+// `accent` is used only for a faint glow that follows the object's outline. Every
+// course uses the brand red (60-30-10 palette: no extra hues), via the CSS token.
 //
 // A course without an entry keeps its previous hero visual (Salesforce, for now).
+
+const BRAND_GLOW = "var(--lw-red)";
 
 export type CourseHeroImage = {
   src: string;
   width: number;
   height: number;
   alt: string;
-  /** rgb triplet, e.g. "255 60 60"; used at low alpha for the contour glow */
+  /** rgb triplet ("203 0 0") or a var() holding one; used at low alpha for the contour glow */
   accent: string;
   /** visual scale of the artwork inside its box (1 = fill the width) */
   scale?: number;
@@ -41,7 +43,7 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     width: 1536,
     height: 1024,
     alt: "3D laptop with floating MongoDB, Express, React and Node.js tiles",
-    accent: "56 220 170",
+    accent: BRAND_GLOW,
     scale: 1.02,
     floatDuration: 6,
   },
@@ -51,7 +53,7 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     width: 1536,
     height: 1024,
     alt: "3D Python logo floating over an illuminated keyboard",
-    accent: "70 130 255",
+    accent: BRAND_GLOW,
     scale: 0.97,
     floatDuration: 6.4,
   },
@@ -61,7 +63,7 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     width: 1536,
     height: 1024,
     alt: "3D glowing neural brain with machine learning charts and Python and TensorFlow tiles",
-    accent: "255 70 90",
+    accent: BRAND_GLOW,
     scale: 1.03,
     floatDuration: 6.8,
   },
@@ -71,7 +73,7 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     width: 1536,
     height: 1024,
     alt: "Hooded figure dissolving into red digital fragments with a cyan Kali dragon",
-    accent: "40 200 255",
+    accent: BRAND_GLOW,
     scale: 1,
     floatDuration: 7,
     featherEdges: true,
@@ -82,7 +84,7 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     width: 1536,
     height: 1024,
     alt: "3D Tux penguin on a server stack with terminal, Red Hat and security tiles",
-    accent: "255 170 40",
+    accent: BRAND_GLOW,
     scale: 1.04,
     floatDuration: 6.2,
   },
@@ -92,7 +94,7 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     width: 1448,
     height: 1086,
     alt: "3D AI robot holding a glowing neural sphere with ChatGPT, Claude and Gemini marks",
-    accent: "170 90 255",
+    accent: BRAND_GLOW,
     scale: 0.93,
     floatDuration: 6.6,
   },
@@ -102,7 +104,7 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     width: 1536,
     height: 1024,
     alt: "3D analytics dashboard with bar and donut charts and Excel, Power BI, Python and Tableau tiles",
-    accent: "60 200 255",
+    accent: BRAND_GLOW,
     scale: 0.98,
     floatDuration: 6,
   },
@@ -112,7 +114,7 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     width: 1536,
     height: 1024,
     alt: "3D Java coffee cup logo sculpture with code window, modules and database",
-    accent: "60 110 255",
+    accent: BRAND_GLOW,
     scale: 1,
     floatDuration: 6.4,
   },
@@ -122,7 +124,7 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     width: 1536,
     height: 1024,
     alt: "3D glass cloud above a server rack with AWS, Azure, Python and database tiles",
-    accent: "255 153 0",
+    accent: BRAND_GLOW,
     scale: 0.98,
     floatDuration: 6.8,
   },

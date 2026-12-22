@@ -44,13 +44,13 @@ export default function HeroShowcase({ config }: { config: ShowcaseConfig }) {
             y1={NODES[a][1]}
             x2={NODES[b][0]}
             y2={NODES[b][1]}
-            stroke="#ff0000"
+            stroke="#CB0000"
             strokeOpacity="0.35"
             strokeWidth="0.25"
           />
         ))}
         {NODES.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="0.8" fill="#ff0000" fillOpacity="0.8" />
+          <circle key={i} cx={x} cy={y} r="0.8" fill="#CB0000" fillOpacity="0.8" />
         ))}
       </svg>
 
@@ -58,25 +58,25 @@ export default function HeroShowcase({ config }: { config: ShowcaseConfig }) {
       {PARTICLES.map(([x, y, s], i) => (
         <span
           key={i}
-          className="absolute rounded-full bg-[#ff0000] shadow-[0_0_8px_#ff0000] animate-pulse"
+          className="absolute rounded-full bg-lw-red shadow-[0_0_8px_rgb(var(--lw-red))] animate-pulse"
           style={{ left: `${x}%`, top: `${y}%`, width: s, height: s, animationDelay: `${(i % 7) * 0.4}s` }}
         />
       ))}
 
       {/* back glow */}
-      <div className="absolute left-1/2 top-[44%] h-[62%] w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff0000]/40 blur-[90px] animate-glow" />
+      <div className="absolute left-1/2 top-[44%] h-[62%] w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lw-red/40 blur-[90px] animate-glow" />
 
       {/* podium */}
       <div className="absolute bottom-[5%] left-1/2 h-[16%] w-[66%] -translate-x-1/2">
-        <div className="absolute inset-x-0 bottom-0 h-full rounded-[50%] bg-gradient-to-b from-[#2a0606] to-black shadow-[0_0_60px_rgba(255,0,0,0.45)]" />
-        <div className="absolute inset-x-[4%] top-0 h-[55%] rounded-[50%] border-2 border-[#ff0000] bg-gradient-to-b from-[#ff0000]/50 to-[#3a0606] shadow-[0_0_35px_rgba(255,0,0,0.9),inset_0_0_25px_rgba(255,0,0,0.45)]" />
+        <div className="absolute inset-x-0 bottom-0 h-full rounded-[50%] bg-gradient-to-b from-lw-red-deep/40 to-lw-ink shadow-[0_0_60px_rgb(var(--lw-red)/0.45)]" />
+        <div className="absolute inset-x-[4%] top-0 h-[55%] rounded-[50%] border-2 border-lw-red bg-gradient-to-b from-lw-red/50 to-lw-red-deep/60 shadow-[0_0_35px_rgb(var(--lw-red)/0.9),inset_0_0_25px_rgb(var(--lw-red)/0.45)]" />
       </div>
 
       {/* central 3D panel */}
       <div className="absolute left-1/2 top-[11%] w-[60%] -translate-x-1/2 [perspective:1200px]">
         <div className="animate-float">
-          <div className="relative aspect-[4/3.3] rounded-[1.6rem] border-2 border-[#ff0000] bg-gradient-to-br from-[#3d0707] via-[#160303] to-[#2a0606] p-[6%] shadow-[0_0_45px_rgba(255,0,0,0.75),inset_0_0_40px_rgba(255,0,0,0.35)] [transform:rotateY(-16deg)_rotateX(6deg)]">
-            <div className="absolute inset-[3%] rounded-[1.25rem] border border-[#ff0000]/30" />
+          <div className="relative aspect-[4/3.3] rounded-[1.6rem] border-2 border-lw-red bg-gradient-to-br from-lw-charcoal via-lw-ink to-lw-ink-2 p-[6%] shadow-[0_0_45px_rgb(var(--lw-red)/0.75),inset_0_0_40px_rgb(var(--lw-red)/0.35)] [transform:rotateY(-16deg)_rotateX(6deg)]">
+            <div className="absolute inset-[3%] rounded-[1.25rem] border border-lw-red/30" />
             <div className="relative flex h-full flex-col items-center justify-center text-center">
               <div className="flex items-center gap-[6%]">
                 <span className="flex h-10 w-10 items-center justify-center sm:h-14 sm:w-14">{config.centerLeft}</span>
@@ -88,13 +88,13 @@ export default function HeroShowcase({ config }: { config: ShowcaseConfig }) {
               <p className="mt-[5%] text-2xl font-extrabold italic leading-none text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.35)] sm:text-[2.6rem]">
                 {config.titleTop}
               </p>
-              <p className="mt-1 text-2xl font-extrabold italic leading-none text-[#ff0000] drop-shadow-[0_0_14px_rgba(255,0,0,0.6)] sm:text-[2.6rem]">
+              <p className="mt-1 text-2xl font-extrabold italic leading-none text-lw-red drop-shadow-[0_0_14px_rgb(var(--lw-red)/0.6)] sm:text-[2.6rem]">
                 {config.titleBottom}
               </p>
               {/* panel wave */}
               <svg viewBox="0 0 200 30" preserveAspectRatio="none" className="absolute bottom-[2%] left-0 h-[16%] w-full opacity-60">
-                <path d="M0 22 C 40 8, 80 30, 120 14 S 180 4, 200 12" fill="none" stroke="#ff0000" strokeWidth="1.2" />
-                <path d="M0 26 C 50 14, 90 30, 130 20 S 180 10, 200 18" fill="none" stroke="#ff0000" strokeWidth="0.8" />
+                <path d="M0 22 C 40 8, 80 30, 120 14 S 180 4, 200 12" fill="none" stroke="#CB0000" strokeWidth="1.2" />
+                <path d="M0 26 C 50 14, 90 30, 130 20 S 180 10, 200 18" fill="none" stroke="#CB0000" strokeWidth="0.8" />
               </svg>
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function HeroShowcase({ config }: { config: ShowcaseConfig }) {
       </div>
 
       {/* LIVE badge */}
-      <span className="absolute right-[6%] top-[3%] z-20 inline-flex items-center gap-1.5 rounded-full border border-[#ff0000]/60 bg-[#ff0000] px-3 py-1.5 text-[11px] font-bold text-white shadow-[0_0_25px_rgba(255,0,0,0.75)] sm:px-4 sm:text-sm">
+      <span className="absolute right-[6%] top-[3%] z-20 inline-flex items-center gap-1.5 rounded-full border border-lw-red/60 bg-lw-red px-3 py-1.5 text-[11px] font-bold text-white shadow-[0_0_25px_rgb(var(--lw-red)/0.75)] sm:px-4 sm:text-sm">
         <Radio className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
         Placement Assistance
       </span>
@@ -132,11 +132,11 @@ function FloatCard({
   return (
     <div className={`absolute z-10 ${className}`}>
       <div
-        className="flex w-[70px] flex-col items-center gap-1.5 rounded-2xl border border-white/15 bg-white/[0.07] px-1.5 py-2.5 text-center shadow-[0_8px_30px_rgba(0,0,0,0.6),0_0_18px_rgba(255,0,0,0.25)] backdrop-blur-md animate-float sm:w-[92px] sm:py-3"
+        className="flex w-[70px] flex-col items-center gap-1.5 rounded-2xl border border-white/15 bg-white/[0.07] px-1.5 py-2.5 text-center shadow-[0_8px_30px_rgb(var(--lw-ink)/0.6),0_0_18px_rgb(var(--lw-red)/0.25)] backdrop-blur-md animate-float sm:w-[92px] sm:py-3"
         style={{ animationDelay: delay }}
       >
         {icon}
-        <span className="text-[10px] font-semibold leading-tight text-gray-100 sm:text-xs">{label}</span>
+        <span className="text-[10px] font-semibold leading-tight text-white/90 sm:text-xs">{label}</span>
       </div>
     </div>
   );

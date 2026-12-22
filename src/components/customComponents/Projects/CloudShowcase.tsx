@@ -30,9 +30,9 @@ export default function CloudShowcase() {
           },
         ],
         right: [
-          { label: "EC2", icon: <Server className={`${ICON} text-[#ff0000]`} /> },
+          { label: "EC2", icon: <Server className={`${ICON} text-lw-red`} /> },
           { label: "S3", icon: <HardDrive className={`${ICON} text-white`} /> },
-          { label: "VPC", icon: <Network className={`${ICON} text-[#ff0000]`} /> },
+          { label: "VPC", icon: <Network className={`${ICON} text-lw-red`} /> },
         ],
       }}
     />

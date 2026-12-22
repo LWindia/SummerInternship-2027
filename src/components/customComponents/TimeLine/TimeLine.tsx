@@ -24,7 +24,7 @@ const TimelineHeader = () => (
     transition={{ duration: 0.6 }}
     className="text-center mb-12"
   >
-    <h1 className="text-3xl md:text-4xl text-[#ff0000] font-bold mb-2 ">Journey of a Summer Intern 2026</h1>
+    <h1 className="text-3xl md:text-4xl text-lw-red font-bold mb-2 ">Journey of a Summer Intern 2026</h1>
     <p className={`text-gray-200 text-sm md:text-lg  ${poppins.className}`}>
       Learn Integrate Implement & Develop a Live Summer Project
        
@@ -49,15 +49,15 @@ const TimelineItem = ({ number, title, description, side = 'left', avatar = '/ap
         className={`w-full md:w-[450px]   min-h-[120px] rounded-lg p-6 flex items-start gap-4 
           ${side === 'right' ? 'md:text-right' : ''}
           bg-gradient-to-br from-[#0A0A0A] to-[#1A1A1A]
-          shadow-[0_0_15px_rgba(255,0,0,0.1)]
-          hover:shadow-[0_0_25px_rgba(255,0,0,0.2)]
+          shadow-[0_0_15px_rgb(var(--lw-red)/0.1)]
+          hover:shadow-[0_0_25px_rgb(var(--lw-red)/0.2)]
           transition-shadow duration-300
           border border-gray-800
           backdrop-blur-sm
         `}
       >
         <div className={`flex-1 ${side === 'right' ? 'md:order-2' : ''}`}>
-          <h3 className={`font-semibold text-[#ff0000] text-2xl mb-3 ${khandFont.className}`}>
+          <h3 className={`font-semibold text-lw-red text-2xl mb-3 ${khandFont.className}`}>
             {title}
           </h3>
           <p className={`text-gray-200 text-sm leading-relaxed ${poppins.className}`}>
@@ -82,7 +82,7 @@ const NumberCircle = ({ number, scrollYProgress, index, total }: any) => {
   const backgroundColor = useTransform(
     scrollYProgress,
     [(index) / total, (index + 0.5) / total],
-    ["#ff0000", "#ff0000"]
+    ["#CB0000", "#CB0000"]
   );
 
   return (
@@ -90,7 +90,7 @@ const NumberCircle = ({ number, scrollYProgress, index, total }: any) => {
       className="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full flex items-center justify-center text-white text-sm z-10"
       style={{
         backgroundColor,
-        boxShadow: "0 0 10px rgba(255,0,0,0.5)"
+        boxShadow: "0 0 10px rgb(var(--lw-red)/0.5)"
       }}
       whileHover={{ scale: 1.1 }}
       transition={{ duration: 0.2 }}
@@ -167,12 +167,12 @@ const Timeline = () => {
         {/* Timeline line */}
         <div className="absolute left-4 md:left-1/2 top-[200px] bottom-20 w-[3px] transform md:-translate-x-1/2 bg-white/20 overflow-hidden">
           <motion.div 
-            className="absolute top-0 left-0 w-full bg-red-500"
+            className="absolute top-0 left-0 w-full bg-lw-red"
             style={{
               height: "90%",
               scaleY: scrollYProgress,
               transformOrigin: "top",
-              boxShadow: "0 0 10px rgba(255,0,0,0.5)"
+              boxShadow: "0 0 10px rgb(var(--lw-red)/0.5)"
             }}
           />
         </div>

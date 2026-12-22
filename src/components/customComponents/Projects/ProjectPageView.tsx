@@ -42,7 +42,7 @@ export default function ProjectPageView({ page, visual }: { page: ProjectPage; v
     visual ?? <CourseImageShowcase page={page} />
   );
   return (
-    <main className="bg-[#000000] text-white">
+    <main className="bg-lw-white text-lw-ink">
       <CourseNavbar page={page} />
       <CourseHero page={page} visual={heroVisual} />
       <TechStrip items={page.tech} />

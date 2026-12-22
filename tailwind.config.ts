@@ -17,8 +17,24 @@ const config: Config = {
   			]
   		},
   		colors: {
+  			// LinuxWorld 60-30-10 palette. Values live in globals.css (:root --lw-*).
+  			lw: {
+  				white: 'rgb(var(--lw-white) / <alpha-value>)',
+  				mist: 'rgb(var(--lw-mist) / <alpha-value>)',
+  				soft: 'rgb(var(--lw-soft) / <alpha-value>)',
+  				line: 'rgb(var(--lw-line) / <alpha-value>)',
+  				ink: 'rgb(var(--lw-ink) / <alpha-value>)',
+  				'ink-2': 'rgb(var(--lw-ink-2) / <alpha-value>)',
+  				charcoal: 'rgb(var(--lw-charcoal) / <alpha-value>)',
+  				body: 'rgb(var(--lw-body) / <alpha-value>)',
+  				subtle: 'rgb(var(--lw-subtle) / <alpha-value>)',
+  				red: 'rgb(var(--lw-red) / <alpha-value>)',
+  				'red-hover': 'rgb(var(--lw-red-hover) / <alpha-value>)',
+  				'red-deep': 'rgb(var(--lw-red-deep) / <alpha-value>)',
+  				'red-bright': 'rgb(var(--lw-red-bright) / <alpha-value>)'
+  			},
   			background: 'hsl(var(--background))',
-  			backgroundColor: 'rgb(32, 32, 32)',
+  			backgroundColor: 'rgb(var(--lw-ink-2))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
   				DEFAULT: 'hsl(var(--card))',
@@ -50,14 +66,7 @@ const config: Config = {
   			},
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
-  			ring: 'hsl(var(--ring))',
-  			chart: {
-  				'1': 'hsl(var(--chart-1))',
-  				'2': 'hsl(var(--chart-2))',
-  				'3': 'hsl(var(--chart-3))',
-  				'4': 'hsl(var(--chart-4))',
-  				'5': 'hsl(var(--chart-5))'
-  			}
+  			ring: 'hsl(var(--ring))'
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

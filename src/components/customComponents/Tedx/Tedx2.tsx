@@ -35,7 +35,7 @@ const Tedx2: React.FC<SpeakerProps> = ({
         onClick={handleClick}
       >
         {/* Main circle with gradient border */}
-        <div className="absolute inset-0 rounded-full bg-emerald-500 overflow-hidden">
+        <div className="absolute inset-0 rounded-full bg-lw-charcoal ring-1 ring-white/10 overflow-hidden">
           <img 
             src={optimizedSrc(imageUrl, 828)}
             loading="lazy"
@@ -47,7 +47,7 @@ const Tedx2: React.FC<SpeakerProps> = ({
 
         {/* Badge */}
         <div className="absolute bottom-12 -right-4">
-          <div className="bg-gradient-to-r from-red-500 to-pink-500 rounded-full px-6 py-2 text-white shadow-lg">
+          <div className="bg-lw-red rounded-full px-6 py-2 text-white shadow-lg">
             <p className={`text-lg font-semibold ${poppins.className}`}>{badge}</p>
           </div>
         </div>
@@ -69,7 +69,7 @@ const Tedx2: React.FC<SpeakerProps> = ({
       <div className="text-center space-y-4 max-w-[300px]">
         {/* Name */}
         <h2 className={`text-xl font-bold ${poppins.className}`}>
-          <span className="text-[#ff0000]">{firstName}</span>{' '}
+          <span className="text-lw-red">{firstName}</span>{' '}
           <span className="text-white">{lastName}</span>
         </h2>
 
@@ -78,7 +78,7 @@ const Tedx2: React.FC<SpeakerProps> = ({
           {socialLinks.instagram && (
             <a 
               href={socialLinks.instagram}
-              className="text-gray-400 hover:text-white transition-colors"
+              className="text-white/60 hover:text-lw-red-bright transition-colors"
               aria-label="Instagram"
               target="_blank"
               rel="noopener noreferrer"
@@ -89,7 +89,7 @@ const Tedx2: React.FC<SpeakerProps> = ({
           {socialLinks.facebook && (
             <a 
               href={socialLinks.facebook}
-              className="text-gray-400 hover:text-white transition-colors"
+              className="text-white/60 hover:text-lw-red-bright transition-colors"
               aria-label="Facebook"
               target="_blank"
               rel="noopener noreferrer"
@@ -100,7 +100,7 @@ const Tedx2: React.FC<SpeakerProps> = ({
           {socialLinks.linkedin && (
             <a 
               href={socialLinks.linkedin}
-              className="text-gray-400 hover:text-white transition-colors"
+              className="text-white/60 hover:text-lw-red-bright transition-colors"
               aria-label="LinkedIn"
               target="_blank"
               rel="noopener noreferrer"

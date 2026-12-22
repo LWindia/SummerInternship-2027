@@ -1,5 +1,5 @@
 // Sections shared by every course page, all in the course hero theme:
-// #000000 background, #ff0000 / #ff0000 / #ff0000 accents, glass cards.
+// Colour tokens: lw-* (globals.css). Light surfaces for content, black for premium bands, red for actions.
 
 import React from "react";
 import Image from "next/image";
@@ -49,24 +49,28 @@ import WhatsAppCTA from "../Whatsapp/WhatsAppCTA";
 import { whatsappProgramMessage } from "@/lib/contact";
 import type { ProjectPage } from "./projectPagesData";
 
-const GRADIENT_TEXT = "text-[#ff0000]";
+const GRADIENT_TEXT = "text-lw-red";
 
 export function SectionHeading({
   eyebrow,
   children,
   id,
+  tone = "light",
 }: {
   eyebrow: string;
   children: React.ReactNode;
   id?: string;
+  /** "light" (default): ink heading on white/grey; "dark": white heading on black */
+  tone?: "light" | "dark";
 }) {
+  const dark = tone === "dark";
   return (
     <div className="text-center">
-      <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff0000] sm:text-sm">{eyebrow}</p>
-      <h2 id={id} className="mt-3 text-3xl font-extrabold leading-tight text-white sm:text-5xl">
+      <p className={`text-xs font-bold uppercase tracking-[0.3em] sm:text-sm ${dark ? "text-lw-red-bright" : "text-lw-red"}`}>{eyebrow}</p>
+      <h2 id={id} className={`mt-3 text-3xl font-extrabold leading-tight sm:text-5xl ${dark ? "text-white" : "text-lw-ink"}`}>
         {children}
       </h2>
-      <div className="mx-auto mt-5 h-[2px] w-32 rounded-full bg-gradient-to-r from-[#7a0b0b] via-[#ff0000] to-[#7a0b0b]" />
+      <div className="mx-auto mt-5 h-[2px] w-16 rounded-full bg-lw-red" />
     </div>
   );
 }
@@ -76,11 +80,11 @@ export function SectionHeading({
 export function CourseImageShowcase({ page }: { page: ProjectPage }) {
   return (
     <div className="relative mx-auto w-full max-w-lg animate-in fade-in-0 zoom-in-95 duration-1000 delay-200 fill-mode-both motion-reduce:animate-none">
-      <div className="absolute left-1/2 top-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff0000]/35 blur-[90px] animate-glow" />
+      <div className="absolute left-1/2 top-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lw-red/35 blur-[90px] animate-glow" />
       <div className="relative animate-float">
-        <div className="rounded-[1.8rem] bg-gradient-to-br from-[#ff0000] via-[#ff0000] to-[#ff0000] p-[2px] shadow-[0_0_60px_-6px_rgba(255,0,0,0.7)]">
-          <div className="rounded-[calc(1.8rem-2px)] bg-gradient-to-br from-[#2a0606] via-[#100303] to-[#2a0606] p-3">
-            <div className="overflow-hidden rounded-[1.3rem] bg-gradient-to-br from-white to-gray-200">
+        <div className="rounded-[1.8rem] bg-lw-red p-[2px] shadow-[0_0_40px_-10px_rgb(var(--lw-red)/0.5)]">
+          <div className="rounded-[calc(1.8rem-2px)] bg-gradient-to-br from-lw-charcoal via-lw-ink to-lw-charcoal p-3">
+            <div className="overflow-hidden rounded-[1.3rem] bg-lw-white">
               <Image
                 src={page.image.src}
                 alt={page.image.alt}
@@ -92,13 +96,13 @@ export function CourseImageShowcase({ page }: { page: ProjectPage }) {
             </div>
           </div>
         </div>
-        <span className="absolute -top-4 right-2 inline-flex items-center gap-1.5 rounded-full border border-[#ff0000]/60 bg-[#ff0000] px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_25px_rgba(255,0,0,0.75)] sm:text-sm">
+        <span className="absolute -top-4 right-2 inline-flex items-center gap-1.5 rounded-full border border-lw-red/60 bg-lw-red px-3 py-1.5 text-xs font-bold text-white shadow-lg sm:text-sm">
           <Radio className="h-4 w-4" /> Placement Assistance
         </span>
-        <span className="absolute -bottom-4 -left-2 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#000000]/85 px-4 py-2 shadow-xl backdrop-blur">
-          <BadgeCheck className="h-5 w-5 text-[#ff0000]" />
+        <span className="absolute -bottom-4 -left-2 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-lw-ink/85 px-4 py-2 shadow-xl backdrop-blur">
+          <BadgeCheck className="h-5 w-5 text-lw-red" />
           <span>
-            <span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">Certificate</span>
+            <span className="block text-[10px] font-bold uppercase tracking-widest text-white/60">Certificate</span>
             <span className="block text-sm font-bold text-white">Industry Recognised</span>
           </span>
         </span>
@@ -112,12 +116,12 @@ export function CourseImageShowcase({ page }: { page: ProjectPage }) {
 export function TechStrip({ items }: { items: string[] }) {
   const marquee = [...items, ...items];
   return (
-    <div className="overflow-hidden border-y border-white/10 bg-white/[0.03] py-3">
+    <div className="overflow-hidden border-y border-white/10 bg-lw-ink-2 py-3">
       <div className="flex w-max animate-marquee gap-3">
         {marquee.map((t, i) => (
           <span
             key={i}
-            className="whitespace-nowrap rounded-full border border-white/15 bg-white/[0.05] px-4 py-1 text-sm text-gray-200"
+            className="whitespace-nowrap rounded-full border border-white/15 bg-white/[0.05] px-4 py-1 text-sm text-white/85"
           >
             {t}
           </span>
@@ -143,26 +147,28 @@ const statIcon = (label: string): LucideIcon => STAT_ICONS.find(([re]) => re.tes
 
 export function StatsStrip({ stats }: { stats: ProjectPage["stats"] }) {
   return (
-    <section className="container mx-auto max-w-7xl px-4 py-10 md:py-14">
+    <section className="bg-lw-mist">
+      <div className="container mx-auto max-w-7xl px-4 py-10 md:py-14">
       <div className="flex flex-wrap justify-center gap-3 md:gap-4">
         {stats.map((s) => {
           const Icon = statIcon(s.label);
           return (
             <div
               key={s.label}
-              className="group relative basis-[calc(50%-0.4rem)] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] px-3 py-5 text-center backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#ff0000]/60 hover:shadow-[0_10px_40px_-10px_rgba(255,0,0,0.55)] md:basis-[calc(33.333%-0.7rem)] md:py-7 lg:flex-1 lg:basis-0"
+              className="group relative basis-[calc(50%-0.4rem)] overflow-hidden rounded-2xl border border-lw-line bg-lw-white px-3 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-lw-red/50 hover:shadow-[0_12px_30px_-16px_rgb(var(--lw-ink)/0.35)] md:basis-[calc(33.333%-0.7rem)] md:py-7 lg:flex-1 lg:basis-0"
             >
-              <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7a0b0b] via-[#ff0000] to-[#7a0b0b]" />
-              <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff0000]/15 ring-1 ring-[#ff0000]/30 md:h-12 md:w-12">
-                <Icon className="h-5 w-5 text-[#ff0000] md:h-6 md:w-6" />
+              <span className="absolute inset-x-0 top-0 h-1 bg-lw-red" />
+              <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-lw-red/10 md:h-12 md:w-12">
+                <Icon className="h-5 w-5 text-lw-red md:h-6 md:w-6" />
               </span>
-              <p className="mt-3 text-2xl font-extrabold leading-none md:text-4xl text-white">
+              <p className="mt-3 text-2xl font-extrabold leading-none md:text-4xl text-lw-ink">
                 {s.value}
               </p>
-              <p className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-gray-300 md:text-sm">{s.label}</p>
+              <p className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-lw-subtle md:text-sm">{s.label}</p>
             </div>
           );
         })}
+      </div>
       </div>
     </section>
   );
@@ -172,10 +178,10 @@ export function StatsStrip({ stats }: { stats: ProjectPage["stats"] }) {
 
 export function CurriculumCTA({ page }: { page: ProjectPage }) {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur md:flex-row md:justify-between md:p-6">
+    <div className="flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-lw-charcoal p-5 md:flex-row md:justify-between md:p-6">
       <p className="text-center text-lg font-bold text-white md:text-left md:text-2xl">
-        Start building at <span className="text-[#ff0000]">₹{page.price}</span>{" "}
-        <span className="text-sm font-normal text-gray-400">+Taxes</span>
+        Start building at <span className="text-lw-red-bright">₹{page.price}</span>{" "}
+        <span className="text-sm font-normal text-white/60">+Taxes</span>
       </p>
       <ProjectCTA
         courseName={page.shortTitle}
@@ -192,13 +198,12 @@ export function CurriculumCTA({ page }: { page: ProjectPage }) {
 export function OutcomesSection({ outcomes }: { outcomes: string[] }) {
   return (
     <section className="container mx-auto max-w-7xl px-4 py-12 md:py-16">
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#ff0000]/15 via-[#000000] to-[#ff0000]/10 p-6 md:p-12">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#ff0000]/15 blur-[90px]" aria-hidden />
+      <div className="relative overflow-hidden rounded-3xl border border-lw-line bg-lw-soft p-6 md:p-12">
         <SectionHeading eyebrow="Outcomes">What you walk away with</SectionHeading>
         <ul className="relative mx-auto mt-8 grid max-w-4xl gap-3 md:grid-cols-2 md:gap-x-10 md:gap-y-4">
           {outcomes.map((o) => (
-            <li key={o} className="flex items-start gap-3 text-base text-gray-100 md:text-lg">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#ff0000] md:h-6 md:w-6" />
+            <li key={o} className="flex items-start gap-3 text-base text-lw-body md:text-lg">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-lw-red md:h-6 md:w-6" />
               <span>{o}</span>
             </li>
           ))}
@@ -218,27 +223,27 @@ export function AboutSection({ page }: { page: ProjectPage }) {
         What is <span className={GRADIENT_TEXT}>{page.shortTitle}</span>?
       </SectionHeading>
       <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-4 text-base leading-relaxed text-gray-200 md:text-lg">
+        <div className="space-y-4 text-base leading-relaxed text-lw-body md:text-lg">
           {page.about.map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>
         {page.audience?.length ? (
-          <aside className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur md:p-6">
-            <h3 className="flex items-center gap-2 text-xl font-bold text-white">
-              <Users className="h-5 w-5 text-[#ff0000]" /> Who should join
+          <aside className="rounded-2xl border border-lw-line bg-lw-soft p-5 md:p-6">
+            <h3 className="flex items-center gap-2 text-xl font-bold text-lw-ink">
+              <Users className="h-5 w-5 text-lw-red" /> Who should join
             </h3>
             <ul className="mt-4 space-y-2.5">
               {page.audience.map((a) => (
-                <li key={a} className="flex items-start gap-2.5 text-sm leading-snug text-gray-200 md:text-base">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ff0000]" />
+                <li key={a} className="flex items-start gap-2.5 text-sm leading-snug text-lw-body md:text-base">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-lw-red" />
                   <span>{a}</span>
                 </li>
               ))}
             </ul>
             {page.targetRole && (
-              <p className="mt-5 rounded-lg border-l-2 border-[#ff0000] bg-[#ff0000]/10 px-3 py-2 text-sm text-white">
-                <span className="block text-xs font-bold uppercase tracking-widest text-[#ff0000]">Career goal</span>
+              <p className="mt-5 rounded-lg border-l-2 border-lw-red bg-lw-red/5 px-3 py-2 text-sm text-lw-ink">
+                <span className="block text-xs font-bold uppercase tracking-widest text-lw-red">Career goal</span>
                 Start your journey to becoming a {page.targetRole}.
               </p>
             )}
@@ -248,14 +253,14 @@ export function AboutSection({ page }: { page: ProjectPage }) {
 
       {page.tech.length > 0 && (
         <div className="mt-10">
-          <h3 className="flex items-center gap-2 text-xl font-bold text-white md:text-2xl">
-            <Wrench className="h-5 w-5 text-[#ff0000]" /> Tools &amp; Technologies covered
+          <h3 className="flex items-center gap-2 text-xl font-bold text-lw-ink md:text-2xl">
+            <Wrench className="h-5 w-5 text-lw-red" /> Tools &amp; Technologies covered
           </h3>
           <ul className="mt-4 flex flex-wrap gap-2">
             {page.tech.map((t) => (
               <li
                 key={t}
-                className="rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-sm text-gray-100"
+                className="rounded-full border border-lw-line bg-lw-white px-3.5 py-1.5 text-sm text-lw-body"
               >
                 {t}
               </li>
@@ -279,14 +284,14 @@ export function RoadmapSection({ roadmap }: { roadmap?: ProjectPage["roadmap"] }
       <ol className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:flex lg:items-stretch lg:gap-0">
         {roadmap.steps.map((step, i) => (
           <li key={step} className="relative flex lg:flex-1 lg:items-center">
-            <div className="flex w-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-4 text-center backdrop-blur lg:mx-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ff0000] text-sm font-extrabold text-white">
+            <div className="flex w-full flex-col items-center rounded-2xl border border-lw-line bg-lw-white px-3 py-4 text-center lg:mx-2">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-lw-red text-sm font-extrabold text-white">
                 {i + 1}
               </span>
-              <span className="mt-2 text-sm font-bold text-white md:text-base">{step}</span>
+              <span className="mt-2 text-sm font-bold text-lw-ink md:text-base">{step}</span>
             </div>
             {i < roadmap.steps.length - 1 && (
-              <ChevronRight className="absolute -right-1 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-[#ff0000] lg:block" aria-hidden />
+              <ChevronRight className="absolute -right-1 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-lw-red lg:block" aria-hidden />
             )}
           </li>
         ))}
@@ -350,16 +355,13 @@ export function CareersSection({ page }: { page: ProjectPage }) {
   return (
     <section
       aria-labelledby="careers-heading"
-      className="relative isolate overflow-hidden bg-[#000000] py-12 md:py-16"
+      className="relative isolate overflow-hidden bg-lw-mist py-12 md:py-16"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute left-1/2 top-1/2 h-72 w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff0000]/15 blur-[120px]" />
-      </div>
       <div className="container mx-auto max-w-7xl px-4">
         <SectionHeading eyebrow="Career Opportunities" id="careers-heading">
           Roles you can aim for after <span className={GRADIENT_TEXT}>{page.shortTitle}</span>
         </SectionHeading>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-gray-300 md:text-lg">
+        <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-lw-body md:text-lg">
           Build the skills and project portfolio that these roles ask for.
         </p>
 
@@ -368,18 +370,18 @@ export function CareersSection({ page }: { page: ProjectPage }) {
             const Icon = roleIcon(role);
             return (
               <li key={role}>
-                <div className="group relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#ff0000]/70 via-white/10 to-[#7a0b0b]/70 p-[1.5px] transition-all duration-300 hover:-translate-y-1 hover:from-[#ff0000] hover:to-[#ff0000] hover:shadow-[0_14px_40px_-12px_rgba(255,0,0,0.7)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                  <div className="relative flex h-full min-h-[8.5rem] flex-col items-start justify-between gap-4 rounded-[calc(1rem-1.5px)] bg-gradient-to-br from-[#1f0606] via-[#0b0202] to-[#150404] p-4 sm:min-h-[9.5rem] sm:p-5">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-lw-line bg-lw-white transition-all duration-300 hover:-translate-y-1 hover:border-lw-red/50 hover:shadow-[0_14px_34px_-18px_rgb(var(--lw-ink)/0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <div className="relative flex h-full min-h-[8.5rem] flex-col items-start justify-between gap-4 rounded-2xl p-4 sm:min-h-[9.5rem] sm:p-5">
                     <span
-                      className="pointer-events-none absolute right-3 top-2 select-none text-5xl font-extrabold leading-none text-white/[0.05] sm:text-6xl"
+                      className="pointer-events-none absolute right-3 top-2 select-none text-5xl font-extrabold leading-none text-lw-ink/[0.06] sm:text-6xl"
                       aria-hidden
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ff0000] shadow-[0_0_20px_rgba(255,0,0,0.55)] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none sm:h-12 sm:w-12">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-lw-red transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none sm:h-12 sm:w-12">
                       <Icon className="h-5 w-5 text-white sm:h-6 sm:w-6" aria-hidden />
                     </span>
-                    <h3 className="text-base font-bold leading-snug text-white sm:text-lg md:text-xl">{role}</h3>
+                    <h3 className="text-base font-bold leading-snug text-lw-ink sm:text-lg md:text-xl">{role}</h3>
                   </div>
                 </div>
               </li>
@@ -395,14 +397,16 @@ export function CareersSection({ page }: { page: ProjectPage }) {
 
 export function CertificationSection({ page }: { page: ProjectPage }) {
   return (
-    <section aria-labelledby="certification-heading" className="container mx-auto max-w-5xl px-4 py-12 md:py-16">
-      <SectionHeading eyebrow="Certification" id="certification-heading">
+    <section aria-labelledby="certification-heading" className="bg-lw-ink">
+      <div className="container mx-auto max-w-5xl px-4 py-12 md:py-16">
+      <SectionHeading eyebrow="Certification" id="certification-heading" tone="dark">
         Earn not one, but <span className={GRADIENT_TEXT}>two certificates</span>
       </SectionHeading>
-      <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-gray-300 md:text-lg">
+      <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-white/80 md:text-lg">
         Complete your {page.shortTitle} summer training and get both certificates for your resume.
       </p>
-      <CertificateGallery className="mt-8" />
+      <CertificateGallery className="mt-8" tone="dark" />
+      </div>
     </section>
   );
 }
@@ -411,21 +415,22 @@ export function CertificationSection({ page }: { page: ProjectPage }) {
 
 export function FaqSection({ faqs }: { faqs: ProjectPage["faqs"] }) {
   return (
-    <section className="container mx-auto max-w-3xl px-4 py-12 md:py-16">
+    <section className="bg-lw-mist">
+      <div className="container mx-auto max-w-3xl px-4 py-12 md:py-16">
       <SectionHeading eyebrow="Frequently Asked Questions">FAQs</SectionHeading>
       <Accordion type="single" collapsible className="mt-8 space-y-3">
         {faqs.map((f, i) => (
           <AccordionItem
             key={f.question}
             value={`faq-${i}`}
-            className="rounded-xl border border-white/10 bg-white/[0.04] px-5 backdrop-blur data-[state=open]:border-[#ff0000]/50"
+            className="rounded-xl border border-lw-line bg-lw-white px-5 data-[state=open]:border-lw-red/50"
           >
-            <AccordionTrigger className="text-left text-base text-white hover:no-underline md:text-lg">
+            <AccordionTrigger className="text-left text-base font-bold text-lw-ink hover:text-lw-red hover:no-underline md:text-lg">
               {f.question}
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-gray-300 md:text-base">
+            <AccordionContent className="text-sm text-lw-body md:text-base">
               {f.points ? (
-                <ul className="list-disc space-y-1.5 pl-5 marker:text-[#ff0000]">
+                <ul className="list-disc space-y-1.5 pl-5 marker:text-lw-red">
                   {f.points.map((pt) => (
                     <li key={pt}>{pt}</li>
                   ))}
@@ -437,6 +442,7 @@ export function FaqSection({ faqs }: { faqs: ProjectPage["faqs"] }) {
           </AccordionItem>
         ))}
       </Accordion>
+      </div>
     </section>
   );
 }
@@ -446,20 +452,20 @@ export function FaqSection({ faqs }: { faqs: ProjectPage["faqs"] }) {
 export function FinalCTA({ page }: { page: ProjectPage }) {
   const starts = page.stats.find((s) => /start/i.test(s.label))?.value ?? "May | June | July";
   return (
-    <section className="container mx-auto max-w-6xl px-4 pb-20">
-      <div className="rounded-3xl bg-gradient-to-r from-[#7a0b0b] via-[#ff0000] to-[#7a0b0b] p-[2px] shadow-[0_0_60px_-10px_rgba(255,0,0,0.5)]">
-        <div className="flex flex-col items-center gap-6 rounded-[calc(1.5rem-2px)] bg-gradient-to-br from-[#1a0505] via-[#000000] to-[#1a0505] p-6 text-center md:flex-row md:p-10 md:text-left">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#ff0000] shadow-lg">
+    <section className="bg-lw-ink px-4 pb-4 pt-2 md:pb-6">
+      <div className="container mx-auto max-w-6xl">
+        <div className="flex flex-col items-center gap-6 overflow-hidden rounded-3xl border border-white/10 border-t-4 border-t-lw-red bg-lw-charcoal p-6 text-center md:flex-row md:p-10 md:text-left">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-lw-red">
             <Rocket className="h-8 w-8 text-white" />
           </span>
           <div className="flex-1">
             <h2 className="text-2xl font-extrabold leading-tight text-white md:text-4xl">
               Ready to start your <span className={GRADIENT_TEXT}>{page.shortTitle}</span> journey?
             </h2>
-            <p className="mt-2 text-gray-300">
+            <p className="mt-2 text-white/80">
               {starts ? `${starts} Training Starts · ` : ""}₹{page.price} +Taxes
             </p>
-            <p className="mt-2 text-sm text-gray-300">
+            <p className="mt-2 text-sm text-white/80">
               Have questions first?{" "}
               <WhatsAppCTA
                 placement="course_final_cta"

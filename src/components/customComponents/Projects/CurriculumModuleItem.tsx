@@ -20,7 +20,7 @@ export default function CurriculumModuleItem({ m, n, defaultOpen = false }: { m:
   return (
     <article
       className={`rounded-xl border bg-white/[0.04] backdrop-blur transition-colors duration-300 ${
-        open ? "border-[#ff0000]/50 bg-white/[0.06]" : "border-white/10 hover:border-[#ff0000]/40"
+        open ? "border-lw-red/50 bg-white/[0.06]" : "border-white/10 hover:border-lw-red/40"
       }`}
     >
       <h3>
@@ -30,18 +30,18 @@ export default function CurriculumModuleItem({ m, n, defaultOpen = false }: { m:
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           onClick={() => setOpen((v) => !v)}
-          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff0000]/70 md:px-4"
+          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-lw-red/70 md:px-4"
         >
-          <span className="w-9 shrink-0 text-2xl font-extrabold leading-none text-[#ff0000] md:text-[1.7rem]">{pad(n)}</span>
+          <span className="w-9 shrink-0 text-2xl font-extrabold leading-none text-lw-red md:text-[1.7rem]">{pad(n)}</span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[10px] font-bold uppercase tracking-widest text-[#ff0000] md:text-[11px]">{m.week}</span>
+            <span className="block text-[10px] font-bold uppercase tracking-widest text-lw-red md:text-[11px]">{m.week}</span>
             <span className="block text-[15px] font-bold leading-snug text-white md:text-base">{m.title}</span>
           </span>
           <span className="hidden shrink-0 rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[11px] font-semibold text-gray-300 sm:inline">
             {topicCount} {topicCount === 1 ? "topic" : "topics"}
           </span>
           <ChevronDown
-            className={`h-4 w-4 shrink-0 text-gray-300 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180 text-[#ff0000]" : ""}`}
+            className={`h-4 w-4 shrink-0 text-gray-300 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180 text-lw-red" : ""}`}
             aria-hidden
           />
         </button>
@@ -68,15 +68,15 @@ export default function CurriculumModuleItem({ m, n, defaultOpen = false }: { m:
                   </li>
                 ) : (
                   <li key={t} className="flex items-start gap-2 text-sm leading-snug text-gray-200">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff0000]" aria-hidden />
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-lw-red" aria-hidden />
                     <span>{t}</span>
                   </li>
                 )
               )}
             </ul>
             {m.outcome && (
-              <div className="mt-3 rounded-lg border-l-2 border-[#ff0000] bg-[#ff0000]/10 px-3 py-2">
-                <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-[#ff0000]">
+              <div className="mt-3 rounded-lg border-l-2 border-lw-red bg-lw-red/10 px-3 py-2">
+                <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-lw-red">
                   <Target className="h-3 w-3" aria-hidden /> Learning Outcome
                 </p>
                 <p className="mt-0.5 text-sm leading-snug text-white">{m.outcome}</p>

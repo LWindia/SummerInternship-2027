@@ -11,10 +11,10 @@ const poppins = Poppins({
 
 const FeatureGrid = () => {
   return (
-    <div className="w-full py-12 bg-black flex flex-col items-center justify-center p-10">
+    <div className="w-full py-16 bg-lw-ink flex flex-col items-center justify-center p-10">
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#ff0000] mb-4">Voices of Impact: CREATOR & Beyond</h2>
-        <p className={`text-white text-lg md:text-2xl ${poppins.className}`}>How One Vision is Turning Engineering Students into Tech Creators! </p>
+        <h2 className="text-3xl md:text-4xl font-bold text-lw-red mb-4">Voices of Impact: CREATOR & Beyond</h2>
+        <p className={`text-white/85 text-lg md:text-2xl ${poppins.className}`}>How One Vision is Turning Engineering Students into Tech Creators! </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 md:gap-10 gap-12">
         {speakersData.map((speaker, index) => (

@@ -100,7 +100,7 @@ const Hero2 = () => {
   };
 
   return (
-    <div className="h-full mx-auto w-full">
+    <div className="h-full mx-auto w-full bg-lw-ink">
       <div className="hidden md:flex lg:flex w-full">
         <div className="w-2/3">
           {/* Resized WebP instead of the 5057px original (696 KB) */}
@@ -114,7 +114,7 @@ const Hero2 = () => {
         </div>
 
         <div className="w-1/3 flex items-center justify-center pr-8">
-          <div className="bg-black border-2 border-white p-6 rounded-lg shadow-lg w-full relative z-10">
+          <div className="bg-lw-ink-2 border border-white/15 p-6 rounded-xl w-full relative z-10">
             <h2 className="text-2xl mb-4 text-center text-white">Contact Us</h2>
 
             {submitStatus === "success" && (
@@ -124,7 +124,7 @@ const Hero2 = () => {
             )}
 
             {submitStatus === "error" && (
-              <div className="mb-4 p-2 bg-red-100 text-red-800 rounded">
+              <div className="mb-4 p-2 bg-lw-red/15 text-lw-red-bright rounded">
                 Error submitting form. Please try again.
               </div>
             )}
@@ -138,10 +138,10 @@ const Hero2 = () => {
                   value={formData.fullName}
                   onChange={handleInputChange}
                   disabled={loading}
-                  className="w-full bg-black text-white border-white placeholder:text-gray-400 focus:ring-white"
+                  className="w-full bg-lw-ink text-white border-white/20 placeholder:text-white/50 focus-visible:ring-lw-red focus-visible:ring-offset-0"
                   aria-label="Full Name"
                 />
-                {errors.fullName && <p className="text-red-500 text-sm">{errors.fullName}</p>}
+                {errors.fullName && <p className="text-lw-red-bright text-sm">{errors.fullName}</p>}
               </div>
 
               <div>
@@ -152,10 +152,10 @@ const Hero2 = () => {
                   value={formData.email}
                   onChange={handleInputChange}
                   disabled={loading}
-                  className="w-full bg-black text-white border-white placeholder:text-gray-400 focus:ring-white"
+                  className="w-full bg-lw-ink text-white border-white/20 placeholder:text-white/50 focus-visible:ring-lw-red focus-visible:ring-offset-0"
                   aria-label="Email Address"
                 />
-                {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+                {errors.email && <p className="text-lw-red-bright text-sm">{errors.email}</p>}
               </div>
 
               <div>
@@ -167,10 +167,10 @@ const Hero2 = () => {
                   onChange={handleInputChange}
                   disabled={loading}
                   maxLength={10}
-                  className="w-full bg-black text-white border-white placeholder:text-gray-400 focus:ring-white"
+                  className="w-full bg-lw-ink text-white border-white/20 placeholder:text-white/50 focus-visible:ring-lw-red focus-visible:ring-offset-0"
                   aria-label="Phone Number"
                 />
-                {errors.phone && <p className="text-red-500 text-sm">{errors.phone}</p>}
+                {errors.phone && <p className="text-lw-red-bright text-sm">{errors.phone}</p>}
               </div>
 
               <Input
@@ -180,7 +180,7 @@ const Hero2 = () => {
                 value={formData.college}
                 onChange={handleInputChange}
                 disabled={loading}
-                className="w-full bg-black text-white border-white placeholder:text-gray-400 focus:ring-white"
+                className="w-full bg-lw-ink text-white border-white/20 placeholder:text-white/50 focus-visible:ring-lw-red focus-visible:ring-offset-0"
                 aria-label="College Name"
               />
 
@@ -191,14 +191,14 @@ const Hero2 = () => {
                 value={formData.query}
                 onChange={handleInputChange}
                 disabled={loading}
-                className="w-full bg-black text-white border-white placeholder:text-gray-400 focus:ring-white min-h-[80px]"
+                className="w-full bg-lw-ink text-white border-white/20 placeholder:text-white/50 focus-visible:ring-lw-red focus-visible:ring-offset-0 min-h-[80px]"
                 aria-label="Your Query"
               />
 
               <Button
                 onClick={handleSubmit}
                 disabled={loading}
-                className="w-full bg-red-600 hover:bg-red-700 text-white hover:cursor-pointer border border-white"
+                className="w-full bg-lw-red hover:bg-lw-red-hover text-white font-bold hover:cursor-pointer"
               >
                 {loading ? (
                   <>
@@ -209,7 +209,7 @@ const Hero2 = () => {
                   'Submit Query'
                 )}
               </Button>
-              <p className="text-[10px] leading-snug text-gray-400">
+              <p className="text-[10px] leading-snug text-white/60">
                 By submitting, you agree that LinuxWorld may contact you by call, SMS, WhatsApp or email about the Summer Internship programs.
               </p>
             </div>
@@ -223,23 +223,24 @@ const Hero2 = () => {
         </div>
       </div>
 
-      <div className="relative md:-mt-12 lg:-mt-4 z-30">
-        <div className="bg-black rounded-lg p-6 shadow-lg max-w-6xl border border-white mx-auto">
+      {/* Key facts: white card bridging the black hero and the light programs section */}
+      <div className="relative z-30 px-4 pb-2 bg-[linear-gradient(to_bottom,transparent_55%,rgb(var(--lw-mist))_55%)]">
+        <div className="relative md:-mt-12 lg:-mt-4 bg-lw-white rounded-xl p-6 shadow-[0_10px_30px_-12px_rgb(var(--lw-ink)/0.25)] max-w-6xl border border-lw-line mx-auto">
           <div className="flex flex-col lg:flex-row justify-between items-start gap-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
               {/* Admission Section */}
               <div className="flex items-start gap-2 justify-start min-w-[250px]">
-                <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-red-50 rounded-lg">
-                  <BsCalendarCheck className="w-5 h-5 text-[#ff0000]" />
+                <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-lw-red/10 rounded-lg">
+                  <BsCalendarCheck className="w-5 h-5 text-lw-red" />
                 </div>
                 <div className="flex flex-col flex-grow min-w-0">
-                  <span className="text-white text-xs font-medium uppercase tracking-wide">
+                  <span className="text-lw-subtle text-xs font-medium uppercase tracking-wide">
                     TENTATIVE START DATES
                   </span>
-                  <span className="font-bold text-xs text-white mt-1">
+                  <span className="font-bold text-xs text-lw-ink mt-1">
                     May 2027 / June 2027 / July 2027
                   </span>
-                  <Badge variant="outline" className="text-[#ff0000] border-red-200 text-[10px] mt-2 w-fit">
+                  <Badge variant="outline" className="text-lw-body border-lw-line text-[10px] mt-2 w-fit">
                     Limited seats
                   </Badge>
                 </div>
@@ -247,14 +248,14 @@ const Hero2 = () => {
 
               {/* Duration Section */}
               <div className="flex items-start gap-2 justify-start min-w-[250px]">
-                <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-red-50 rounded-lg">
-                  <AiOutlineHourglass className="w-5 h-5 text-[#ff0000]" />
+                <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-lw-red/10 rounded-lg">
+                  <AiOutlineHourglass className="w-5 h-5 text-lw-red" />
                 </div>
                 <div className="flex flex-col flex-grow min-w-0">
-                  <span className="text-white text-xs font-medium uppercase tracking-wide">
+                  <span className="text-lw-subtle text-xs font-medium uppercase tracking-wide">
                     DURATION SUMMER PROGRAM​
                   </span>
-                  <span className="font-bold text-xs text-white mt-1">
+                  <span className="font-bold text-xs text-lw-ink mt-1">
                     6 weeks / 8 weeks
                   </span>
                 </div>
@@ -262,14 +263,14 @@ const Hero2 = () => {
 
               {/* Internship Section */}
               <div className="flex items-start gap-2 justify-start min-w-[250px]">
-                <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-red-50 rounded-lg">
-                  <Album className="w-6 h-6 text-[#ff0000]" />
+                <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-lw-red/10 rounded-lg">
+                  <Album className="w-6 h-6 text-lw-red" />
                 </div>
                 <div className="flex flex-col flex-grow min-w-0">
-                  <span className="text-white text-xs font-medium uppercase tracking-wide">
+                  <span className="text-lw-subtle text-xs font-medium uppercase tracking-wide">
                     Internship ​
                   </span>
-                  <span className="font-bold text-xs text-white mt-1">
+                  <span className="font-bold text-xs text-lw-ink mt-1">
                     Industry Recognised Internship (Project) Certificate
                   </span>
                 </div>
@@ -277,14 +278,14 @@ const Hero2 = () => {
 
               {/* Training Certificate Section */}
               <div className="flex items-start gap-3 justify-start min-w-[250px]">
-                <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-red-50 rounded-lg">
-                  <ShieldCheck className="w-6 h-6 text-[#ff0000]" />
+                <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-lw-red/10 rounded-lg">
+                  <ShieldCheck className="w-6 h-6 text-lw-red" />
                 </div>
                 <div className="flex flex-col flex-grow min-w-0">
-                  <span className="text-white text-xs font-medium uppercase tracking-wide">
+                  <span className="text-lw-subtle text-xs font-medium uppercase tracking-wide">
                     Training Certificate
                   </span>
-                  <span className="font-bold text-xs text-white mt-1">
+                  <span className="font-bold text-xs text-lw-ink mt-1">
                     Training Certificate from 
                     <br></br>
                     LinuxWorld Informatics Pvt Ltd

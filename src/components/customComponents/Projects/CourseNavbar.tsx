@@ -128,7 +128,7 @@ function CourseNavBar({
       <header
         ref={navRef}
         className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 backdrop-blur-xl ${
-          scrolled ? "border-white/10 bg-[#000000]/80 shadow-[0_8px_30px_rgba(0,0,0,0.5)]" : "border-white/5 bg-[#000000]/55"
+          scrolled ? "border-white/10 bg-lw-ink/[0.97]" : "border-white/5 bg-lw-ink/80"
         }`}
       >
         <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-[72px]">
@@ -152,16 +152,16 @@ function CourseNavBar({
                       aria-expanded={openMenu === entry.label}
                       aria-haspopup="true"
                       onClick={() => setOpenMenu(openMenu === entry.label ? null : entry.label)}
-                      className="inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-[15px] text-gray-200 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff0000]"
+                      className="inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-[15px] text-white/85 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-lw-red"
                     >
                       {entry.label}
                       <ChevronDown
-                        className={`h-4 w-4 transition-transform ${openMenu === entry.label ? "rotate-180 text-[#ff0000]" : ""}`}
+                        className={`h-4 w-4 transition-transform ${openMenu === entry.label ? "rotate-180 text-lw-red-bright" : ""}`}
                       />
                     </button>
                     {openMenu === entry.label && (
                       <div className="absolute left-1/2 top-full w-72 -translate-x-1/2 pt-2 animate-in fade-in-0 zoom-in-95 duration-150">
-                        <ul className="rounded-2xl border border-white/10 bg-[#0b0b0b]/95 p-2 shadow-2xl backdrop-blur-xl">
+                        <ul className="rounded-2xl border border-white/10 bg-lw-ink-2/95 p-2 shadow-2xl backdrop-blur-xl">
                           {entry.items.map((item) => (
                             <li key={item.label}>
                               <DropdownItem item={item} onSelect={() => runItem(item)} />
@@ -175,7 +175,7 @@ function CourseNavBar({
                   <li key={entry.label}>
                     <Link
                       href={entry.href!}
-                      className="rounded-lg px-3.5 py-2 text-[15px] text-gray-200 transition-colors hover:text-white"
+                      className="rounded-lg px-3.5 py-2 text-[15px] text-white/85 transition-colors hover:text-white"
                     >
                       {entry.label}
                     </Link>
@@ -190,14 +190,14 @@ function CourseNavBar({
               type="button"
               onClick={onSearch}
               aria-label="Search courses"
-              className="rounded-full p-2.5 text-gray-200 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff0000]"
+              className="rounded-full p-2.5 text-white/85 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-lw-red"
             >
               <Search className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={onEnroll}
-              className="group hidden sm:inline-flex items-center gap-2 rounded-xl bg-[#ff0000] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_24px_-6px_rgba(255,0,0,0.8)] transition-all hover:bg-[#ff0000]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              className="group hidden sm:inline-flex items-center gap-2 rounded-xl bg-lw-red px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-lw-red-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
             >
               Enroll Now
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -216,13 +216,13 @@ function CourseNavBar({
 
         {/* mobile / tablet menu */}
         {mobileOpen && (
-          <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 bg-[#000000]/95 backdrop-blur-xl lg:hidden animate-in fade-in-0 slide-in-from-top-2 duration-200">
+          <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 bg-lw-ink/95 backdrop-blur-xl lg:hidden animate-in fade-in-0 slide-in-from-top-2 duration-200">
             <nav aria-label="Mobile" className="container mx-auto max-w-7xl space-y-5 px-4 py-5">
               {VISIBLE_NAV.map((entry) => (
                 <div key={entry.label}>
                   {entry.items ? (
                     <>
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[#ff0000]">{entry.label}</p>
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-lw-red-bright">{entry.label}</p>
                       <ul className="grid gap-1 sm:grid-cols-2">
                         {entry.items.map((item) => (
                           <li key={item.label}>
@@ -244,7 +244,7 @@ function CourseNavBar({
                   setMobileOpen(false);
                   onEnroll();
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#ff0000] py-3 font-bold text-white sm:hidden"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-lw-red py-3 font-bold text-white hover:bg-lw-red-hover sm:hidden"
               >
                 Enroll Now <ArrowRight className="h-4 w-4" />
               </button>
@@ -253,15 +253,15 @@ function CourseNavBar({
         )}
       </header>
       {/* keeps content clear of the fixed bar */}
-      <div className="h-16 md:h-[72px] bg-[#000000]" aria-hidden />
+      <div className="h-16 md:h-[72px] bg-lw-ink" aria-hidden />
     </>
   );
 }
 
 function DropdownItem({ item, onSelect }: { item: NavItem; onSelect: () => void }) {
   const cls =
-    "flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-sm text-gray-200 transition-colors hover:bg-white/[0.07] hover:text-white";
-  const arrow = <ChevronRight className="h-4 w-4 shrink-0 text-[#ff0000]/80" />;
+    "flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-sm text-white/85 transition-colors hover:bg-white/[0.07] hover:text-white";
+  const arrow = <ChevronRight className="h-4 w-4 shrink-0 text-lw-red-bright" />;
   if (item.action) {
     return (
       <button type="button" onClick={onSelect} className={cls}>
@@ -300,29 +300,29 @@ function CourseSearch({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
         if (!v) setQ("");
       }}
     >
-      <DialogContent className="max-w-lg border-white/10 bg-[#0b0b0b] p-0 text-white">
+      <DialogContent className="max-w-lg border-lw-line bg-lw-white p-0 text-lw-ink">
         <DialogTitle className="sr-only">Search courses</DialogTitle>
-        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
-          <Search className="h-5 w-5 text-[#ff0000]" />
+        <div className="flex items-center gap-3 border-b border-lw-line px-4 py-3">
+          <Search className="h-5 w-5 text-lw-red" />
           <input
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search courses, e.g. Python, AWS, MERN"
-            className="w-full bg-transparent py-1 text-base text-white placeholder:text-gray-500 focus:outline-none"
+            className="w-full bg-transparent py-1 text-base text-lw-ink placeholder:text-lw-subtle focus:outline-none"
           />
         </div>
         <ul className="max-h-[60vh] overflow-y-auto p-2">
-          {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-gray-400">No courses found.</li>}
+          {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-lw-subtle">No courses found.</li>}
           {results.map((p) => (
             <li key={p.slug}>
               <Link
                 href={`/${p.slug}`}
                 onClick={() => onOpenChange(false)}
-                className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-gray-200 hover:bg-white/[0.07] hover:text-white"
+                className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-lw-body hover:bg-lw-mist hover:text-lw-ink"
               >
                 <span>{p.shortTitle}</span>
-                <span className="shrink-0 text-xs text-gray-400">₹{p.price}</span>
+                <span className="shrink-0 text-xs font-semibold text-lw-red">₹{p.price}</span>
               </Link>
             </li>
           ))}

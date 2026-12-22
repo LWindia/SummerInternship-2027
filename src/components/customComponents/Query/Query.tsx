@@ -186,14 +186,14 @@ export default function QueryForm() {
 
 
   return (
-    <div id="query" className="scroll-mt-20 min-h-screen bg-black flex flex-col items-center justify-center p-4 gap-6">
+    <div id="query" className="scroll-mt-20 min-h-screen bg-lw-mist flex flex-col items-center justify-center px-4 py-16 gap-6">
       <Toaster position="top-center" reverseOrder={false} />
       <div className="text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#ff0000]">Confused About the Right Internship?</h2>
-        <p className="text-white mt-2">Fill this form and our team member will personally guide you - no spam, only clarity.</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-lw-ink">Confused About the Right Internship?</h2>
+        <p className="text-lw-body mt-2">Fill this form and our team member will personally guide you - no spam, only clarity.</p>
       </div>
       
-      <div className="w-full max-w-4xl bg-white rounded-xl shadow-2xl overflow-hidden">
+      <div className="w-full max-w-4xl bg-lw-white rounded-xl border border-lw-line shadow-[0_20px_50px_-24px_rgb(var(--lw-ink)/0.35)] overflow-hidden">
         <div className="flex flex-col lg:flex-row">
             {/* Form Section */}
             <div className="w-full lg:w-1/2 p-6 lg:p-12">
@@ -252,7 +252,7 @@ export default function QueryForm() {
                 <Button 
                   type="submit" 
                   disabled={loading}
-                  className="w-full bg-red-600 hover:bg-red-700 text-white"
+                  className="w-full bg-lw-red hover:bg-lw-red-hover text-white font-bold"
                 >
                   {loading ? (
                     <>
@@ -272,7 +272,7 @@ export default function QueryForm() {
               style={{
                 backgroundImage: `url('${optimizedSrc('/assets/Projects/form.jpg', 828)}')`,
                 backgroundBlendMode: 'overlay',
-                backgroundColor: 'rgba(0,0,0,0.6)'
+                backgroundColor: 'rgb(var(--lw-ink) / 0.6)'
               }}
             >
               

@@ -32,15 +32,15 @@ const boxes = [
 
 const MapScroll = () => {
   return (
-    <div className="relative bg-black py-4">
+    <div className="relative py-4">
       <div className="flex flex-wrap gap-3 justify-center">
         {boxes.map((box) => (
           <div
             key={box.title}
-            className="w-full sm:w-[calc(50%-0.5rem)] rounded-lg border border-gray-600/60 bg-[#1e2530] px-5 py-6 text-center"
+            className="w-full sm:w-[calc(50%-0.5rem)] rounded-lg border border-lw-line border-t-2 border-t-lw-red bg-lw-white px-5 py-6 text-center"
           >
-            <h4 className={`text-white text-2xl leading-tight mb-3 ${khandFont.className}`}>{box.title}</h4>
-            <p className={`text-gray-300 text-[13px] leading-[1.6] ${poppins.className}`}>{box.description}</p>
+            <h4 className={`text-lw-ink text-2xl leading-tight mb-3 ${khandFont.className}`}>{box.title}</h4>
+            <p className={`text-lw-body text-[13px] leading-[1.6] ${poppins.className}`}>{box.description}</p>
           </div>
         ))}
       </div>

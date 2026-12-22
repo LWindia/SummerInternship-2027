@@ -162,9 +162,9 @@ export default function BrochureFormDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="bg-black border-white text-white max-w-md">
+      <DialogContent className="bg-lw-white border-lw-line text-lw-ink max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-white text-xl">
+          <DialogTitle className="text-lw-ink text-xl">
             Download Brochure - {courseName}
           </DialogTitle>
         </DialogHeader>
@@ -174,13 +174,13 @@ export default function BrochureFormDialog({
             <p className="rounded bg-green-100 p-3 text-green-800">
               Thank you! Our counsellor will share the {courseName} brochure with you on your email / WhatsApp shortly.
             </p>
-            <p className="text-gray-300">Want it sooner? Message us on WhatsApp and we will send it right away.</p>
+            <p className="text-lw-body">Want it sooner? Message us on WhatsApp and we will send it right away.</p>
             <a
               href={whatsappLink(whatsappProgramMessage(courseName) + ' Please share the brochure.')}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track('whatsapp_click', { placement: 'brochure_dialog', program: courseName })}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 font-semibold text-black hover:bg-[#1ebe5b]"
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 font-semibold text-lw-ink hover:bg-[#1ebe5b]"
             >
               <FaWhatsapp className="h-5 w-5" aria-hidden />
               Get the brochure on WhatsApp
@@ -195,7 +195,7 @@ export default function BrochureFormDialog({
           )}
 
           {submitStatus === 'error' && (
-            <div className="p-3 bg-red-100 text-red-800 rounded text-sm">
+            <div className="p-3 bg-lw-red/5 text-lw-red rounded border border-lw-red/20 text-sm">
               Error submitting form. Please try again.
             </div>
           )}
@@ -209,10 +209,10 @@ export default function BrochureFormDialog({
               value={formData.fullName}
               onChange={handleInputChange}
               disabled={loading}
-              className="w-full bg-black text-white border-white placeholder:text-gray-400 focus:ring-white"
+              className="w-full bg-lw-white text-lw-ink border-lw-line placeholder:text-lw-subtle focus-visible:ring-lw-red"
             />
             {errors.fullName && (
-              <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>
+              <p className="text-lw-red text-sm mt-1">{errors.fullName}</p>
             )}
           </div>
 
@@ -225,10 +225,10 @@ export default function BrochureFormDialog({
               value={formData.email}
               onChange={handleInputChange}
               disabled={loading}
-              className="w-full bg-black text-white border-white placeholder:text-gray-400 focus:ring-white"
+              className="w-full bg-lw-white text-lw-ink border-lw-line placeholder:text-lw-subtle focus-visible:ring-lw-red"
             />
             {errors.email && (
-              <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+              <p className="text-lw-red text-sm mt-1">{errors.email}</p>
             )}
           </div>
 
@@ -242,10 +242,10 @@ export default function BrochureFormDialog({
               onChange={handleInputChange}
               disabled={loading}
               maxLength={10}
-              className="w-full bg-black text-white border-white placeholder:text-gray-400 focus:ring-white"
+              className="w-full bg-lw-white text-lw-ink border-lw-line placeholder:text-lw-subtle focus-visible:ring-lw-red"
             />
             {errors.phone && (
-              <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
+              <p className="text-lw-red text-sm mt-1">{errors.phone}</p>
             )}
           </div>
 
@@ -258,10 +258,10 @@ export default function BrochureFormDialog({
               value={formData.college}
               onChange={handleInputChange}
               disabled={loading}
-              className="w-full bg-black text-white border-white placeholder:text-gray-400 focus:ring-white"
+              className="w-full bg-lw-white text-lw-ink border-lw-line placeholder:text-lw-subtle focus-visible:ring-lw-red"
             />
             {errors.college && (
-              <p className="text-red-500 text-sm mt-1">{errors.college}</p>
+              <p className="text-lw-red text-sm mt-1">{errors.college}</p>
             )}
           </div>
 
@@ -274,14 +274,14 @@ export default function BrochureFormDialog({
               onChange={handleInputChange}
               disabled={loading}
               rows={3}
-              className="w-full bg-black text-white border border-white rounded-md px-3 py-2 placeholder:text-gray-400 focus:ring-white focus:outline-none resize-none"
+              className="w-full bg-lw-white text-lw-ink border border-lw-line rounded-md px-3 py-2 placeholder:text-lw-subtle focus:border-lw-red focus:ring-2 focus:ring-lw-red/30 focus:outline-none resize-none"
             />
           </div>
 
           <Button
             onClick={handleSubmit}
             disabled={loading}
-            className="w-full bg-red-600 hover:bg-red-700 text-white"
+            className="w-full bg-lw-red hover:bg-lw-red-hover text-white font-bold"
           >
             {loading ? (
               <>
@@ -292,7 +292,7 @@ export default function BrochureFormDialog({
               hasPdf ? 'Download Brochure' : 'Request Brochure'
             )}
           </Button>
-          <p className="text-[11px] leading-snug text-gray-400">
+          <p className="text-[11px] leading-snug text-lw-subtle">
             By submitting, you agree that LinuxWorld Informatics Pvt. Ltd. may contact you by call, SMS, WhatsApp or email about the Summer Internship programs.
           </p>
         </div>

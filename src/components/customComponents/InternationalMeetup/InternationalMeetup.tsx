@@ -11,14 +11,14 @@ export default function InternationalMeetup() {
             <div className="space-y-2">
               <h2 className="text-2xl md:text-[28px] font-medium leading-tight">
                 Learn real AI skills that you can{" "}
-                <span className="text-[#ff0000]">apply at work the very next day</span>
+                <span className="text-lw-red">apply at work the very next day</span>
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Includes masterclasses from AI experts at Microsoft and free access to ChatGPT Plus, Midjourney and
                 GitHub Copilot.
               </p>
             </div>
-            <Button className="bg-[#ff0000] hover:bg-[#E31B54]/90 text-white rounded-md px-6">View Program</Button>
+            <Button className="bg-lw-red hover:bg-[#E31B54]/90 text-white rounded-md px-6">View Program</Button>
           </div>
           <div className="relative aspect-[4/3] md:aspect-auto md:h-full w-full">
             <div className="absolute top-4 right-4 z-10">

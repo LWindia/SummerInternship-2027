@@ -15,7 +15,7 @@ export default function Footer2() {
         {/* Column 1: Brand Info with Logos */}
         <div>
           <h2 className="text-xl font-bold text-white">
-          Job Oriented Global :<span className="text-[#ff0000]">  DevOps Program </span>
+          Job Oriented Global :<span className="text-lw-red">  DevOps Program </span>
           </h2>
           <p className="text-lg text-blue-400 mt-2 leading-relaxed text-cyan-400">
           &quot;Making India 
@@ -37,7 +37,7 @@ export default function Footer2() {
           <div className="mt-4 flex gap-4 mx-auto">
           <span>  <Image src={lwlogo.src.toString()} width={110} height={48} alt="Logo" /></span>
             <div className="flex items-center justify-center">
-              <span className="text-4xl text-[#ff0000]" style={{ height: '80px', borderLeft: '2px solid #ff0000' }}></span> {/* Pipe with larger height */}
+              <span className="text-4xl text-lw-red" style={{ height: '80px', borderLeft: '2px solid rgb(var(--lw-red))' }}></span> {/* Pipe with larger height */}
             </div>
            <span> <Image src={hash13.src.toString()} width={96} height={48} alt="Logo" /></span>
           </div>
@@ -64,7 +64,7 @@ export default function Footer2() {
               href="https://www.youtube.com/@IIECconnect"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-red-600 text-2xl hover:text-red-800"
+              className="text-lw-red text-2xl hover:text-lw-red-deep"
             >
               <FaYoutube />
             </a>

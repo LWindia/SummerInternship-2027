@@ -33,14 +33,14 @@ const VALUE_POINTS = [
 
 export default function HomeCertificates() {
   return (
-    <section id="certificates" aria-labelledby="certificates-heading" className="scroll-mt-20 bg-black px-4 py-12 md:py-16">
+    <section id="certificates" aria-labelledby="certificates-heading" className="scroll-mt-20 bg-lw-white px-4 py-14 md:py-20">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff0000] sm:text-sm">Certificates</p>
-          <h2 id="certificates-heading" className="mt-3 text-3xl font-bold leading-tight text-white md:text-4xl">
-            Earn not one, but <span className="text-[#ff0000]">two certificates</span>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-lw-red sm:text-sm">Certificates</p>
+          <h2 id="certificates-heading" className="mt-3 text-3xl font-bold leading-tight text-lw-ink md:text-4xl">
+            Earn not one, but <span className="text-lw-red">two certificates</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-300 md:text-lg">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-lw-body md:text-lg">
             Every Summer Internship 2027 program ends with a Training Certificate and an Internship (Project) Certificate.
             Tap a certificate to see the full sample.
           </p>
@@ -50,16 +50,16 @@ export default function HomeCertificates() {
           <CertificateGallery />
 
           <div>
-            <h3 className="text-xl font-bold text-white md:text-2xl">What the certificates do for your career</h3>
+            <h3 className="text-xl font-bold text-lw-ink md:text-2xl">What the certificates do for your career</h3>
             <ul className="mt-5 space-y-4">
               {VALUE_POINTS.map(({ icon: Icon, title, text }) => (
                 <li key={title} className="flex gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#ff0000]/15 ring-1 ring-[#ff0000]/30">
-                    <Icon className="h-5 w-5 text-[#ff0000]" aria-hidden />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lw-red/10">
+                    <Icon className="h-5 w-5 text-lw-red" aria-hidden />
                   </span>
                   <span>
-                    <span className="block text-base font-bold text-white md:text-lg">{title}</span>
-                    <span className="block text-sm leading-relaxed text-gray-300">{text}</span>
+                    <span className="block text-base font-bold text-lw-ink md:text-lg">{title}</span>
+                    <span className="block text-sm leading-relaxed text-lw-body">{text}</span>
                   </span>
                 </li>
               ))}
@@ -67,7 +67,7 @@ export default function HomeCertificates() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#Projects"
-                className="inline-flex items-center justify-center rounded-lg bg-[#ff0000] px-5 py-3 font-semibold text-white hover:bg-[#ff0000]/90"
+                className="inline-flex items-center justify-center rounded-lg bg-lw-red px-5 py-3 font-bold text-white transition-colors hover:bg-lw-red-hover"
               >
                 Choose your program
               </a>

@@ -196,11 +196,11 @@ const BentoGallery: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto md:min-h-screen sm:min-h-full pb-20 md:pb-4 md:mb-10 bg-black">
+    <div className="w-full px-4 md:min-h-screen sm:min-h-full pb-20 md:pb-10 bg-lw-white">
       {/* Main Heading */}
-      <div className="w-full text-center py-2">
-        <h1 className="text-3xl md:text-4xl font-bold text-[#ff0000]" id="Preivous"> Previous Summer 2025</h1>
-        <p className={`text-white text-sm md:text-3xl ${poppins.className}`}>See How Engineering Students From Across Indias Are Learning Together</p>
+      <div className="w-full text-center pt-14 pb-6">
+        <h1 className="text-3xl md:text-4xl font-bold text-lw-ink scroll-mt-20" id="Preivous"> Previous Summer 2025</h1>
+        <p className={`mt-2 text-lw-body text-sm md:text-2xl ${poppins.className}`}>See How Engineering Students From Across Indias Are Learning Together</p>
       </div>
 
       {/* Bento Grid for desktop */} 
@@ -219,7 +219,7 @@ const BentoGallery: React.FC = () => {
           gridCols={8}
           rowHeight={80}
           classNames={{
-            container: "max-w-full mx-auto gap-2",
+            container: "max-w-7xl mx-auto gap-2",
             elementContainer:
               "bg-white rounded-none gap-0 p-1 gap-2 overflow-hidden hover:opacity-90 transition-opacity duration-300",
           }}

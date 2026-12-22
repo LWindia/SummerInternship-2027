@@ -12,6 +12,8 @@ interface ProjectCTAProps {
   paymentLink: string;
   brochurePdfUrl: string;
   size?: "default" | "lg";
+  /** surface the buttons sit on: the brochure button is white-on-dark or ink-on-light */
+  tone?: "dark" | "light";
 }
 
 export default function ProjectCTA({
@@ -19,9 +21,14 @@ export default function ProjectCTA({
   paymentLink,
   brochurePdfUrl,
   size = "lg",
+  tone = "dark",
 }: ProjectCTAProps) {
   const [open, setOpen] = useState(false);
   const pad = size === "lg" ? "px-7 py-3.5 text-base sm:text-lg" : "px-5 py-2.5 text-sm sm:text-base";
+  const secondary =
+    tone === "light"
+      ? "border-lw-ink/25 bg-lw-white text-lw-ink hover:border-lw-ink focus-visible:ring-lw-red"
+      : "border-white/70 bg-white/[0.03] text-white backdrop-blur hover:bg-white/10 focus-visible:ring-white/70";
 
   return (
     <>
@@ -29,7 +36,7 @@ export default function ProjectCTA({
         <button
           type="button"
           onClick={() => window.open(paymentLink, "_blank", "noopener,noreferrer")}
-          className={`group inline-flex items-center justify-center gap-2 rounded-xl bg-[#ff0000] font-bold text-white shadow-[0_8px_30px_-6px_rgba(255,0,0,0.7)] transition-all hover:shadow-[0_10px_40px_-4px_rgba(255,0,0,0.85)] hover:bg-[#ff0000]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${pad}`}
+          className={`group inline-flex items-center justify-center gap-2 rounded-xl bg-lw-red font-bold text-white transition-colors hover:bg-lw-red-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-lw-red ${pad}`}
         >
           <Rocket className="h-5 w-5" />
           Enroll Now
@@ -38,7 +45,7 @@ export default function ProjectCTA({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className={`inline-flex items-center justify-center gap-2 rounded-xl border border-white/70 bg-white/[0.03] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${pad}`}
+          className={`inline-flex items-center justify-center gap-2 rounded-xl border font-semibold transition-colors focus:outline-none focus-visible:ring-2 ${secondary} ${pad}`}
         >
           <Download className="h-5 w-5" />
           Download Brochure

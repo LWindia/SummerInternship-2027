@@ -22,7 +22,7 @@ type Fields = { fullName: string; phone: string; email: string; program: string 
 const EMPTY: Fields = { fullName: "", phone: "", email: "", program: "" };
 
 const inputCls =
-  "w-full rounded-md border border-white/25 bg-black px-3 py-2.5 text-sm text-white placeholder:text-gray-500 focus:border-[#ff0000] focus:outline-none focus:ring-1 focus:ring-[#ff0000]";
+  "w-full rounded-md border border-lw-line bg-lw-white px-3 py-2.5 text-sm text-lw-ink placeholder:text-lw-subtle focus:border-lw-red focus:outline-none focus:ring-1 focus:ring-lw-red";
 
 function storageGet(store: "local" | "session", key: string) {
   try {
@@ -95,20 +95,20 @@ export default function LeadPopup() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-h-[92vh] w-[94vw] max-w-md overflow-y-auto border-[#ff0000]/40 bg-[#0b0b0b] p-0 text-white [&>button]:text-white [&>button]:opacity-90">
-        <div className="h-1 w-full bg-gradient-to-r from-[#7a0b0b] via-[#ff0000] to-[#7a0b0b]" />
+      <DialogContent className="max-h-[92vh] w-[94vw] max-w-md overflow-y-auto border-lw-line bg-lw-white p-0 text-lw-ink [&>button]:text-lw-ink [&>button]:opacity-80">
+        <div className="h-1 w-full bg-gradient-to-r from-lw-red-deep via-lw-red to-lw-red-deep" />
         <div className="p-5 sm:p-6">
           {status === "done" ? (
             <div className="py-4 text-center">
-              <DialogTitle className="text-2xl font-bold text-white">Thank you, {f.fullName.split(" ")[0]}!</DialogTitle>
-              <DialogDescription className="mt-2 text-sm text-gray-300">
+              <DialogTitle className="text-2xl font-bold text-lw-ink">Thank you, {f.fullName.split(" ")[0]}!</DialogTitle>
+              <DialogDescription className="mt-2 text-sm text-lw-body">
                 A LinuxWorld counsellor will call you shortly on {f.phone}. Want to talk right now?
               </DialogDescription>
               <WhatsAppCTA placement="counselling_popup_success" className="mt-5 w-full" />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="mt-3 w-full rounded-lg px-4 py-2.5 text-sm text-gray-300 hover:text-white"
+                className="mt-3 w-full rounded-lg px-4 py-2.5 text-sm text-lw-subtle hover:text-lw-ink"
               >
                 Continue browsing
               </button>
@@ -116,14 +116,14 @@ export default function LeadPopup() {
           ) : (
             <>
               <div className="flex items-start gap-3 pr-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ff0000]/15 ring-1 ring-[#ff0000]/40">
-                  <PhoneCall className="h-5 w-5 text-[#ff0000]" aria-hidden />
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lw-red/10">
+                  <PhoneCall className="h-5 w-5 text-lw-red" aria-hidden />
                 </span>
                 <div>
-                  <DialogTitle className="text-xl font-bold leading-tight text-white sm:text-2xl">
+                  <DialogTitle className="text-xl font-bold leading-tight text-lw-ink sm:text-2xl">
                     Get Free Career Counselling
                   </DialogTitle>
-                  <DialogDescription className="mt-1 text-sm text-gray-300">
+                  <DialogDescription className="mt-1 text-sm text-lw-body">
                     Confused about which Summer Internship 2027 program to choose? Talk to a LinuxWorld counsellor, free.
                   </DialogDescription>
                 </div>
@@ -131,22 +131,22 @@ export default function LeadPopup() {
 
               <form onSubmit={submit} noValidate className="mt-5 space-y-3">
                 <div>
-                  <label htmlFor="lp-name" className="mb-1 block text-xs font-semibold text-gray-300">Full Name</label>
+                  <label htmlFor="lp-name" className="mb-1 block text-xs font-semibold text-lw-body">Full Name</label>
                   <input id="lp-name" autoComplete="name" value={f.fullName} onChange={set("fullName")} className={inputCls} placeholder="Your full name" aria-invalid={!!errors.fullName} />
-                  {errors.fullName && <p className="mt-1 text-xs text-red-400">{errors.fullName}</p>}
+                  {errors.fullName && <p className="mt-1 text-xs text-lw-red">{errors.fullName}</p>}
                 </div>
                 <div>
-                  <label htmlFor="lp-phone" className="mb-1 block text-xs font-semibold text-gray-300">Mobile Number</label>
+                  <label htmlFor="lp-phone" className="mb-1 block text-xs font-semibold text-lw-body">Mobile Number</label>
                   <input id="lp-phone" type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={10} value={f.phone} onChange={onPhone} className={inputCls} placeholder="10-digit mobile number" aria-invalid={!!errors.phone} />
-                  {errors.phone && <p className="mt-1 text-xs text-red-400">{errors.phone}</p>}
+                  {errors.phone && <p className="mt-1 text-xs text-lw-red">{errors.phone}</p>}
                 </div>
                 <div>
-                  <label htmlFor="lp-email" className="mb-1 block text-xs font-semibold text-gray-300">Email Address</label>
+                  <label htmlFor="lp-email" className="mb-1 block text-xs font-semibold text-lw-body">Email Address</label>
                   <input id="lp-email" type="email" autoComplete="email" value={f.email} onChange={set("email")} className={inputCls} placeholder="you@example.com" aria-invalid={!!errors.email} />
-                  {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email}</p>}
+                  {errors.email && <p className="mt-1 text-xs text-lw-red">{errors.email}</p>}
                 </div>
                 <div>
-                  <label htmlFor="lp-program" className="mb-1 block text-xs font-semibold text-gray-300">Interested Training Program</label>
+                  <label htmlFor="lp-program" className="mb-1 block text-xs font-semibold text-lw-body">Interested Training Program</label>
                   <select id="lp-program" value={f.program} onChange={set("program")} className={inputCls} aria-invalid={!!errors.program}>
                     <option value="" disabled>Select a program</option>
                     {courses.map((c) => (
@@ -154,10 +154,10 @@ export default function LeadPopup() {
                     ))}
                     <option value={NOT_SURE}>{NOT_SURE}</option>
                   </select>
-                  {errors.program && <p className="mt-1 text-xs text-red-400">{errors.program}</p>}
+                  {errors.program && <p className="mt-1 text-xs text-lw-red">{errors.program}</p>}
                 </div>
 
-                <label className="flex items-start gap-2 pt-1 text-[11px] leading-snug text-gray-400">
+                <label className="flex items-start gap-2 pt-1 text-[11px] leading-snug text-lw-subtle">
                   <input
                     type="checkbox"
                     checked={consent}
@@ -165,29 +165,29 @@ export default function LeadPopup() {
                       setConsent(e.target.checked);
                       if (errors.consent) setErrors((p) => ({ ...p, consent: undefined }));
                     }}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#ff0000]"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-lw-red"
                   />
                   <span>
                     I agree that LinuxWorld Informatics Pvt. Ltd. may contact me by call, SMS, WhatsApp or email about the
                     Summer Internship programs.
                   </span>
                 </label>
-                {errors.consent && <p className="text-xs text-red-400">{errors.consent}</p>}
+                {errors.consent && <p className="text-xs text-lw-red">{errors.consent}</p>}
 
                 {status === "error" && (
-                  <p className="rounded bg-red-100 p-2 text-sm text-red-800">Could not submit right now. Please try again or message us on WhatsApp.</p>
+                  <p className="rounded border border-lw-red/20 bg-lw-red/5 p-2 text-sm text-lw-red">Could not submit right now. Please try again or message us on WhatsApp.</p>
                 )}
 
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#ff0000] px-4 py-3 font-bold text-white hover:bg-[#ff0000]/90 disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-lw-red px-4 py-3 font-bold text-white hover:bg-lw-red-hover disabled:opacity-70"
                 >
                   {status === "loading" ? <><Loader2 className="h-4 w-4 animate-spin" /> Submitting...</> : "Get Free Career Counselling"}
                 </button>
               </form>
 
-              <p className="mt-4 text-center text-xs text-gray-400">
+              <p className="mt-4 text-center text-xs text-lw-subtle">
                 Prefer chat?{" "}
                 <WhatsAppCTA placement="counselling_popup" variant="link" label="Message a counsellor on WhatsApp" className="text-xs" />
               </p>

@@ -17,7 +17,7 @@ const Mentor2 = () => {
       <div className="max-w-7xl mx-auto relative flex flex-col lg:flex-row items-center gap-12">
         {/* Image Section - Left Side */}
         <div className="lg:w-1/2 relative w-full h-[70vh] min-h-[500px]">
-          <div className="absolute inset-0 bg-gradient-to-t from-red-900/50 to-transparent rounded-2xl overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-t from-lw-red-deep/50 to-transparent rounded-2xl overflow-hidden">
             <img 
               src="/assets/Mentor/vimalsir.webp"
               alt="Profile"

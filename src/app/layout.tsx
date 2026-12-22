@@ -62,7 +62,7 @@ export default function RootLayout({
         </head>
       )}
       <body
-        className={`${khandFont.className}  bg-black overflow-x-hidden antialiased`}
+        className={`${khandFont.className}  bg-lw-white text-lw-ink overflow-x-hidden antialiased`}
       >
 
         <div className="overflow-x-hidden">

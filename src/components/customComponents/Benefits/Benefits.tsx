@@ -71,7 +71,7 @@ export default function Benefits() {
         <div className="bg-[#111111] border border-gray-700 rounded-xl shadow-2xl p-6">
           {/* Header Section */}
           <div className="text-center mb-12">
-            <h1 className="text-3xl md:text-4xl  text-[#ff0000] ">
+            <h1 className="text-3xl md:text-4xl  text-lw-red ">
               Benefits of Summer Program 2026
             </h1>
             <h2 className={`text-lg md:text:3xl text-white ${poppins.className} mb-6`}>
@@ -101,7 +101,7 @@ export default function Benefits() {
                 <div className="relative z-10">
                   <CardHeader className="text-center">
                     <span className="text-5xl">{benefit.icon}</span>
-                    <div className={`text-2xl text-[#ff0000] ${khandFont.className}`}>{benefit.title}
+                    <div className={`text-2xl text-lw-red ${khandFont.className}`}>{benefit.title}
 
                   
                     </div>
@@ -141,7 +141,7 @@ export default function Benefits() {
                 <div className="relative z-10">
                   <CardHeader className="text-center">
                     <span className="text-5xl">{benefit.icon}</span>
-                    <CardTitle className={`text-2xl md:text-3xl text-[#ff0000] ${khandFont.className}`}>{benefit.title}</CardTitle>
+                    <CardTitle className={`text-2xl md:text-3xl text-lw-red ${khandFont.className}`}>{benefit.title}</CardTitle>
                     <CardDescription className="text-md text-gray-200">
                       {benefit.subtitle}
                     </CardDescription>

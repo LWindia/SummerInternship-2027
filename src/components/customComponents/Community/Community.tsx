@@ -31,12 +31,12 @@ const Community = () => {
  
 
   return (
-    <div className="w-full max-w-full mx-auto h-[200px] overflow-hidden bg-white pt-4">
-      <h1 className={`text-3xl md:text-4xl font-bold text-[#ff0000] text-center mb-0  ${khandFont.className}`}>
+    <div className="w-full max-w-full mx-auto h-[200px] overflow-hidden bg-lw-white pt-6">
+      <h1 className={`text-3xl md:text-4xl font-bold text-lw-ink text-center mb-0  ${khandFont.className}`}>
         Our College Community
       </h1>
       {/* First row - Moving Left */}
-      <div className="flex flex-col items-center justify-center bg-white  relative overflow-hidden mt-0">
+      <div className="flex flex-col items-center justify-center bg-lw-white  relative overflow-hidden mt-0">
         <OurAlumniWorksAtCarousel
           items={logos}
           direction="left"

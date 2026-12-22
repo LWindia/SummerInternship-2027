@@ -31,21 +31,21 @@ const Mentor = () => {
   ];
 
   return (
-    <section className="w-full bg-black">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <section className="w-full bg-lw-ink">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8">
           {/* Left Section */}
           <div className="w-full lg:w-1/2 space-y-6">
             <div className="prose prose-invert max-w-none">
               {/* this is for desktop */}
               <h1 className="text-3xl hidden md:block md:text-4xl lg:text-4xl text-center md:text-left font-bold mb-3">
-                <p className="text-[#ff0000]">Man Behind this Initiative : <br/> Mr. Vimal Daga</p>
+                <p className="text-lw-red">Man Behind this Initiative : <br/> Mr. Vimal Daga</p>
               </h1>
 
               {/* for mobile  */}
 
               <h1 className="text-3xl sm:block md:hidden md:text-4xl lg:text-4xl text-center md:text-left font-bold mb-3">
-                <p className="text-[#ff0000]">Man Behind this Initiative : <br/> Mr. Vimal Daga</p>
+                <p className="text-lw-red">Man Behind this Initiative : <br/> Mr. Vimal Daga</p>
               </h1>
               
               <p className={`text-md md:text-2xl text-center md:text-left text-white mb-6 ${poppins.className}`}>
@@ -55,11 +55,11 @@ const Mentor = () => {
                 {achievements.map((item, index) => (
                   <Card 
                     key={index} 
-                    className="p-3 bg-gradient-to-r from-[#ff0000] to-black/80 
-                      border-[#f0c8c8] hover:bg-red-900/90 transition-colors"
+                    className="p-3 bg-lw-charcoal border-white/10 border-l-4 border-l-lw-red
+                      hover:bg-lw-ink-2 transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <item.icon className="w-6 h-6 text-white" />
+                      <item.icon className="w-6 h-6 text-lw-red-bright" />
                       <span className={`text-sm sm:text-base font-medium ${poppins.className} text-white`}>
                         {item.text}
                       </span>
@@ -69,9 +69,9 @@ const Mentor = () => {
               </div>
 
               <blockquote className="text-base sm:text-lg italic mt-8 
-                pl-4 border-l-4 border-[#ff0000] text-white">
+                pl-4 border-l-4 border-lw-red text-white">
                 Mentor to Fortune 500 executives, specializing in knowledge transfer to <br/>
-                <span className="text-[#ff0000] font-medium"> C-level technologists</span> 
+                <span className="text-lw-red-bright font-medium"> C-level technologists</span> 
                 {" "}across cutting-edge domains.
               </blockquote>
             </div>
@@ -87,7 +87,7 @@ const Mentor = () => {
                   group-hover:scale-105 transition-transform duration-300"
               />
               
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-lw-ink/80 to-transparent" />
 
               {/* Animated Badges - Visible on all screens */}
               <div className="block">
@@ -104,15 +104,15 @@ const Mentor = () => {
                     }}
                     className={`absolute ${transfer.position}`}
                   >
-                    <Card className="bg-black/90 backdrop-blur-sm p-2 
+                    <Card className="bg-lw-ink/90 backdrop-blur-sm p-2 
                       rounded-lg flex items-center gap-2 
-                      border-red-200 shadow-xl transform hover:scale-105 
+                      border-white/15 shadow-xl transform hover:scale-105 
                       transition-transform">
-                      <div className="bg-[#ff0000] p-1.5 rounded-full">
+                      <div className="bg-lw-red p-1.5 rounded-full">
                         <transfer.logo className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                       </div>
                       <div className="text-white">
-                        <div className="text-xs sm:text-sm font-medium text-[#ff0000]">
+                        <div className="text-xs sm:text-sm font-medium text-lw-red-bright">
                           {transfer.plateform}
                         </div>
                         <div className="text-[10px] sm:text-xs font-semibold">
