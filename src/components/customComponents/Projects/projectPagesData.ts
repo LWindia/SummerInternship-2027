@@ -17,6 +17,43 @@ import {
   DS_TAGLINE,
   DS_TECH,
 } from "./dataScience2027";
+import {
+  LINUX_CAREER_EXPLORER,
+  LINUX_INTRO,
+  LINUX_MODULES,
+  LINUX_PROJECTS,
+  LINUX_PROJECTS_AFTER,
+  LINUX_TAGLINE,
+  LINUX_TECH,
+} from "./linux2027";
+import {
+  MERN_CAREER_EXPLORER,
+  MERN_INTRO,
+  MERN_MODULES,
+  MERN_PROJECTS,
+  MERN_PROJECTS_AFTER,
+  MERN_TAGLINE,
+  MERN_TECH,
+  MERN_VIDEOS,
+} from "./mern2027";
+import {
+  PYTHON_CAREER_EXPLORER,
+  PYTHON_INTRO,
+  PYTHON_MODULES,
+  PYTHON_PROJECTS,
+  PYTHON_PROJECTS_AFTER,
+  PYTHON_TAGLINE,
+  PYTHON_TECH,
+  PYTHON_VIDEOS,
+} from "./python2027";
+import {
+  GENAI_CAREER_EXPLORER,
+  GENAI_MODULES,
+  GENAI_PROJECTS,
+  GENAI_PROJECTS_AFTER,
+  GENAI_TAGLINE,
+  GENAI_TECH,
+} from "./genai2027";
 
 export interface ProjectPage {
   slug: string;
@@ -615,13 +652,14 @@ const allPages: ProjectPage[] = [
     brochureSource: { pdf: BROCHURE_CLOUD.pdf, pages: BROCHURE_CLOUD.pages },
   },
   // Python Programming. Source: brocher/Python Programming.pdf
-  fromBrochure({
+  {
+    ...fromBrochure({
     brochure: BROCHURES.python,
     slug: "python-programming-summer-internship",
     shortTitle: "Python Programming",
-    seoTitle: "Python Programming Internship 2027 | Summer Industrial Training | LinuxWorld",
+    seoTitle: "Python Programming Internship 2027 | Fundamentals to Real-World Applications | LinuxWorld",
     seoDescription:
-      "Python Programming Internship 2027 by LinuxWorld: data types, control flow, data structures, functions, files, exceptions, OOP and automation in 14 modules with 8 mini projects and a capstone.",
+      "Python Programming Internship 2027 by LinuxWorld: logic, data structures, OOP, SQL and SQLite, API integration, automation and testing across 10 modules with 6 minor projects and 1 major project.",
     keywords: [
       "Python Programming Internship 2027",
       "Python summer training for students",
@@ -632,19 +670,40 @@ const allPages: ProjectPage[] = [
     headlineAccent: "Python Programming",
     image: { src: `${CDN}/v1796896196/Python.png`, alt: "Python Programming Summer Internship 2027 by LinuxWorld" },
     about: [
-      "Python is used for automation, web development, data science and AI. Its simple syntax makes it a common first programming language for engineering students, and a strong base for almost every other technology track.",
-      "Across 14 modules you learn Python from installation to object-oriented programming: data types, operators, control flow, strings, lists, tuples, dictionaries and sets, functions, file handling, exception handling, modules and libraries, OOP, automation with the OS module, and sending emails, WhatsApp messages and SMS from Python. You build 8 mini projects and finish with a CLI-based Student Management System as the capstone project.",
+      "Python Programming: " + PYTHON_TAGLINE + ".",
+      PYTHON_INTRO,
     ],
     pricing: pricingFrom(2),
   }),
+    subheadline: PYTHON_TAGLINE,
+    duration: "45/60 Days",
+    curriculumTag: "2027 Updated Curriculum",
+    tech: PYTHON_TECH,
+    whatYouBuild: PYTHON_PROJECTS.map((p) => ({
+      ...p,
+      description: p.intro,
+    })),
+    curriculum: PYTHON_MODULES.map(([title, topics, outcome, tag], i) => ({
+      week: `Module ${i + 1}`,
+      title,
+      topics,
+      outcome,
+      tag,
+      projectsAfter: PYTHON_PROJECTS_AFTER[i + 1],
+    })),
+    careerExplorer: PYTHON_CAREER_EXPLORER,
+    roadmap: undefined,
+    videos: PYTHON_VIDEOS,
+  },
   // MERN - Full Stack Web Development. Source: brocher/MERN - Full Stack Web Development.pdf
-  fromBrochure({
+  {
+    ...fromBrochure({
     brochure: BROCHURES.mern,
     slug: "mern-stack-web-development-summer-internship",
     shortTitle: "MERN Full Stack Web Development",
-    seoTitle: "MERN Stack Internship 2027 | Full Stack Web Development Training | LinuxWorld",
+    seoTitle: "MERN Full Stack Web Development Internship 2027 | React, Node, MongoDB | LinuxWorld",
     seoDescription:
-      "MERN Stack Internship 2027 by LinuxWorld: HTML5, CSS3, JavaScript ES6+, Git, Node.js, Express.js REST APIs, MongoDB, authentication and deployment in 10 modules with 15 projects.",
+      "MERN Stack Internship 2027 by LinuxWorld: HTML5, CSS3, Tailwind, JavaScript, Git, React.js, Node.js, Express.js REST APIs, MongoDB, JWT authentication and deployment across 10 modules with 5 minor projects and 1 major project.",
     keywords: [
       "MERN Stack Internship 2027",
       "Full Stack Web Development Summer Internship 2027",
@@ -655,109 +714,78 @@ const allPages: ProjectPage[] = [
     headlineAccent: "MERN - Full Stack Web Development",
     image: { src: `${CDN}/v1796896196/MERN.png`, alt: "MERN Full Stack Web Development Summer Internship 2027 by LinuxWorld" },
     about: [
-      "A full stack developer builds both sides of a web application: the pages people use in the browser, and the server, APIs and database behind them. Understanding the whole request-response flow is what lets you build and ship a complete product on your own.",
-      "This internship covers 10 modules: how the internet and web applications work, HTML5, CSS3 and responsive design, JavaScript fundamentals and modern ES6+, Git and GitHub, backend development with Node.js, REST APIs with Express.js, MongoDB, and authentication, deployment and best practices. Every module ends with a hands-on project, and five capstone projects include a portfolio website, a CRUD management system, an e-commerce or booking application and an admin dashboard.",
+      "MERN – Full Stack Web Development: " + MERN_TAGLINE + ".",
+      MERN_INTRO,
     ],
     pricing: pricingFrom(4),
   }),
+    subheadline: MERN_TAGLINE,
+    duration: "45/60 Days",
+    curriculumTag: "2027 Updated Curriculum",
+    tech: MERN_TECH,
+    whatYouBuild: MERN_PROJECTS.map((p) => ({
+      ...p,
+      description: p.intro,
+    })),
+    curriculum: MERN_MODULES.map(([title, topics, outcome, tag], i) => ({
+      week: `Module ${i + 1}`,
+      title,
+      topics,
+      outcome,
+      tag,
+      projectsAfter: MERN_PROJECTS_AFTER[i + 1],
+    })),
+    careerExplorer: MERN_CAREER_EXPLORER,
+    roadmap: undefined,
+    videos: MERN_VIDEOS,
+  },
   // Mastering GenAI : Prompt Engineering to AI Agents
   // Source of truth: LinuxWorld brochure PDF. Keep wording exactly as printed.
   // Price and payment link are unchanged (data.ts index 5).
   {
     slug: "generative-ai-machine-learning-summer-internship",
-    shortTitle: "Mastering GenAI : Prompt Engineering to AI Agents",
-    seoTitle: "Mastering GenAI : Prompt Engineering to AI Agents | Summer Industrial Training",
+    shortTitle: "Mastering Generative AI",
+    seoTitle: "Mastering Generative AI: Prompt Engineering, LLMs & RAG | Summer Training & Internship 2027 | LinuxWorld",
     seoDescription:
-      "Summer Industrial Training on Mastering GenAI : Prompt Engineering to AI Agents by LinuxWorld Informatics Pvt. Ltd. 6/8 Weeks Duration, Real - Live Projects, NO Pre-requisite required.",
+      "Mastering Generative AI Summer Training & Internship 2027 by LinuxWorld: prompt engineering, LLM APIs, open-source LLMs, vector databases, LangChain, RAG and multimodal AI across 10 modules with 5 minor projects and 1 major project (45 days, 67.5 hours).",
     keywords: [
-      "Mastering GenAI",
-      "Prompt Engineering to AI Agents",
-      "Summer Industrial Training",
-      "Generative AI summer training",
-      "LinuxWorld Informatics",
+      "Mastering Generative AI",
+      "Prompt Engineering LLMs and RAG",
+      "Generative AI Summer Internship 2027",
+      "LangChain RAG training",
+      "LinuxWorld Summer Internship 2027",
     ],
     badge: "100% Project based Summer Industrial Training 2027",
-    headline: "Mastering GenAI :",
-    headlineAccent: "Prompt Engineering to AI Agents",
-    subheadline: "Master the Concepts of Generative AI",
+    headline: "Summer Training & Internship 2027:",
+    headlineAccent: "Mastering Generative AI – Prompt Engineering, LLMs & RAG",
+    subheadline: GENAI_TAGLINE,
     image: {
       src: "/assets/Projects/GenAIML.png",
-      alt: "Mastering GenAI : Prompt Engineering to AI Agents",
+      alt: "Mastering Generative AI: Prompt Engineering, LLMs & RAG",
     },
-    duration: "45/60/90 Days",
+    duration: "45 Days",
     mode: "Online & Offline Available",
     price: NewData.projects[5].price.trim(),
     originalPrice: NewData.projects[5].originalPrice.trim(),
     paymentLink: NewData.projects[5].registerLink.trim(),
     brochurePdfUrl: brochure("mastering-genai"), // TODO: official GenAI brochure PDF
-    stats: LW_STATS,
-    tech: [
-      "LLMs",
-      "GPT",
-      "Claude",
-      "Gemini",
-      "ChatGPT",
-      "Prompt Engineering",
-      "Context Engineering",
-      "Multimodal AI",
-      "REST",
-      "JSON",
-      "OpenAI API",
-      "LangChain",
-      "Agentic AI",
+    stats: [
+      { value: "45 Days", label: "Duration" },
+      { value: "1.5 Hours", label: "Daily Duration" },
+      { value: "67.5 Hours", label: "Total Training" },
+      { value: "Beginner to Intermediate", label: "Level" },
+      { value: "5 Minor + 1 Major", label: "Projects" },
     ],
-    whatYouBuild: [
-      ["AI Resume & Cover Letter Generator", ["Generating tailored resumes based on job roles", "Creating personalized cover letters using prompts", "Optimizing content for ATS & recruiter visibility"]],
-      ["Business Idea Generator AI", ["Generating startup ideas with AI", "Including problem, solution & target audience", "Providing basic market validation insights"]],
-      ["AI Study Assistant", ["Converting notes into summaries & flashcards", "Generating quizzes for self-assessment", "Simplifying complex topics using AI"]],
-      ["Prompt-Based Coding Assistant", ["Generating code using structured prompts", "Debugging and optimising existing code", "Understanding code logic step-by-step"]],
-      ["AI Email Automation System", ["Generating professional emails (HR, sales, support)", "Automating replies based on context", "Maintaining tone & personalization"]],
-      ["AI Content Creation Platform", ["Generating blogs, captions & ad copies", "Creating SEO-optimized content", "Automating multi-format content creation"]],
-      ["AI Chatbot for Business", ["Building chatbot for FAQs & support", "Handling user queries intelligently", "Improving response accuracy using prompts"]],
-      ["AI Code Assistant Tool", ["Assisting in writing and debugging code", "Generating documentation automatically", "Improving developer productivity"]],
-      ["AI Social Media Automation Tool", ["Generating daily social media posts", "Creating captions & hashtags", "Automating content planning"]],
-      ["AI Image Prompt Generator", ["Generating prompts for image tools", "Creating high-quality visuals using AI", "Optimizing prompts for better output"]],
-      ["Personal AI Assistant", ["Managing tasks, reminders & schedules", "Providing daily planning suggestions", "Automating routine activities"]],
-      ["AI Research Agent", ["Collecting and summarizing information", "Generating structured research reports", "Providing insights from multiple sources"]],
-      ["AI Job Search Agent", ["Finding relevant job opportunities", "Customizing resumes & applications", "Automating job application workflow"]],
-      ["AI Business Automation Agent", ["Automating emails, reports & workflows", "Generating business insights", "Reducing manual effort using AI"]],
-      ["Multi-Step AI Decision Agent", ["Analyzing input data step-by-step", "Providing decision-based outputs", "Supporting basic business or personal decisions"]],
-    ].map(([title, points]) => ({
-      title: title as string,
-      description: (points as string[]).join(" "),
-      points: points as string[],
-    })),
-    curriculum: (
-      [
-        ["Foundations of AI & LLMs", ["AI, ML, Deep Learning overview", "What are LLMs (GPT, Claude, Gemini)", "Tokens, temperature, top-p", "How LLMs generate responses"], "Learners will understand how AI models think and respond."],
-        ["Prompt Engineering Fundamentals", ["What is prompting", "Zero-shot, One-shot, Few-shot", "Prompt anatomy (instruction, context, examples, output)"], "Learners will create structured and effective prompts."],
-        ["Prompt Patterns & Frameworks", ["Role-based prompting", "Instruction-based prompting", "Output formatting (JSON, tables, structured text)", "Reusable prompt templates"], "Learners will design reusable and scalable prompts."],
-        ["Advanced Prompting Techniques", ["Chain of Thought (CoT)", "Step-by-step reasoning", "Prompt chaining", "Multi-turn conversations"], "Learners will handle complex problem-solving using prompts."],
-        ["Prompt Optimization & Debugging", ["Identifying bad prompts", "Reducing hallucination", "Prompt testing & iteration", "Improving accuracy & consistency"], "Learners will refine prompts for reliable outputs."],
-        ["Context Engineering", ["Context window management", "Long prompt handling", "Memory simulation", "Context injection techniques"], "Learners will control AI responses using context effectively."],
-        ["Prompt Use Cases", ["Content generation", "Resume & email automation", "Business workflows", "Coding assistance"], "Learners will apply prompts in real-world scenarios."],
-        ["Prompt Automation & Productivity", ["Prompt libraries", "Prompt workflows", "Using AI for daily productivity", "Prompt chaining for automation"], "Learners will automate tasks using prompt systems."],
-        ["Generative AI Ecosystem", ["Overview of GenAI tools (ChatGPT, Gemini, Claude)", "Model capabilities comparison", "Choosing the right AI tool"], "Learners will select appropriate tools for different tasks."],
-        ["AI for Content & Marketing", ["Blog writing", "Social media content", "Ad copy & SEO content", "Content personalization"], "Learners will create production-level content using AI."],
-        ["AI for Developers", ["Code generation", "Debugging with AI", "Documentation generation", "Code optimization"], "Learners will improve development productivity using AI."],
-        ["Multimodal AI (Text + Image + Video)", ["Image generation basics", "Prompting for images", "Intro to video generation", "Use cases"], "Learners will work with multimodal AI tools."],
-        ["Introduction to APIs", ["API fundamentals", "REST concepts", "JSON handling"], "Learners will understand how AI integrates with applications."],
-        ["OpenAI API & Integration", ["API setup & keys", "Sending prompts via API", "Handling responses", "Error handling"], "Learners will build AI-powered applications using APIs."],
-        ["Building AI Applications", ["AI chatbots", "UI + AI integration", "Use case-based applications"], "Learners will build functional AI applications."],
-        ["AI Automation & Workflows", ["Workflow design", "Automation pipelines", "Business use cases (HR, marketing, support)"], "Learners will automate real-world processes using AI."],
-        ["Introduction to Agentic AI", ["What is Agentic AI", "Agents vs chatbots", "Autonomous decision-making"], "Learners will understand how AI agents work."],
-        ["AI Agent Components", ["Tools, memory, reasoning", "Task execution", "Planning basics"], "Learners will understand core agent architecture."],
-        ["Building Basic AI Agents", ["Intro to LangChain / frameworks", "Creating simple agents", "Task automation"], "Learners will build beginner-level AI agents."],
-      ] as [string, string[], string][]
-    ).map(([title, topics, outcome], i) => ({
+    tech: GENAI_TECH,
+    whatYouBuild: GENAI_PROJECTS.map((p) => ({ ...p, description: p.intro })),
+    curriculum: GENAI_MODULES.map(([title, topics, outcome], i) => ({
       week: `Module ${i + 1}`,
       title,
       topics,
       outcome,
-      // Projects shown after a module. Key = module number, value = project numbers.
-      // Edit this map to match the brochure page order.
-      projectsAfter: ({ 4: [1, 2, 3, 4], 8: [5, 6], 12: [7, 8, 9, 10], 16: [11], 19: [12, 13, 14, 15] } as Record<number, number[]>)[i + 1],
+      projectsAfter: GENAI_PROJECTS_AFTER[i + 1],
     })),
+    careerExplorer: GENAI_CAREER_EXPLORER,
     outcomes: LW_BENEFITS,
     faqs: LW_FAQS,
     // GenAI learner testimonial videos (name and college as provided).
@@ -827,29 +855,54 @@ const allPages: ProjectPage[] = [
     ],
     pricing: PENDING_PRICING,
   }),
-  // Linux Administration. Source: brocher/Linux Admin.pdf
-  fromBrochure({
-    brochure: BROCHURES.linux,
-    slug: "linux-system-administration-summer-internship",
-    shortTitle: "LINUX System Administration",
-    seoTitle: "Linux Administration Internship 2027 | RHEL, Shell Scripting & Networking | LinuxWorld",
-    seoDescription:
-      "Linux Administration Internship 2027 by LinuxWorld: commands, processes, file system, users, permissions, shell scripting, storage and networking on RHEL in 15 modules with hands-on projects.",
-    keywords: [
-      "Linux Administration Internship 2027",
-      "Linux system administration summer training",
-      "LinuxWorld Summer Internship 2027",
-      "Technical Internship for College Students",
-      "RHEL shell scripting course",
-    ],
-    headlineAccent: "Linux Administration",
-    image: { src: `${CDN}/v1796896197/Linux.png`, alt: "Linux Administration Summer Internship 2027 by LinuxWorld" },
-    about: [
-      "Linux runs most servers, cloud platforms and DevOps pipelines, so system administrators, cloud engineers and DevOps engineers all need to work confidently on the Linux command line.",
-      "In 15 modules you set up a lab on Oracle VirtualBox and learn Linux fundamentals, basic commands, process and service management, the Linux file system, shell variables, text editors, input/output and pipes, archiving and backup, user and group management, permissions and security, shell scripting, storage and disk management, and networking. Mini projects are built along the way, and the course ends with a shell scripting capstone project.",
-    ],
-    pricing: PENDING_PRICING,
-  }),
+  // Linux V10 System Administration: Summer 2027 curriculum (content in ./linux2027.ts),
+  // same page structure as Data Science. The PDF in /brocher is the previous V9 version
+  // and only supplies the download link until a new PDF is available.
+  {
+    ...fromBrochure({
+      brochure: BROCHURES.linux,
+      slug: "linux-system-administration-summer-internship",
+      shortTitle: "LINUX System Administration",
+      seoTitle: "Linux V10 System Administration Summer Internship 2027 | RHEL 10 | LinuxWorld",
+      seoDescription:
+        "Linux V10 System Administration Internship 2027 by LinuxWorld: RHEL 10, users and permissions, LVM storage, networking, Firewalld, SELinux, Apache, NFS, backup and troubleshooting across 14 modules with 6 minor projects and 1 major project.",
+      keywords: [
+        "Linux Administration Internship 2027",
+        "Linux V10 System Administration",
+        "RHEL 10 Summer Training 2027",
+        "Firewalld SELinux LVM Training",
+        "LinuxWorld Summer Internship 2027",
+        "Summer Internship for Engineering Students",
+      ],
+      headlineAccent: "Linux V10 System Administration",
+      image: { src: `${CDN}/v1796896197/Linux.png`, alt: "Linux V10 System Administration Summer Internship 2027 by LinuxWorld" },
+      about: [
+        "Linux V10 System Administration: " + LINUX_TAGLINE + ".",
+        LINUX_INTRO,
+      ],
+      pricing: PENDING_PRICING,
+    }),
+    subheadline: LINUX_TAGLINE,
+    duration: "45/60 Days",
+    curriculumTag: "2027 Updated Curriculum",
+    tech: LINUX_TECH,
+    whatYouBuild: LINUX_PROJECTS.map((p) => ({
+      ...p,
+      description: p.intro,
+    })),
+    curriculum: LINUX_MODULES.map(([title, topics, outcome, tag], i) => ({
+      week: `Module ${i + 1}`,
+      title,
+      topics,
+      outcome,
+      tag,
+      projectsAfter: LINUX_PROJECTS_AFTER[i + 1],
+    })),
+    careerExplorer: LINUX_CAREER_EXPLORER,
+    roadmap: undefined,
+    // Learner testimonial videos for this course: none supplied for Linux yet.
+    videos: [],
+  },
   // Cyber Security & Ethical Hacking. Source: brocher/Cyber Security & Ethical Hacking.pdf
   fromBrochure({
     brochure: BROCHURES.cyber,
