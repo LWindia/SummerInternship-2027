@@ -6,17 +6,31 @@ import Image from "next/image";
 import {
   Award,
   BadgeCheck,
+  BarChart3,
   BookOpen,
+  Bot,
+  BrainCircuit,
+  Briefcase,
   CalendarDays,
   CheckCircle2,
   ChevronRight,
   Clock,
+  Cloud,
+  CodeXml,
+  FlaskConical,
   GraduationCap,
+  Headphones,
+  MessageSquare,
+  Network,
   Radio,
   Rocket,
+  ScanEye,
+  Server,
+  ShieldCheck,
   Sparkles,
   Star,
   Users,
+  Workflow,
   Wrench,
   Zap,
   type LucideIcon,
@@ -28,6 +42,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import ProjectCTA from "./ProjectCTA";
+import CareerExplorer from "./CareerExplorer";
+import type { ResolvedCareerRole } from "./careerExplorerTypes";
 import CertificateGallery from "../Certificates/CertificateGallery";
 import WhatsAppCTA from "../Whatsapp/WhatsAppCTA";
 import { whatsappProgramMessage } from "@/lib/contact";
@@ -275,6 +291,102 @@ export function RoadmapSection({ roadmap }: { roadmap?: ProjectPage["roadmap"] }
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+/* ---------------- career opportunities (shared section, content per course) ---------------- */
+
+// Icon from the words in a role title (first match wins).
+const ROLE_ICONS: [RegExp, LucideIcon][] = [
+  [/vision/i, ScanEye],
+  [/nlp|language/i, MessageSquare],
+  [/deep learning/i, Network],
+  [/machine learning|\bml\b/i, BrainCircuit],
+  [/\bai\b.*(engineer)|artificial/i, Bot],
+  [/research|scientist/i, FlaskConical],
+  [/analyst|analytics|data/i, BarChart3],
+  [/security|hack|penetration|soc/i, ShieldCheck],
+  [/devops|reliability|sre|automation|cloudops/i, Workflow],
+  [/cloud|aws|infrastructure/i, Cloud],
+  [/support|service|help/i, Headphones],
+  [/full stack|web|frontend|backend|developer|programmer|software/i, CodeXml],
+  [/linux|system|administrator|admin|server/i, Server],
+];
+const roleIcon = (role: string): LucideIcon => ROLE_ICONS.find(([re]) => re.test(role))?.[1] ?? Briefcase;
+
+export function CareersSection({ page }: { page: ProjectPage }) {
+  // Interactive Career Explorer: module and project numbers in the course's career data
+  // are resolved here to the course's own titles, so the explorer always matches the
+  // curriculum shown above it.
+  const explorer = page.careerExplorer;
+  if (explorer) {
+    const roles: ResolvedCareerRole[] = explorer.roles.map((r) => ({
+      ...r,
+      modules: r.modules.flatMap((n) => {
+        const m = page.curriculum[n - 1];
+        return m ? [{ no: n, title: m.title }] : [];
+      }),
+      projects: r.projects.flatMap((n) => {
+        const p = page.whatYouBuild[n - 1];
+        return p ? [{ label: p.label ?? `Project ${n}`, title: p.title }] : [];
+      }),
+    }));
+    const major = page.whatYouBuild.find((p) => /capstone|major/i.test(`${p.label ?? ""} ${p.tag ?? ""}`));
+    return (
+      <CareerExplorer
+        programName={explorer.programName}
+        courseTitle={page.shortTitle}
+        roles={roles}
+        majorProject={major?.title}
+        defaultRole={explorer.defaultRole}
+      />
+    );
+  }
+
+  // Fallback for courses that only have a simple role list.
+  const roles = page.careers;
+  if (!roles?.length) return null;
+  return (
+    <section
+      aria-labelledby="careers-heading"
+      className="relative isolate overflow-hidden bg-[#000000] py-12 md:py-16"
+    >
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+        <div className="absolute left-1/2 top-1/2 h-72 w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff0000]/15 blur-[120px]" />
+      </div>
+      <div className="container mx-auto max-w-7xl px-4">
+        <SectionHeading eyebrow="Career Opportunities" id="careers-heading">
+          Roles you can aim for after <span className={GRADIENT_TEXT}>{page.shortTitle}</span>
+        </SectionHeading>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-gray-300 md:text-lg">
+          Build the skills and project portfolio that these roles ask for.
+        </p>
+
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {roles.map((role, i) => {
+            const Icon = roleIcon(role);
+            return (
+              <li key={role}>
+                <div className="group relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#ff0000]/70 via-white/10 to-[#7a0b0b]/70 p-[1.5px] transition-all duration-300 hover:-translate-y-1 hover:from-[#ff0000] hover:to-[#ff0000] hover:shadow-[0_14px_40px_-12px_rgba(255,0,0,0.7)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <div className="relative flex h-full min-h-[8.5rem] flex-col items-start justify-between gap-4 rounded-[calc(1rem-1.5px)] bg-gradient-to-br from-[#1f0606] via-[#0b0202] to-[#150404] p-4 sm:min-h-[9.5rem] sm:p-5">
+                    <span
+                      className="pointer-events-none absolute right-3 top-2 select-none text-5xl font-extrabold leading-none text-white/[0.05] sm:text-6xl"
+                      aria-hidden
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ff0000] shadow-[0_0_20px_rgba(255,0,0,0.55)] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none sm:h-12 sm:w-12">
+                      <Icon className="h-5 w-5 text-white sm:h-6 sm:w-6" aria-hidden />
+                    </span>
+                    <h3 className="text-base font-bold leading-snug text-white sm:text-lg md:text-xl">{role}</h3>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }

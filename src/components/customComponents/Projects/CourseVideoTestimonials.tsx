@@ -12,7 +12,7 @@
 /* eslint-disable @next/next/no-img-element -- YouTube thumbnails are plain remote images */
 
 import React, { useMemo, useState } from "react";
-import { GraduationCap, Play, Rocket, TrendingUp, Youtube } from "lucide-react";
+import { ChevronDown, GraduationCap, Play, Rocket, TrendingUp, Youtube } from "lucide-react";
 
 export interface CourseVideo {
   youtubeUrl: string; // any YouTube link: youtu.be/ID, watch?v=ID, shorts/ID, embed/ID
@@ -33,6 +33,7 @@ export function youtubeId(url: string): string | null {
 
 const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const PLACEHOLDERS = 8;
+const INITIAL_VISIBLE = 6; // videos listed before "See more" (2 rows of 3, as on the approved GenAI page)
 
 type Item = { id: string; name: string; college?: string };
 
@@ -42,11 +43,12 @@ const FEATURES = [
   { icon: TrendingUp, label: "Career Impact" },
 ];
 
-// Columns chosen from the number of cards so rows come out even:
-// 1-4 -> one row, multiples of 3 (6, 9, ...) -> 3 columns, otherwise 4.
-// Phones always use 2 columns.
+// Columns: 3 per row from tablet up (fewer only when a course has fewer videos),
+// 2 per row on phones.
 const columnsFor = (n: number) => {
-  const cols = n <= 4 ? n : n % 3 === 0 ? 3 : 4;
+  // Card size is fixed on every course page (the approved GenAI size): never more
+  // than 3 per row, so any number of videos gives the same card width.
+  const cols = Math.min(n, 3);
   return (
     {
       1: "grid-cols-1 sm:max-w-xs",
@@ -80,7 +82,12 @@ export default function CourseVideoTestimonials({
     [videos]
   );
   const [playing, setPlaying] = useState<number | null>(null);
-  const count = items.length > 0 ? items.length : PLACEHOLDERS;
+  // Only the first INITIAL_VISIBLE videos are listed; "Show more" reveals the rest.
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? items : items.slice(0, INITIAL_VISIBLE);
+  const hidden = items.length - visible.length;
+  const canToggle = items.length > INITIAL_VISIBLE;
+  const count = items.length > 0 ? visible.length : PLACEHOLDERS;
 
   return (
     <section aria-labelledby="course-videos-heading" className="relative isolate bg-[#000000] py-16 md:py-24">
@@ -134,9 +141,9 @@ export default function CourseVideoTestimonials({
 
         {/* ---------- right: video grid (columns follow the number of videos) ---------- */}
         <div>
-        <ul aria-label="Learner videos" className={`grid gap-3 sm:gap-4 ${columnsFor(count)}`}>
+        <ul id="course-video-list" aria-label="Learner videos" className={`grid gap-3 sm:gap-4 ${columnsFor(count)}`}>
           {items.length > 0
-            ? items.map((v, i) => (
+            ? visible.map((v, i) => (
                 <li key={`${v.id}-${i}`}>
                   <VideoCard item={v} playing={playing === i} onPlay={() => setPlaying(i)} />
                 </li>
@@ -147,6 +154,24 @@ export default function CourseVideoTestimonials({
                 </li>
               ))}
         </ul>
+
+        {canToggle && (
+          <div className="mt-5 flex justify-center">
+            <button
+              type="button"
+              aria-expanded={showAll}
+              aria-controls="course-video-list"
+              onClick={() => {
+                setShowAll((v) => !v);
+                setPlaying(null);
+              }}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/70 bg-white/[0.03] px-6 py-2.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-[#ff0000] hover:bg-[#ff0000]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:text-base"
+            >
+              {showAll ? "Show less" : `See more stories (${hidden} more)`}
+              <ChevronDown className={`h-4 w-4 transition-transform duration-300 motion-reduce:transition-none ${showAll ? "rotate-180" : ""}`} aria-hidden />
+            </button>
+          </div>
+        )}
 
         {items.length > 0 && <ManyMore />}
         </div>

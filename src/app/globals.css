@@ -19,6 +19,56 @@ body {
   }
 }
 
+/* ---- Acumin Variable Concept, whole site (Regular 400 | Bold 700) ----
+   Active only when ADOBE_FONTS_CSS_URL is set in src/lib/site.ts (adds class
+   "acumin" on <html>). The override is deliberately global so it also replaces
+   the per-component fonts (Khand, Poppins, Roboto, Inter, Geist). */
+html.acumin,
+html.acumin *,
+html.acumin *::before,
+html.acumin *::after {
+  font-family: "acumin-variable", system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
+}
+html.acumin body {
+  /* Width and slant stay at the normal (upright) values. The weight axis is NOT
+     set here, so font-weight (400 / 700) keeps working on every element. */
+  font-variation-settings: "wdth" 100, "slnt" 0;
+}
+/* Only two weights are used: Regular and Bold. */
+html.acumin .font-thin,
+html.acumin .font-extralight,
+html.acumin .font-light,
+html.acumin .font-normal,
+html.acumin .font-medium {
+  font-weight: 400 !important;
+}
+html.acumin .font-semibold,
+html.acumin .font-bold,
+html.acumin .font-extrabold,
+html.acumin .font-black {
+  font-weight: 700 !important;
+}
+html.acumin h1,
+html.acumin h2,
+html.acumin h3,
+html.acumin h4,
+html.acumin h5,
+html.acumin h6,
+html.acumin b,
+html.acumin strong,
+html.acumin th {
+  font-weight: 700;
+}
+/* Optional display style from the Adobe sample (not used by default). */
+.custom-display {
+  font-family: "acumin-variable", system-ui, sans-serif;
+  font-variation-settings: "wght" 850, "wdth" 110, "slnt" -6;
+  transition: font-variation-settings 0.3s ease;
+}
+.custom-display:hover {
+  font-variation-settings: "wght" 400, "wdth" 85, "slnt" 0;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

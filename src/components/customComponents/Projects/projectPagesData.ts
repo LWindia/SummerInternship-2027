@@ -7,6 +7,16 @@
 import { NewData } from "./data";
 import type { CourseVideo } from "./CourseVideoTestimonials";
 import { BROCHURES, type BrochureCourse } from "./brochureCourses";
+import type { CareerExplorerData } from "./careerExplorerTypes";
+import {
+  DS_CAREER_EXPLORER,
+  DS_INTRO,
+  DS_MODULES,
+  DS_PROJECTS,
+  DS_PROJECTS_AFTER,
+  DS_TAGLINE,
+  DS_TECH,
+} from "./dataScience2027";
 
 export interface ProjectPage {
   slug: string;
@@ -40,7 +50,12 @@ export interface ProjectPage {
   // tag: optional highlight pill on the module, e.g. "New in Summer 2027"
   curriculum: { week: string; title: string; topics: string[]; outcome?: string; projectsAfter?: number[]; tag?: string }[];
   curriculumTag?: string; // pill above the Course Content heading, e.g. "2027 Updated Curriculum"
-  careers?: string[]; // "Career Opportunities" card at the end of the course content
+  // Career Opportunities section below the course content. Use `careerExplorer` (the
+  // interactive explorer; modules/projects are numbers from this page's curriculum and
+  // project list). `careers` is the simple role-list fallback for courses without
+  // explorer data yet.
+  careerExplorer?: CareerExplorerData;
+  careers?: string[];
   outcomes: string[];
   faqs: { question: string; answer: string; points?: string[] }[];
   // Learner video testimonials for this course. Paste YouTube links here, e.g.
@@ -237,17 +252,19 @@ const pricingFrom = (dataIndex: number) => ({
 // TODO: set the real price and Razorpay payment link for these courses.
 const PENDING_PRICING = { price: "5,500", originalPrice: "8,000", paymentLink: "/application-form" };
 
-export const isCapstone = (p: { label?: string; tag?: string }) => /capstone/i.test(`${p.label ?? ""} ${p.tag ?? ""}`);
+export const isCapstone = (p: { label?: string; tag?: string }) => /capstone|major/i.test(`${p.label ?? ""} ${p.tag ?? ""}`);
 
 // Course-specific FAQs for brochure courses, answered only from the page's own
 // curriculum, tools and projects (which come from the brochure).
 const brochureFaqs = (p: ProjectPage) => {
   const minis = p.whatYouBuild.filter((x) => !isCapstone(x));
   const capstones = p.whatYouBuild.filter((x) => isCapstone(x));
+  const smallWord = p.whatYouBuild.some((x) => /minor/i.test(x.label ?? "")) ? "minor" : "mini";
+  const bigWord = capstones.every((x) => /major/i.test(x.label ?? "")) ? "major" : "capstone";
   const projectText = [
-    minis.length ? `${minis.length} mini ${minis.length === 1 ? "project" : "projects"} built alongside the modules` : "",
+    minis.length ? `${minis.length} ${smallWord} ${minis.length === 1 ? "project" : "projects"} built alongside the modules` : "",
     capstones.length
-      ? `${capstones.length} capstone ${capstones.length === 1 ? "project" : "projects"}: ${capstones.map((x) => x.title).join("; ")}`
+      ? `${capstones.length} ${bigWord} ${capstones.length === 1 ? "project" : "projects"}: ${capstones.map((x) => x.title).join("; ")}`
       : "",
   ]
     .filter(Boolean)
@@ -330,29 +347,74 @@ const CDN = "https://res.cloudinary.com/ykzebbhr/image/upload";
 const BROCHURE_CLOUD = { pdf: "Cloud Computing.pdf", pages: 20, url: "/brochures/cloud-computing.pdf" };
 
 const allPages: ProjectPage[] = [
-  // Data Science with Machine Learning & AI. Source: brocher/Data Science with Machine Learning & AI.pdf
-  fromBrochure({
-    brochure: BROCHURES.ds,
-    slug: "data-science-machine-learning-ai-summer-internship",
-    shortTitle: "Data Science with Machine Learning & AI",
-    seoTitle: "Data Science with Machine Learning & AI Summer Internship 2027 | LinuxWorld",
-    seoDescription:
-      "Data Science and AI Internship 2027 by LinuxWorld: Python, NumPy, Pandas, EDA, statistics, supervised and unsupervised ML and AI concepts across 10 modules with 15 projects.",
-    keywords: [
-      "Data Science and AI Internship 2027",
-      "Machine Learning Summer Internship 2027",
-      "LinuxWorld Summer Internship 2027",
-      "Summer Internship for Engineering Students",
-      "Python NumPy Pandas machine learning training",
+  // Data Science with Machine Learning & Artificial Intelligence: Summer 2027 curriculum
+  // (content in ./dataScience2027.ts). The PDF in /brocher is the previous 10-module
+  // version and only supplies the download link until a new PDF is available.
+  {
+    ...fromBrochure({
+      brochure: BROCHURES.ds,
+      slug: "data-science-machine-learning-ai-summer-internship",
+      shortTitle: "Data Science with Machine Learning & AI",
+      seoTitle: "Data Science with Machine Learning & AI Summer Internship 2027 | LinuxWorld",
+      seoDescription:
+        "Data Science and AI Internship 2027 by LinuxWorld: Python, Pandas, statistics, supervised and unsupervised ML, deep learning, CNN, computer vision, NLP, RNN and reinforcement learning across 12 modules with 6 minor projects and 1 major project.",
+      keywords: [
+        "Data Science and AI Internship 2027",
+        "Machine Learning Summer Internship 2027",
+        "Deep Learning and Computer Vision Internship 2027",
+        "NLP and Reinforcement Learning Training",
+        "LinuxWorld Summer Internship 2027",
+        "Summer Internship for Engineering Students",
+      ],
+      headlineAccent: "Data Science with Machine Learning & AI",
+      image: { src: `${CDN}/v1796896197/Data_Science_ML.png`, alt: "Data Science with Machine Learning & Artificial Intelligence Summer Internship 2027 by LinuxWorld" },
+      about: [
+        "Data Science with Machine Learning & Artificial Intelligence: " + DS_TAGLINE + ".",
+        DS_INTRO,
+      ],
+      pricing: pricingFrom(0),
+    }),
+    subheadline: DS_TAGLINE,
+    duration: "45/60 Days",
+    curriculumTag: "2027 Updated Curriculum",
+    tech: DS_TECH,
+    whatYouBuild: DS_PROJECTS.map((p) => ({
+      ...p,
+      description: p.intro,
+    })),
+    curriculum: DS_MODULES.map(([title, topics, outcome, tag], i) => ({
+      week: `Module ${i + 1}`,
+      title,
+      topics,
+      outcome,
+      tag,
+      projectsAfter: DS_PROJECTS_AFTER[i + 1],
+    })),
+    careerExplorer: DS_CAREER_EXPLORER,
+    roadmap: undefined,
+    // Learner testimonial videos for this course. Himanshu Verma has two different videos.
+    videos: [
+      { youtubeUrl: "https://youtube.com/shorts/1NC4mbaMrPs", name: "Himanshu Verma", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtube.com/shorts/hWJPnNM55lo", name: "Divya Choudhary", college: "Sobhasaria Group of Institution, Sikar" },
+      { youtubeUrl: "https://youtube.com/shorts/uBjopOFud-Y", name: "Neeraj", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtube.com/shorts/v96QeSMQpQM", name: "Nikhil Kumar", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtube.com/shorts/Ju2bKoqTIXM", name: "Piyush Lalwani", college: "Poornima University" },
+      { youtubeUrl: "https://youtube.com/shorts/u9XQTVMZr4M", name: "Yash Choudhary", college: "Sobhasaria Group of Institution, Sikar" },
+      { youtubeUrl: "https://youtube.com/shorts/OUzhWh0BlDY", name: "Sumit Panwar", college: "Sobhasaria Group of Institution, Sikar" },
+      { youtubeUrl: "https://youtube.com/shorts/2jmkrV44S_E", name: "Devashish Nohal", college: "Sobhasaria Group of Institution, Sikar" },
+      { youtubeUrl: "https://youtube.com/shorts/PbUOjSCZZyM", name: "Sunidhi Runthala", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtube.com/shorts/HIQ-XmZQXmM", name: "Raunak Jayalwal", college: "Sobhasaria Group of Institution, Sikar" },
+      { youtubeUrl: "https://youtube.com/shorts/g7UJ3d3nY_8", name: "Sonu Jangir", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtube.com/shorts/VVbwDJyqt30", name: "Priyavartika Shekhawat", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtube.com/shorts/emeDKlSrNWU", name: "Devanshi Mann", college: "SKIT Jaipur" },
+      { youtubeUrl: "https://youtube.com/shorts/mRobfOUUCNE", name: "Priya", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtube.com/shorts/prpIsB1iDFg", name: "Muskan Jangir", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtube.com/shorts/xS5OgPrI4kU", name: "Khushi Agrawal", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtu.be/8B2ULxvENp0", name: "Sakshi Agrawal", college: "BKBIET Pilani" },
+      { youtubeUrl: "https://youtube.com/shorts/_BbsjqqA9gg", name: "Harshit Sharma", college: "Shekhawati college, sikar" },
+      { youtubeUrl: "https://youtube.com/shorts/vRGF7-SKI8o", name: "Himanshu Verma", college: "BKBIET Pilani" },
     ],
-    headlineAccent: "Data Science with Machine Learning & AI",
-    image: { src: `${CDN}/v1796896197/Data_Science_ML.png`, alt: "Data Science with Machine Learning & AI Summer Internship 2027 by LinuxWorld" },
-    about: [
-      "Data Science, Machine Learning and AI help companies predict customer churn, forecast demand, segment customers and recommend products. The work follows one lifecycle: frame the business problem, prepare the data, analyse it, build a model and turn the result into a decision.",
-      "This internship covers that lifecycle in 10 modules: Python for data science, NumPy and Pandas, exploratory data analysis, statistics, machine learning fundamentals, supervised and unsupervised learning, core AI concepts such as NLP, computer vision and deep learning, and model deployment with ethics and best practices. You complete a project after every module and five capstone projects, including churn prediction, demand forecasting and a recommendation system.",
-    ],
-    pricing: pricingFrom(0),
-  }),
+  },
   // Cloud Computing: "AI-Native Cloud Engineering & Automation", Summer Industrial
   // Training 2027 (2027 Updated Curriculum, as supplied). Keep wording as printed.
   // Price and payment link are unchanged (data.ts index 1).

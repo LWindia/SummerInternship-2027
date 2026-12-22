@@ -3,7 +3,7 @@ import React from "react";
 import localFont from "next/font/local";
 import { Roboto } from 'next/font/google';
 import "./globals.css";
-import { SITE_URL } from "@/lib/site";
+import { ADOBE_FONTS_CSS_URL, SITE_URL } from "@/lib/site";
 import Navbar from "@/components/customComponents/Navbar";
 import Footer from "@/components/customComponents/Footer";
 import Footer2 from "@/components/customComponents/Footer2";
@@ -51,7 +51,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // `acumin` turns on the site-wide Acumin override in globals.css; it is only set
+    // when an Adobe Fonts web project URL is configured in src/lib/site.ts.
+    <html lang="en" className={ADOBE_FONTS_CSS_URL ? "acumin" : undefined}>
+      {ADOBE_FONTS_CSS_URL && (
+        <head>
+          <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+          <link rel="preconnect" href="https://p.typekit.net" crossOrigin="anonymous" />
+          <link rel="stylesheet" href={ADOBE_FONTS_CSS_URL} />
+        </head>
+      )}
       <body
         className={`${khandFont.className}  bg-black overflow-x-hidden antialiased`}
       >

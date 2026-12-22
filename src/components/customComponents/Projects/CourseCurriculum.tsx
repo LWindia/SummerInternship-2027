@@ -116,18 +116,19 @@ export default function CourseCurriculum({
   projects,
   footer,
   tag,
-  careers,
 }: {
   curriculum: Module[];
   projects: Project[];
   footer?: React.ReactNode;
   tag?: string;
-  careers?: string[];
 }) {
   const items = buildItems(curriculum, projects);
   const isModules = labelParts(curriculum[0]?.week ?? "")?.prefix === "Module";
   const topicCount = curriculum.reduce((s, m) => s + m.topics.filter((t) => !t.trim().endsWith(":")).length, 0);
   const capstones = projects.filter(isCapstone).length;
+  // Wording follows the course's own labels: "Minor"/"Major" or "Mini"/"Capstone".
+  const smallWord = projects.some((p) => /minor/i.test(p.label ?? "")) ? "Minor" : "Mini";
+  const bigWord = projects.filter(isCapstone).every((p) => /major/i.test(p.label ?? "")) ? "Major" : "Capstone";
 
   return (
     <section
@@ -165,11 +166,12 @@ export default function CourseCurriculum({
               <span className="text-[#ff0000]">{topicCount}</span> Topics
             </li>
             <li className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1">
-              <span className="text-[#ff0000]">{projects.length - capstones}</span> {capstones ? "Mini Projects" : "Projects"}
+              <span className="text-[#ff0000]">{projects.length - capstones}</span>{" "}
+              {capstones ? `${smallWord} ${projects.length - capstones === 1 ? "Project" : "Projects"}` : "Projects"}
             </li>
             {capstones > 0 && (
               <li className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1">
-                <span className="text-[#ff0000]">{capstones}</span> Capstone {capstones === 1 ? "Project" : "Projects"}
+                <span className="text-[#ff0000]">{capstones}</span> {bigWord} {capstones === 1 ? "Project" : "Projects"}
               </li>
             )}
           </ul>
@@ -182,11 +184,6 @@ export default function CourseCurriculum({
               {it.kind === "module" ? <ModuleCard m={it.m} n={it.n} /> : <ProjectCard p={it.p} n={it.n} />}
             </li>
           ))}
-          {careers && careers.length > 0 && (
-            <li className="mb-3 break-inside-avoid">
-              <CareersCard roles={careers} />
-            </li>
-          )}
         </ol>
 
         {footer && <div className="mt-4">{footer}</div>}
@@ -294,22 +291,3 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
   );
 }
 
-function CareersCard({ roles }: { roles: string[] }) {
-  return (
-    <article className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur transition-colors duration-300 hover:border-[#ff0000]/50 hover:bg-white/[0.06]">
-      <header className="flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#ff0000]/15 ring-1 ring-[#ff0000]/30">
-          <Briefcase className="h-5 w-5 text-[#ff0000]" aria-hidden />
-        </span>
-        <h3 className="text-[15px] font-bold leading-snug text-white md:text-base">Career Opportunities</h3>
-      </header>
-      <ul className="mt-2.5 flex flex-wrap gap-1.5">
-        {roles.map((r) => (
-          <li key={r} className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[12px] text-gray-100 md:text-[13px]">
-            {r}
-          </li>
-        ))}
-      </ul>
-    </article>
-  );
-}

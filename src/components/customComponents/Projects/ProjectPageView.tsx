@@ -13,6 +13,7 @@ import CourseVideoTestimonials from "./CourseVideoTestimonials";
 import CourseImageTestimonials from "./CourseImageTestimonials";
 import {
   AboutSection,
+  CareersSection,
   CertificationSection,
   CourseImageShowcase,
   CurriculumCTA,
@@ -53,9 +54,9 @@ export default function ProjectPageView({ page, visual }: { page: ProjectPage; v
         curriculum={page.curriculum}
         projects={page.whatYouBuild}
         tag={page.curriculumTag}
-        careers={page.careers}
         footer={<CurriculumCTA page={page} />}
       />
+      <CareersSection page={page} />
 
       <LearnerSuccessWall />
       <OutcomesSection outcomes={page.outcomes} />
