@@ -64,7 +64,6 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     title: "AI Web Development",
     description:
       "Imagine. Prompt. Design. Develop. Launch. | Build websites and full stack apps with Claude Code, Kiro, React and Supabase",
-    image: img("https://res.cloudinary.com/dgin6wumo/image/upload/v1798030266/ai_web_qgwjkb.jpg", "AI Web Development summer internship 2027"),
     badge: "new",
     ...fromPage("ai-web-development-summer-internship"),
   },
@@ -114,7 +113,6 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     title: "MLOps Engineering",
     description:
       "Machine Learning, DevOps & AWS Cloud | Train models, automate pipelines, deploy with Docker and Kubernetes and monitor performance",
-    image: img("https://res.cloudinary.com/dgin6wumo/image/upload/v1798029904/Neural_networks_to_production_1_ztbpdz.png", "MLOps Engineering summer internship 2027"),
     badge: "new",
     ...fromPage("mlops-engineering-machine-learning-devops-aws-summer-internship"),
   },
@@ -122,7 +120,6 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     title: "DevOps Engineering with AWS Cloud",
     description:
       "Build. Automate. Deploy. Scale. Monitor. | Docker, Jenkins, Kubernetes, Terraform, Argo CD and AWS with hands-on projects",
-    image: img("https://res.cloudinary.com/dgin6wumo/image/upload/v1798029904/Neon_DevOps_Infinity_Pipeline_1_efs26c.png", "DevOps Engineering with AWS Cloud summer internship 2027"),
     badge: "new",
     ...fromPage("devops-engineering-aws-cloud-summer-internship"),
   },
