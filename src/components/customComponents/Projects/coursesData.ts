@@ -102,6 +102,20 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     badge: "updated", // 2027 Updated Curriculum
     ...fromPage("aws-cloud-computing-summer-internship"),
   },
+  mlops: {
+    title: "MLOps Engineering",
+    description:
+      "Machine Learning, DevOps & AWS Cloud | Train models, automate pipelines, deploy with Docker and Kubernetes and monitor performance",
+    badge: "new",
+    ...fromPage("mlops-engineering-machine-learning-devops-aws-summer-internship"),
+  },
+  devops: {
+    title: "DevOps Engineering with AWS Cloud",
+    description:
+      "Build. Automate. Deploy. Scale. Monitor. | Docker, Jenkins, Kubernetes, Terraform, Argo CD and AWS with hands-on projects",
+    badge: "new",
+    ...fromPage("devops-engineering-aws-cloud-summer-internship"),
+  },
   "cyber-security": {
     title: "Ethical Hacking / Cyber Security",
     description:
@@ -150,6 +164,8 @@ export const PROGRAM_ORDER: string[] = [
   "python",
   "java",
   "aws",
+  "mlops",
+  "devops",
   "cyber-security",
   "digital-marketing",
   // "salesforce", // hidden for now (also hidden in projectPagesData.ts COURSE_ORDER)

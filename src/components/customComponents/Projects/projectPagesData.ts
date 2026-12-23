@@ -54,6 +54,26 @@ import {
   GENAI_TAGLINE,
   GENAI_TECH,
 } from "./genai2027";
+import {
+  MLOPS_CAREER_EXPLORER,
+  MLOPS_INTRO,
+  MLOPS_MODULES,
+  MLOPS_PROJECTS,
+  MLOPS_PROJECTS_AFTER,
+  MLOPS_TAGLINE,
+  MLOPS_TECH,
+  MLOPS_VIDEOS,
+} from "./mlops2027";
+import {
+  DEVOPS_CAREER_EXPLORER,
+  DEVOPS_INTRO,
+  DEVOPS_MODULES,
+  DEVOPS_PROJECTS,
+  DEVOPS_PROJECTS_AFTER,
+  DEVOPS_TAGLINE,
+  DEVOPS_TECH,
+  DEVOPS_VIDEOS,
+} from "./devops2027";
 
 export interface ProjectPage {
   slug: string;
@@ -381,6 +401,19 @@ const fromBrochure = (s: BrochureSpec): ProjectPage => {
 const CDN = "https://res.cloudinary.com/ykzebbhr/image/upload";
 
 // Cloud Computing keeps its curriculum inline below (verified identical to the brochure).
+// Courses without a brochure PDF yet: fromBrochure() only needs the (empty) shell.
+const NO_BROCHURE: BrochureCourse = {
+  pdf: "",
+  pages: 0,
+  url: "",
+  title: "",
+  tagline: "",
+  targetRole: "",
+  tech: [],
+  modules: [],
+  projects: [],
+  projectsAfter: {},
+};
 const BROCHURE_CLOUD = { pdf: "Cloud Computing.pdf", pages: 20, url: "/brochures/cloud-computing.pdf" };
 
 const allPages: ProjectPage[] = [
@@ -903,6 +936,100 @@ const allPages: ProjectPage[] = [
     // Learner testimonial videos for this course: none supplied for Linux yet.
     videos: [],
   },
+  // MLOps Engineering. Summer 2027 curriculum (content in ./mlops2027.ts), same page structure as
+  // Data Science. No brochure PDF yet: the Download Brochure form collects the student's
+  // details and a counsellor shares the brochure. TODO: real price and payment link.
+  {
+    ...fromBrochure({
+      brochure: NO_BROCHURE,
+      slug: "mlops-engineering-machine-learning-devops-aws-summer-internship",
+      shortTitle: "MLOps Engineering",
+      seoTitle: "MLOps Engineering Summer Internship 2027 | Machine Learning, DevOps & AWS Cloud | LinuxWorld",
+      seoDescription:
+        "MLOps Engineering Internship 2027 by LinuxWorld: MLflow, DVC, FastAPI, Docker, Kubernetes, Terraform, Jenkins, Airflow, Argo CD and model monitoring on AWS across 14 modules with 7 minor projects and 1 major project.",
+      keywords: [
+        "MLOps Engineering Internship 2027",
+        "MLOps Summer Training",
+        "Machine Learning DevOps AWS course",
+        "MLflow Kubernetes Airflow training",
+        "LinuxWorld Summer Internship 2027",
+        "Summer Internship for Engineering Students",
+      ],
+      headlineAccent: "MLOps Engineering – Machine Learning, DevOps & AWS Cloud",
+      image: { src: `${CDN}/v1796896197/Data_Science_ML.png`, alt: "MLOps Engineering Summer Internship 2027 by LinuxWorld" },
+      about: [
+        "MLOps Engineering – Machine Learning, DevOps & AWS Cloud: " + MLOPS_TAGLINE + ".",
+        MLOPS_INTRO,
+      ],
+      pricing: PENDING_PRICING,
+    }),
+    subheadline: MLOPS_TAGLINE,
+    duration: "45 Days",
+    curriculumTag: "2027 Updated Curriculum",
+    tech: MLOPS_TECH,
+    whatYouBuild: MLOPS_PROJECTS.map((p) => ({
+      ...p,
+      description: p.intro,
+    })),
+    curriculum: MLOPS_MODULES.map(([title, topics, outcome, tag], i) => ({
+      week: `Module ${i + 1}`,
+      title,
+      topics,
+      outcome,
+      tag: tag || undefined,
+      projectsAfter: MLOPS_PROJECTS_AFTER[i + 1],
+    })),
+    careerExplorer: MLOPS_CAREER_EXPLORER,
+    roadmap: undefined,
+    videos: MLOPS_VIDEOS,
+  },
+  // DevOps Engineering with AWS Cloud. Summer 2027 curriculum (content in ./devops2027.ts), same page structure as
+  // Data Science. No brochure PDF yet: the Download Brochure form collects the student's
+  // details and a counsellor shares the brochure. TODO: real price and payment link.
+  {
+    ...fromBrochure({
+      brochure: NO_BROCHURE,
+      slug: "devops-engineering-aws-cloud-summer-internship",
+      shortTitle: "DevOps Engineering with AWS Cloud",
+      seoTitle: "DevOps Engineering with AWS Cloud Summer Internship 2027 | Docker, Kubernetes, Terraform | LinuxWorld",
+      seoDescription:
+        "DevOps Engineering Internship 2027 by LinuxWorld: Linux, Git, AWS, Docker, Jenkins CI/CD, Kubernetes, Helm, Terraform, Ansible, Argo CD, Prometheus and Grafana across 11 modules with 6 minor projects and 1 major project.",
+      keywords: [
+        "DevOps Engineering Internship 2027",
+        "DevOps with AWS Cloud Summer Training",
+        "Docker Kubernetes Terraform course",
+        "Jenkins CI/CD Argo CD training",
+        "LinuxWorld Summer Internship 2027",
+        "Summer Internship for Engineering Students",
+      ],
+      headlineAccent: "DevOps Engineering with AWS Cloud",
+      image: { src: "/assets/Projects/AWS.png", alt: "DevOps Engineering with AWS Cloud Summer Internship 2027 by LinuxWorld" },
+      about: [
+        "DevOps Engineering with AWS Cloud: " + DEVOPS_TAGLINE + ".",
+        DEVOPS_INTRO,
+      ],
+      pricing: PENDING_PRICING,
+    }),
+    subheadline: DEVOPS_TAGLINE,
+    duration: "45 Days",
+    curriculumTag: "2027 Updated Curriculum",
+    tech: DEVOPS_TECH,
+    whatYouBuild: DEVOPS_PROJECTS.map((p) => ({
+      ...p,
+      description: p.intro,
+    })),
+    curriculum: DEVOPS_MODULES.map(([title, topics, outcome, tag], i) => ({
+      week: `Module ${i + 1}`,
+      title,
+      topics,
+      outcome,
+      tag: tag || undefined,
+      projectsAfter: DEVOPS_PROJECTS_AFTER[i + 1],
+    })),
+    careerExplorer: DEVOPS_CAREER_EXPLORER,
+    roadmap: undefined,
+    videos: DEVOPS_VIDEOS,
+  },
   // Cyber Security & Ethical Hacking. Source: brocher/Cyber Security & Ethical Hacking.pdf
   fromBrochure({
     brochure: BROCHURES.cyber,
@@ -961,6 +1088,8 @@ const COURSE_ORDER = [
   "python-programming-summer-internship",
   "java-programming-summer-internship",
   "aws-cloud-computing-summer-internship",
+  "mlops-engineering-machine-learning-devops-aws-summer-internship",
+  "devops-engineering-aws-cloud-summer-internship",
   "ethical-hacking-cyber-security-summer-internship",
   // Hidden for now (page, menus, search and sitemap). Uncomment to show again;
   // also re-enable its card in coursesData.ts and its option in ApplicationForm.tsx.

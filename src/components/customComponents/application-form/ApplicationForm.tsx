@@ -299,6 +299,8 @@ export function ApplicationForm() {
                     <SelectItem value="fullstack">PYTHON PROGRAMMING</SelectItem>
                     <SelectItem value="Java Programming">JAVA PROGRAMMING</SelectItem>
                     <SelectItem value="cloud">AWS CLOUD COMPUTING</SelectItem>
+                    <SelectItem value="MLOps Engineering">MLOPS ENGINEERING</SelectItem>
+                    <SelectItem value="DevOps Engineering with AWS Cloud">DEVOPS ENGINEERING WITH AWS CLOUD</SelectItem>
                     <SelectItem value="Ethical Hacking / Cyber Security">ETHICAL HACKING / CYBER SECURITY</SelectItem>
                     <SelectItem value="Digital Marketing">DIGITAL MARKETING</SelectItem>
                     {/* Salesforce hidden for now: <SelectItem value="Salesforce Administration">SALESFORCE ADMINISTRATION</SelectItem> */}

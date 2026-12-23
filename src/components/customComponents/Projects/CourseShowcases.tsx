@@ -170,6 +170,38 @@ const SHOWCASES: Record<string, ShowcaseConfig> = {
       { label: "OWASP Top 10", icon: <ShieldAlert className={`${ICON} text-lw-red`} /> },
     ],
   },
+  "mlops-engineering-machine-learning-devops-aws-summer-internship": {
+    centerLeft: <BrainCircuit className={`${CENTER} text-white`} strokeWidth={1.75} />,
+    centerRight: <Workflow className={CENTER_RIGHT} />,
+    titleTop: "MLOps",
+    titleBottom: "Engineering",
+    left: [
+      { label: "MLflow", icon: <LineChart className={`${ICON} text-[#0194E2]`} /> },
+      { label: "Docker", icon: <Boxes className={`${ICON} text-[#2496ED]`} /> },
+      { label: "Kubernetes", icon: <Network className={`${ICON} text-[#326CE5]`} /> },
+    ],
+    right: [
+      { label: "AWS", icon: <Cloud className={`${ICON} text-[#FF9900]`} /> },
+      { label: "Airflow", icon: <Workflow className={`${ICON} text-lw-red`} /> },
+      { label: "Monitoring", icon: <Activity className={`${ICON} text-white`} /> },
+    ],
+  },
+  "devops-engineering-aws-cloud-summer-internship": {
+    centerLeft: <GitBranch className={`${CENTER} text-white`} strokeWidth={1.75} />,
+    centerRight: <Cloud className={CENTER_RIGHT} />,
+    titleTop: "DevOps",
+    titleBottom: "with AWS Cloud",
+    left: [
+      { label: "Docker", icon: <Boxes className={`${ICON} text-[#2496ED]`} /> },
+      { label: "Jenkins", icon: <Workflow className={`${ICON} text-lw-red`} /> },
+      { label: "Kubernetes", icon: <Network className={`${ICON} text-[#326CE5]`} /> },
+    ],
+    right: [
+      { label: "Terraform", icon: <Layers className={`${ICON} text-[#7B42BC]`} /> },
+      { label: "AWS", icon: <Cloud className={`${ICON} text-[#FF9900]`} /> },
+      { label: "Grafana", icon: <Activity className={`${ICON} text-[#F46800]`} /> },
+    ],
+  },
   "salesforce-administration-summer-internship": {
     centerLeft: <Cloud className={`${CENTER} text-[#00A1E0]`} strokeWidth={1.75} />,
     centerRight: <Users className={CENTER_RIGHT} />,
