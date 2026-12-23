@@ -293,6 +293,7 @@ export function ApplicationForm() {
                     {/* Values are stored in the Google Sheet. Keep existing values unchanged (google-apps-script/Code.gs maps them to labels); new courses use their readable name as the value. */}
                     <SelectItem value="mldevops">MASTERING GENAI : PROMPT ENGINEERING TO AI AGENTS</SelectItem>
                     <SelectItem value="clouddevops">MERN FULL STACK WEB DEVELOPMENT</SelectItem>
+                    <SelectItem value="AI Web Development">AI WEB DEVELOPMENT</SelectItem>
                     <SelectItem value="genai">DATA SCIENCE WITH MACHINE LEARNING &amp; AI</SelectItem>
                     <SelectItem value="Data Analytics & Visualization">DATA ANALYTICS &amp; VISUALIZATION</SelectItem>
                     <SelectItem value="LINUX System Administration">LINUX SYSTEM ADMINISTRATION</SelectItem>

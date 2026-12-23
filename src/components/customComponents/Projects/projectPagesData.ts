@@ -74,6 +74,17 @@ import {
   DEVOPS_TECH,
   DEVOPS_VIDEOS,
 } from "./devops2027";
+import { AWS_CAREER_EXPLORER, CYBER_CAREER_EXPLORER, DA_CAREER_EXPLORER, JAVA_CAREER_EXPLORER } from "./careerExplorers";
+import {
+  AIWEB_CAREER_EXPLORER,
+  AIWEB_FAQS,
+  AIWEB_INTRO,
+  AIWEB_MODULES,
+  AIWEB_PROJECTS,
+  AIWEB_PROJECTS_AFTER,
+  AIWEB_TAGLINE,
+  AIWEB_TECH,
+} from "./aiweb2027";
 
 export interface ProjectPage {
   slug: string;
@@ -124,6 +135,7 @@ export interface ProjectPage {
   audience?: string[]; // "Who should join" points
   targetRole?: string; // role named in the brochure, e.g. "Data Analyst"
   roadmap?: { title: string; steps: string[] };
+  extraFaqs?: { question: string; answer: string; points?: string[] }[]; // appended after the course-specific FAQs
   brochureSource?: { pdf: string; pages: number }; // file in /brocher the content came from
 }
 
@@ -345,7 +357,7 @@ const brochureFaqs = (p: ProjectPage) => {
 
 // Brochure courses: shared FAQs first, then the course-specific ones.
 const withCourseFaqs = (p: ProjectPage): ProjectPage =>
-  p.brochureSource ? { ...p, faqs: [...COMMON_FAQS, ...brochureFaqs(p)] } : p;
+  p.brochureSource ? { ...p, faqs: [...COMMON_FAQS, ...brochureFaqs(p), ...(p.extraFaqs ?? [])] } : p;
 
 interface BrochureSpec {
   brochure: BrochureCourse;
@@ -772,6 +784,55 @@ const allPages: ProjectPage[] = [
     roadmap: undefined,
     videos: MERN_VIDEOS,
   },
+  // AI Web Development: Summer 2027 curriculum (content in ./aiweb2027.ts), same page
+  // structure as Data Science. No brochure PDF yet: the Download Brochure form collects the
+  // student's details and a counsellor shares the brochure. TODO: real price and payment link.
+  {
+    ...fromBrochure({
+      brochure: NO_BROCHURE,
+      slug: "ai-web-development-summer-internship",
+      shortTitle: "AI Web Development",
+      seoTitle: "AI Web Development Summer Internship 2027 | Claude Code, Kiro, React & Supabase | LinuxWorld",
+      seoDescription:
+        "AI Web Development Internship 2027 by LinuxWorld: build websites and full stack applications with Claude Code and Kiro, React.js, Tailwind CSS, Supabase, LLM APIs, Razorpay and Vercel across 10 modules with 5 minor projects and 1 major project.",
+      keywords: [
+        "AI Web Development Internship 2027",
+        "Claude Code and Kiro training",
+        "AI-powered full stack development course",
+        "React Supabase summer training",
+        "LinuxWorld Summer Internship 2027",
+        "Summer Internship for Engineering Students",
+      ],
+      headlineAccent: "AI Web Development – Build Modern Websites & Applications Using AI",
+      image: { src: "https://res.cloudinary.com/dgin6wumo/image/upload/v1798030266/ai_web_qgwjkb.jpg", alt: "AI Web Development Summer Internship 2027 by LinuxWorld" },
+      about: [
+        "AI Web Development: " + AIWEB_TAGLINE + ".",
+        AIWEB_INTRO,
+      ],
+      pricing: PENDING_PRICING,
+    }),
+    subheadline: AIWEB_TAGLINE,
+    duration: "45 Days",
+    curriculumTag: "2027 Updated Curriculum",
+    tech: AIWEB_TECH,
+    whatYouBuild: AIWEB_PROJECTS.map((p) => ({
+      ...p,
+      description: p.intro,
+    })),
+    curriculum: AIWEB_MODULES.map(([title, topics, outcome, tag], i) => ({
+      week: `Module ${i + 1}`,
+      title,
+      topics,
+      outcome,
+      tag: tag || undefined,
+      projectsAfter: AIWEB_PROJECTS_AFTER[i + 1],
+    })),
+    careerExplorer: AIWEB_CAREER_EXPLORER,
+    extraFaqs: AIWEB_FAQS,
+    roadmap: undefined,
+    // No learner videos supplied for this course yet.
+    videos: [],
+  },
   // Mastering GenAI : Prompt Engineering to AI Agents
   // Source of truth: LinuxWorld brochure PDF. Keep wording exactly as printed.
   // Price and payment link are unchanged (data.ts index 5).
@@ -956,7 +1017,7 @@ const allPages: ProjectPage[] = [
         "Summer Internship for Engineering Students",
       ],
       headlineAccent: "MLOps Engineering – Machine Learning, DevOps & AWS Cloud",
-      image: { src: `${CDN}/v1796896197/Data_Science_ML.png`, alt: "MLOps Engineering Summer Internship 2027 by LinuxWorld" },
+      image: { src: "https://res.cloudinary.com/dgin6wumo/image/upload/v1798029904/Neural_networks_to_production_1_ztbpdz.png", alt: "MLOps Engineering Summer Internship 2027 by LinuxWorld" },
       about: [
         "MLOps Engineering – Machine Learning, DevOps & AWS Cloud: " + MLOPS_TAGLINE + ".",
         MLOPS_INTRO,
@@ -1003,7 +1064,7 @@ const allPages: ProjectPage[] = [
         "Summer Internship for Engineering Students",
       ],
       headlineAccent: "DevOps Engineering with AWS Cloud",
-      image: { src: "/assets/Projects/AWS.png", alt: "DevOps Engineering with AWS Cloud Summer Internship 2027 by LinuxWorld" },
+      image: { src: "https://res.cloudinary.com/dgin6wumo/image/upload/v1798029904/Neon_DevOps_Infinity_Pipeline_1_efs26c.png", alt: "DevOps Engineering with AWS Cloud Summer Internship 2027 by LinuxWorld" },
       about: [
         "DevOps Engineering with AWS Cloud: " + DEVOPS_TAGLINE + ".",
         DEVOPS_INTRO,
@@ -1082,6 +1143,7 @@ const allPages: ProjectPage[] = [
 const COURSE_ORDER = [
   "generative-ai-machine-learning-summer-internship",
   "mern-stack-web-development-summer-internship",
+  "ai-web-development-summer-internship",
   "data-science-machine-learning-ai-summer-internship",
   "data-analytics-visualization-summer-internship",
   "linux-system-administration-summer-internship",
@@ -1096,10 +1158,17 @@ const COURSE_ORDER = [
   // "salesforce-administration-summer-internship",
 ];
 
+// Career Explorer for the brochure courses that do not set their own above.
+const CAREER_EXPLORERS: Record<string, CareerExplorerData> = {
+  "aws-cloud-computing-summer-internship": AWS_CAREER_EXPLORER,
+  "data-analytics-visualization-summer-internship": DA_CAREER_EXPLORER,
+  "java-programming-summer-internship": JAVA_CAREER_EXPLORER,
+  "ethical-hacking-cyber-security-summer-internship": CYBER_CAREER_EXPLORER,
+};
 export const projectPages: ProjectPage[] = COURSE_ORDER.map((slug) => {
   const page = allPages.find((p) => p.slug === slug);
   if (!page) throw new Error(`Missing course page for slug: ${slug}`);
-  return withCourseFaqs(page);
+  return withCourseFaqs({ ...page, careerExplorer: page.careerExplorer ?? CAREER_EXPLORERS[slug] });
 });
 export const getProjectPage = (slug: string) =>
   projectPages.find((p) => p.slug === slug);

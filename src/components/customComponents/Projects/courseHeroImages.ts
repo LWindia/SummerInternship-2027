@@ -88,6 +88,39 @@ export const COURSE_HERO_IMAGES: Record<string, CourseHeroImage> = {
     scale: 1.04,
     floatDuration: 6.2,
   },
+  // full-canvas dark backdrop (1672 x 941, not transparent): edges feathered
+  "mlops-engineering-machine-learning-devops-aws-summer-internship": {
+    src: `${CDN}/v1798029904/Neural_networks_to_production_1_ztbpdz.png`,
+    width: 1672,
+    height: 941,
+    alt: "Glowing neural brain on a chip connected to a server rack and DevOps infinity loop, with Python, TensorFlow, Docker and Kubernetes tiles",
+    accent: BRAND_GLOW,
+    scale: 1,
+    floatDuration: 6.6,
+    featherEdges: true,
+  },
+  // full-canvas dark backdrop (1672 x 941, not transparent): edges feathered
+  "devops-engineering-aws-cloud-summer-internship": {
+    src: `${CDN}/v1798029904/Neon_DevOps_Infinity_Pipeline_1_efs26c.png`,
+    width: 1672,
+    height: 941,
+    alt: "DevOps infinity pipeline around a server rack and cloud with Docker, Kubernetes, Jenkins and Terraform tiles",
+    accent: BRAND_GLOW,
+    scale: 1,
+    floatDuration: 6.4,
+    featherEdges: true,
+  },
+  // full-canvas dark backdrop (1600 x 900 JPG, not transparent): edges feathered
+  "ai-web-development-summer-internship": {
+    src: `${CDN}/v1798030266/ai_web_qgwjkb.jpg`,
+    width: 1600,
+    height: 900,
+    alt: "Glowing AI brain feeding code into a laptop with website designs, ChatGPT, Claude, React and JavaScript tiles",
+    accent: BRAND_GLOW,
+    scale: 1,
+    floatDuration: 6.6,
+    featherEdges: true,
+  },
   // 4:3 canvas (taller than the 3:2 files), subject 94% x 98%
   "generative-ai-machine-learning-summer-internship": {
     src: `${CDN}/v1797422508/GenAi_f1x9up.png`,
