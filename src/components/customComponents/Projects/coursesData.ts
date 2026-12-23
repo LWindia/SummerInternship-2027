@@ -50,12 +50,14 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     title: COURSE_NAMES["generative-ai-machine-learning-summer-internship"].title,
     description: COURSE_NAMES["generative-ai-machine-learning-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896196/Gen_AI.png", "Mastering GenAI summer internship 2027"),
+    badge: "updated",
     ...fromPage("generative-ai-machine-learning-summer-internship"),
   },
   mern: {
     title: COURSE_NAMES["mern-stack-web-development-summer-internship"].title,
     description: COURSE_NAMES["mern-stack-web-development-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896196/MERN.png", "MERN full stack web development summer internship 2027"),
+    badge: "updated",
     ...fromPage("mern-stack-web-development-summer-internship"),
   },
   "ai-web": {
@@ -70,30 +72,35 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     title: COURSE_NAMES["data-science-machine-learning-ai-summer-internship"].title,
     description: COURSE_NAMES["data-science-machine-learning-ai-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896197/Data_Science_ML.png", "Data Science with Machine Learning and AI summer internship 2027"),
+    badge: "updated",
     ...fromPage("data-science-machine-learning-ai-summer-internship"),
   },
   "data-analytics": {
     title: COURSE_NAMES["data-analytics-visualization-summer-internship"].title,
     description: COURSE_NAMES["data-analytics-visualization-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896196/Data_Analytics.png", "Data Analytics and Visualization summer internship 2027"),
+    badge: "updated",
     ...fromPage("data-analytics-visualization-summer-internship"),
   },
   linux: {
     title: COURSE_NAMES["linux-system-administration-summer-internship"].title,
     description: COURSE_NAMES["linux-system-administration-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896197/Linux.png", "Linux System Administration summer internship 2027"),
+    badge: "updated",
     ...fromPage("linux-system-administration-summer-internship"),
   },
   python: {
     title: COURSE_NAMES["python-programming-summer-internship"].title,
     description: COURSE_NAMES["python-programming-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896196/Python.png", "Python programming summer internship 2027"),
+    badge: "updated",
     ...fromPage("python-programming-summer-internship"),
   },
   java: {
     title: COURSE_NAMES["java-programming-summer-internship"].title,
     description: COURSE_NAMES["java-programming-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896197/Java.png", "Java programming summer internship 2027"),
+    badge: "new",
     ...fromPage("java-programming-summer-internship"),
   },
   aws: {
@@ -123,6 +130,7 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     title: COURSE_NAMES["ethical-hacking-cyber-security-summer-internship"].title,
     description: COURSE_NAMES["ethical-hacking-cyber-security-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896195/Ethical_hacking.png", "Ethical Hacking and Cyber Security summer internship 2027"),
+    badge: "updated",
     ...fromPage("ethical-hacking-cyber-security-summer-internship"),
   },
   // New for 2027. Curriculum, price, artwork and brochure are pending: the card
