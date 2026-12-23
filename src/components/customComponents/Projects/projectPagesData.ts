@@ -74,6 +74,7 @@ import {
   DEVOPS_TECH,
   DEVOPS_VIDEOS,
 } from "./devops2027";
+import { COURSE_NAMES } from "./courseNames";
 import { AWS_CAREER_EXPLORER, CYBER_CAREER_EXPLORER, DA_CAREER_EXPLORER, JAVA_CAREER_EXPLORER } from "./careerExplorers";
 import {
   AIWEB_CAREER_EXPLORER,
@@ -136,6 +137,7 @@ export interface ProjectPage {
   targetRole?: string; // role named in the brochure, e.g. "Data Analyst"
   roadmap?: { title: string; steps: string[] };
   extraFaqs?: { question: string; answer: string; points?: string[] }[]; // appended after the course-specific FAQs
+  navTitle?: string; // full official course name, shown in the navbar, breadcrumb and hero title
   brochureSource?: { pdf: string; pages: number }; // file in /brocher the content came from
 }
 
@@ -1168,7 +1170,19 @@ const CAREER_EXPLORERS: Record<string, CareerExplorerData> = {
 export const projectPages: ProjectPage[] = COURSE_ORDER.map((slug) => {
   const page = allPages.find((p) => p.slug === slug);
   if (!page) throw new Error(`Missing course page for slug: ${slug}`);
-  return withCourseFaqs({ ...page, careerExplorer: page.careerExplorer ?? CAREER_EXPLORERS[slug] });
+  // Official course name and subtitle (courseNames.ts) become the page title and subtitle.
+  const name = COURSE_NAMES[slug];
+  const named = name
+    ? {
+        ...page,
+        navTitle: name.title,
+        seoTitle: `${name.title} | LinuxWorld`,
+        headline: "",
+        headlineAccent: name.title,
+        subheadline: name.subtitle,
+      }
+    : page;
+  return withCourseFaqs({ ...named, careerExplorer: page.careerExplorer ?? CAREER_EXPLORERS[slug] });
 });
 export const getProjectPage = (slug: string) =>
   projectPages.find((p) => p.slug === slug);

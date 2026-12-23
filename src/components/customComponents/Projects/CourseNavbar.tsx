@@ -24,7 +24,7 @@ type NavEntry = { label: string; href?: string; items?: NavItem[] };
 const NAV: NavEntry[] = [
   {
     label: "Programs",
-    items: projectPages.map((p) => ({ label: p.shortTitle, href: `/${p.slug}` })),
+    items: projectPages.map((p) => ({ label: p.navTitle ?? p.shortTitle, href: `/${p.slug}` })),
   },
   {
     label: "Internship",
@@ -288,7 +288,7 @@ function CourseSearch({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
     const s = q.trim().toLowerCase();
     if (!s) return projectPages;
     return projectPages.filter((p) =>
-      [p.shortTitle, p.seoDescription, ...p.keywords, ...p.tech].join(" ").toLowerCase().includes(s)
+      [p.navTitle ?? p.shortTitle, p.seoDescription, ...p.keywords, ...p.tech].join(" ").toLowerCase().includes(s)
     );
   }, [q]);
 
@@ -321,7 +321,7 @@ function CourseSearch({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
                 onClick={() => onOpenChange(false)}
                 className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-lw-body hover:bg-lw-mist hover:text-lw-ink"
               >
-                <span>{p.shortTitle}</span>
+                <span>{p.navTitle ?? p.shortTitle}</span>
                 <span className="shrink-0 text-xs font-semibold text-lw-red">₹{p.price}</span>
               </Link>
             </li>

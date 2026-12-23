@@ -69,7 +69,7 @@ export default function CourseHero({ page, visual }: { page: ProjectPage; visual
                 </li>
                 <ChevronRight className="h-3.5 w-3.5 shrink-0 hidden sm:block" aria-hidden />
                 <li className="min-w-0 truncate text-white" aria-current="page">
-                  {page.shortTitle}
+                  {page.navTitle ?? page.shortTitle}
                 </li>
               </ol>
             </nav>
@@ -85,7 +85,7 @@ export default function CourseHero({ page, visual }: { page: ProjectPage; visual
             </span>
 
             <h1 className="mt-5 font-extrabold leading-[0.98] tracking-tight text-[2.5rem] sm:text-6xl xl:text-[4.6rem] animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-100 fill-mode-both motion-reduce:animate-none">
-              <span className="block text-white">{page.headline}</span>
+              {page.headline && <span className="block text-white">{page.headline}</span>}
               <span className="block text-lw-red">
                 {accentA}
               </span>

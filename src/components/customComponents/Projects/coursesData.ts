@@ -10,6 +10,7 @@
 // `brochurePdfUrl` empty: its "Download Brochure" button then collects the
 // student's details and a counsellor shares the brochure (no dummy PDF links).
 import { getProjectPage } from "./projectPagesData";
+import { COURSE_NAMES, DIGITAL_MARKETING_NAME } from "./courseNames";
 
 export interface Course {
   id: string;
@@ -46,16 +47,14 @@ const fromPage = (slug: string) => {
 
 const PROGRAMS: Record<string, Omit<Course, "id">> = {
   genai: {
-    title: "Mastering GenAI : Prompt Engineering to AI Agents",
-    description:
-      "Become an AI Builder | Master Prompt Engineering, build Generative AI applications, and create intelligent AI agents with hands-on projects",
+    title: COURSE_NAMES["generative-ai-machine-learning-summer-internship"].title,
+    description: COURSE_NAMES["generative-ai-machine-learning-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896196/Gen_AI.png", "Mastering GenAI summer internship 2027"),
     ...fromPage("generative-ai-machine-learning-summer-internship"),
   },
   mern: {
-    title: "MERN Full Stack Web Development",
-    description:
-      "Become a Full Stack Web Developer | Learn MERN Stack, Frontend & Backend Development with hands-on projects",
+    title: COURSE_NAMES["mern-stack-web-development-summer-internship"].title,
+    description: COURSE_NAMES["mern-stack-web-development-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896196/MERN.png", "MERN full stack web development summer internship 2027"),
     ...fromPage("mern-stack-web-development-summer-internship"),
   },
@@ -68,44 +67,38 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     ...fromPage("ai-web-development-summer-internship"),
   },
   "data-science": {
-    title: "Data Science with Machine Learning & AI",
-    description:
-      "Master Data Science, Machine Learning & AI | Build real-world ML models and AI applications",
+    title: COURSE_NAMES["data-science-machine-learning-ai-summer-internship"].title,
+    description: COURSE_NAMES["data-science-machine-learning-ai-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896197/Data_Science_ML.png", "Data Science with Machine Learning and AI summer internship 2027"),
     ...fromPage("data-science-machine-learning-ai-summer-internship"),
   },
   "data-analytics": {
-    title: "Data Analytics & Visualization",
-    description:
-      "Learn Data Analytics | Analyze data, create insights, and make data-driven decisions",
+    title: COURSE_NAMES["data-analytics-visualization-summer-internship"].title,
+    description: COURSE_NAMES["data-analytics-visualization-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896196/Data_Analytics.png", "Data Analytics and Visualization summer internship 2027"),
     ...fromPage("data-analytics-visualization-summer-internship"),
   },
   linux: {
-    title: "LINUX System Administration",
-    description:
-      "Become a Linux Expert | Learn Linux Administration, file management, permissions & real-time server handling with hands-on labs",
+    title: COURSE_NAMES["linux-system-administration-summer-internship"].title,
+    description: COURSE_NAMES["linux-system-administration-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896197/Linux.png", "Linux System Administration summer internship 2027"),
     ...fromPage("linux-system-administration-summer-internship"),
   },
   python: {
-    title: "Python Programming",
-    description:
-      "Become a Python Developer | Learn Python from basics to advanced and build real-world applications with hands-on projects",
+    title: COURSE_NAMES["python-programming-summer-internship"].title,
+    description: COURSE_NAMES["python-programming-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896196/Python.png", "Python programming summer internship 2027"),
     ...fromPage("python-programming-summer-internship"),
   },
   java: {
-    title: "Java Programming",
-    description:
-      "Become a Java Developer | Learn Java from basics to advanced and build real-world applications with hands-on projects",
+    title: COURSE_NAMES["java-programming-summer-internship"].title,
+    description: COURSE_NAMES["java-programming-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896197/Java.png", "Java programming summer internship 2027"),
     ...fromPage("java-programming-summer-internship"),
   },
   aws: {
-    title: "AWS Cloud Computing",
-    description:
-      "Become a Cloud Expert with AWS | Master EC2, VPC, S3, IAM & real-time cloud deployment with hands-on labs",
+    title: COURSE_NAMES["aws-cloud-computing-summer-internship"].title,
+    description: COURSE_NAMES["aws-cloud-computing-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896195/AWS.png", "AWS cloud computing summer internship 2027"),
     badge: "updated", // 2027 Updated Curriculum
     ...fromPage("aws-cloud-computing-summer-internship"),
@@ -127,9 +120,8 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     ...fromPage("devops-engineering-aws-cloud-summer-internship"),
   },
   "cyber-security": {
-    title: "Ethical Hacking / Cyber Security",
-    description:
-      "Become an Ethical Hacker | Learn to identify vulnerabilities, secure systems, and protect networks with hands-on labs",
+    title: COURSE_NAMES["ethical-hacking-cyber-security-summer-internship"].title,
+    description: COURSE_NAMES["ethical-hacking-cyber-security-summer-internship"].subtitle,
     image: img("https://res.cloudinary.com/ykzebbhr/image/upload/v1796896195/Ethical_hacking.png", "Ethical Hacking and Cyber Security summer internship 2027"),
     ...fromPage("ethical-hacking-cyber-security-summer-internship"),
   },
@@ -138,9 +130,8 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
   // When the content arrives: add a course page in projectPagesData.ts and replace
   // the fields below with `...fromPage("<slug>")` plus an `image`.
   "digital-marketing": {
-    title: "Digital Marketing",
-    description:
-      "New for Summer Internship 2027. The full curriculum and brochure are being finalised: talk to a counsellor for program details.",
+    title: DIGITAL_MARKETING_NAME.title,
+    description: DIGITAL_MARKETING_NAME.subtitle,
     image: img("https://res.cloudinary.com/dgin6wumo/image/upload/v1797597836/Digital_Marketing_xwqssm.png", "Digital Marketing summer internship 2027"),
     badge: "new",
     applyLink: APPLY_FALLBACK,

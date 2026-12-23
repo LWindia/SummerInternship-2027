@@ -291,19 +291,19 @@ export function ApplicationForm() {
                   </FormControl>
                   <SelectContent>
                     {/* Values are stored in the Google Sheet. Keep existing values unchanged (google-apps-script/Code.gs maps them to labels); new courses use their readable name as the value. */}
-                    <SelectItem value="mldevops">MASTERING GENAI : PROMPT ENGINEERING TO AI AGENTS</SelectItem>
-                    <SelectItem value="clouddevops">MERN FULL STACK WEB DEVELOPMENT</SelectItem>
+                    <SelectItem value="mldevops">GENERATIVE AI &amp; AI AGENT DEVELOPMENT SUMMER INTERNSHIP PROGRAM</SelectItem>
+                    <SelectItem value="clouddevops">FULL STACK WEB DEVELOPMENT WITH MERN STACK SUMMER INTERNSHIP PROGRAM</SelectItem>
                     <SelectItem value="AI Web Development">AI WEB DEVELOPMENT</SelectItem>
-                    <SelectItem value="genai">DATA SCIENCE WITH MACHINE LEARNING &amp; AI</SelectItem>
-                    <SelectItem value="Data Analytics & Visualization">DATA ANALYTICS &amp; VISUALIZATION</SelectItem>
-                    <SelectItem value="LINUX System Administration">LINUX SYSTEM ADMINISTRATION</SelectItem>
-                    <SelectItem value="fullstack">PYTHON PROGRAMMING</SelectItem>
-                    <SelectItem value="Java Programming">JAVA PROGRAMMING</SelectItem>
-                    <SelectItem value="cloud">AWS CLOUD COMPUTING</SelectItem>
+                    <SelectItem value="genai">DATA SCIENCE, MACHINE LEARNING &amp; AI SUMMER TRAINING PROGRAM</SelectItem>
+                    <SelectItem value="Data Analytics & Visualization">DATA ANALYTICS &amp; VISUALIZATION SUMMER INTERNSHIP PROGRAM</SelectItem>
+                    <SelectItem value="LINUX System Administration">LINUX SYSTEM ADMINISTRATION SUMMER INTERNSHIP PROGRAM</SelectItem>
+                    <SelectItem value="fullstack">PYTHON PROGRAMMING &amp; APPLICATION DEVELOPMENT SUMMER INTERNSHIP PROGRAM</SelectItem>
+                    <SelectItem value="Java Programming">JAVA PROGRAMMING SUMMER TRAINING PROGRAM</SelectItem>
+                    <SelectItem value="cloud">AWS CLOUD COMPUTING SUMMER INTERNSHIP PROGRAM</SelectItem>
                     <SelectItem value="MLOps Engineering">MLOPS ENGINEERING</SelectItem>
                     <SelectItem value="DevOps Engineering with AWS Cloud">DEVOPS ENGINEERING WITH AWS CLOUD</SelectItem>
-                    <SelectItem value="Ethical Hacking / Cyber Security">ETHICAL HACKING / CYBER SECURITY</SelectItem>
-                    <SelectItem value="Digital Marketing">DIGITAL MARKETING</SelectItem>
+                    <SelectItem value="Ethical Hacking / Cyber Security">ETHICAL HACKING &amp; CYBER SECURITY SUMMER INTERNSHIP PROGRAM</SelectItem>
+                    <SelectItem value="Digital Marketing">DIGITAL MARKETING SUMMER INTERNSHIP PROGRAM</SelectItem>
                     {/* Salesforce hidden for now: <SelectItem value="Salesforce Administration">SALESFORCE ADMINISTRATION</SelectItem> */}
                     <SelectItem value="others">OTHERS</SelectItem>
                   </SelectContent>
