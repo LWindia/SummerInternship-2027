@@ -166,7 +166,7 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
 // TODO: replace with the final program sequence once it is confirmed.
 export const PROGRAM_ORDER: string[] = [
   "genai",
-  "mern",
+  // "mern", // hidden for now (also hidden in projectPagesData.ts COURSE_ORDER)
   "ai-web",
   "data-science",
   "data-analytics",

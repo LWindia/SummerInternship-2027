@@ -1144,7 +1144,7 @@ const allPages: ProjectPage[] = [
 // Order shown in the navbar and used everywhere. These are the 8 courses offered.
 const COURSE_ORDER = [
   "generative-ai-machine-learning-summer-internship",
-  "mern-stack-web-development-summer-internship",
+  // "mern-stack-web-development-summer-internship", // hidden for now (page, menus, search and sitemap)
   "ai-web-development-summer-internship",
   "data-science-machine-learning-ai-summer-internship",
   "data-analytics-visualization-summer-internship",
