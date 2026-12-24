@@ -1180,6 +1180,10 @@ const PAYMENT_LINKS: Record<string, string> = {
   "ethical-hacking-cyber-security-summer-internship": "https://rzp.io/rzp/NRQPDY6r",
   "mlops-engineering-machine-learning-devops-aws-summer-internship": "https://rzp.io/rzp/rn4zjdDF",
   "devops-engineering-aws-cloud-summer-internship": "https://rzp.io/rzp/ZULS6HK5",
+  // "Summer Training on AI MERN Development": used for both MERN and AI Web Development
+  // until it is confirmed which course it belongs to.
+  "mern-stack-web-development-summer-internship": "https://rzp.io/rzp/83fBVXJE",
+  "ai-web-development-summer-internship": "https://rzp.io/rzp/83fBVXJE",
 };
 export const projectPages: ProjectPage[] = COURSE_ORDER.map((slug) => {
   const page = allPages.find((p) => p.slug === slug);
