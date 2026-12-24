@@ -1167,6 +1167,20 @@ const CAREER_EXPLORERS: Record<string, CareerExplorerData> = {
   "java-programming-summer-internship": JAVA_CAREER_EXPLORER,
   "ethical-hacking-cyber-security-summer-internship": CYBER_CAREER_EXPLORER,
 };
+// Razorpay payment links per course (supplied by LinuxWorld). They replace the links from
+// data.ts / the placeholder, so every course page, card and CTA pays through its own link.
+const PAYMENT_LINKS: Record<string, string> = {
+  "generative-ai-machine-learning-summer-internship": "https://rzp.io/rzp/efNT3bV0",
+  "data-science-machine-learning-ai-summer-internship": "https://rzp.io/rzp/4CKrRtf",
+  "data-analytics-visualization-summer-internship": "https://rzp.io/rzp/sPm1E29d",
+  "linux-system-administration-summer-internship": "https://rzp.io/rzp/a8jqfdw",
+  "python-programming-summer-internship": "https://rzp.io/rzp/so3bCtz",
+  "java-programming-summer-internship": "https://rzp.io/rzp/PfcaS8dX",
+  "aws-cloud-computing-summer-internship": "https://rzp.io/rzp/VKQ8zXNW",
+  "ethical-hacking-cyber-security-summer-internship": "https://rzp.io/rzp/NRQPDY6r",
+  "mlops-engineering-machine-learning-devops-aws-summer-internship": "https://rzp.io/rzp/rn4zjdDF",
+  "devops-engineering-aws-cloud-summer-internship": "https://rzp.io/rzp/ZULS6HK5",
+};
 export const projectPages: ProjectPage[] = COURSE_ORDER.map((slug) => {
   const page = allPages.find((p) => p.slug === slug);
   if (!page) throw new Error(`Missing course page for slug: ${slug}`);
@@ -1182,7 +1196,7 @@ export const projectPages: ProjectPage[] = COURSE_ORDER.map((slug) => {
         subheadline: name.subtitle,
       }
     : page;
-  return withCourseFaqs({ ...named, careerExplorer: page.careerExplorer ?? CAREER_EXPLORERS[slug] });
+  return withCourseFaqs({ ...named, paymentLink: PAYMENT_LINKS[slug] ?? page.paymentLink, careerExplorer: page.careerExplorer ?? CAREER_EXPLORERS[slug] });
 });
 export const getProjectPage = (slug: string) =>
   projectPages.find((p) => p.slug === slug);

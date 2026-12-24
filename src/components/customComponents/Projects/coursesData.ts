@@ -64,6 +64,7 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     title: "AI Web Development",
     description:
       "Imagine. Prompt. Design. Develop. Launch. | Build websites and full stack apps with Claude Code, Kiro, React and Supabase",
+    image: img("https://res.cloudinary.com/dgin6wumo/image/upload/v1798109883/AI_Web_Development_1_kmhtyj.png", "AI Web Development summer internship 2027"),
     badge: "new",
     ...fromPage("ai-web-development-summer-internship"),
   },
@@ -113,6 +114,7 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     title: "MLOps Engineering",
     description:
       "Machine Learning, DevOps & AWS Cloud | Train models, automate pipelines, deploy with Docker and Kubernetes and monitor performance",
+    image: img("https://res.cloudinary.com/dgin6wumo/image/upload/v1798109883/MLOps_ovdxb6.png", "MLOps Engineering summer internship 2027"),
     badge: "new",
     ...fromPage("mlops-engineering-machine-learning-devops-aws-summer-internship"),
   },
@@ -120,6 +122,7 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     title: "DevOps Engineering with AWS Cloud",
     description:
       "Build. Automate. Deploy. Scale. Monitor. | Docker, Jenkins, Kubernetes, Terraform, Argo CD and AWS with hands-on projects",
+    image: img("https://res.cloudinary.com/dgin6wumo/image/upload/v1798109883/DevOps_l0bs27.png", "DevOps Engineering with AWS Cloud summer internship 2027"),
     badge: "new",
     ...fromPage("devops-engineering-aws-cloud-summer-internship"),
   },
@@ -139,7 +142,7 @@ const PROGRAMS: Record<string, Omit<Course, "id">> = {
     description: DIGITAL_MARKETING_NAME.subtitle,
     image: img("https://res.cloudinary.com/dgin6wumo/image/upload/v1797597836/Digital_Marketing_xwqssm.png", "Digital Marketing summer internship 2027"),
     badge: "new",
-    applyLink: APPLY_FALLBACK,
+    applyLink: "https://rzp.io/rzp/V61EO0Q", // Digital Marketing payment link
     brochurePdfUrl: "",
   },
   salesforce: {
